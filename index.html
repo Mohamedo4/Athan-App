@@ -56,6 +56,23 @@ footer{padding:1.5rem 0}
 .skip{position:absolute;inset-inline-start:1rem;top:-5rem;background:white;color:black;padding:.5rem}
 .skip:focus{top:.5rem}
 @media(max-width:720px){.split{grid-template-columns:1fr}.bar,nav{gap:.7rem}.widget{order:initial}}
+
+header{border-top:4px solid #aa894b}
+header .bar{padding-block:1rem}
+.brand{display:flex;align-items:center;gap:.65rem}
+.brand::before{content:"";width:2rem;height:2.3rem;flex:none;background:#143f34 url('./icon.svg') center/cover;border-radius:1rem 1rem .3rem .3rem}
+.give,.tuition-link{display:inline-block;padding:.6rem 1rem;border-radius:.4rem;font-weight:700;text-decoration:none}
+.give{background:#174b3d;color:#fffaf0}
+.give:hover,.tuition-link:hover{text-decoration:underline}
+.hero{background:radial-gradient(ellipse at 80% 90%,#245441,#10392f 70%);border-bottom:4px solid #b79859}
+.welcome{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.hero h1{font-size:clamp(3rem,6.2vw,5.2rem);line-height:1.03}
+.hall{margin:0;padding:7px;border:1px solid #bfab77;border-radius:48% 48% 8px 8px}
+.hall img{width:100%;height:clamp(16rem,29vw,21rem);display:block;object-fit:cover;border-radius:inherit}
+#services{background:var(--card)}
+#services article{border-top:2px solid #b3985c}
+.tuition-link{margin-top:1rem;border:1px solid currentColor}
+@media(max-width:720px){.welcome{grid-template-columns:1fr;gap:1.5rem}.hall{max-width:28rem;width:100%;justify-self:center}.hall img{height:13rem}}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./prayer/touch-icon.png">
@@ -72,18 +89,18 @@ footer{padding:1.5rem 0}
 <a href="#school" data-ar="تسجيل الطلاب">School registration</a>
 <button id="lang" type="button" lang="ar" hidden>العربية</button>
 <button id="theme" type="button" aria-pressed="false" data-ar="الوضع الليلي" hidden>Dark mode</button>
-</nav></div></header>
+<a class="give" href="https://givebutter.com/NfHi5l" data-ar="تبرع للمسجد">Donate to the masjid</a></nav></div></header>
 
 <main id="main">
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap welcome"><div>
 <p class="arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
 <h1 data-ar="المركز الإسلامي في لومبرتون">Islamic Center of Lumberton</h1>
 <p data-ar="نرحب بكم للصلاة والتعلم في لومبرتون بولاية كارولاينا الشمالية.">Join us for prayer and learning in Lumberton, North Carolina.</p>
 <div class="actions">
 <a class="cta" href="#prayers" data-ar="عرض أوقات الصلاة">View prayer times</a>
 <a href="https://maps.app.goo.gl/EmPaLdiMJdfrarz29" data-ar="الاتجاهات إلى المركز">Get directions</a>
-<a href="https://givebutter.com/NfHi5l" data-ar="تبرع للمركز">Donate</a>
-</div></div></section>
+
+</div></div><figure class="hall"><img src="./images/prayer-hall.jpg" alt="Prayer hall at the Islamic Center of Lumberton" width="960" height="722"></figure></div></section>
 
 <section id="prayers" class="content"><div class="wrap split">
 <div>
@@ -136,7 +153,7 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <p data-ar="يرجى من ولي الأمر تعبئة النموذج. سيتواصل المركز معكم لتأكيد التسجيل.">A parent or guardian should complete this form. The center will follow up to confirm enrollment.</p>
 <div class="card"><h3 data-ar="الرسوم الدراسية: ١٠٠ دولار شهريًا">School tuition · $100 per month</h3>
 <p data-ar="يمكن دفع الرسوم عبر رابط التبرع الخاص بالمركز أو نقدًا في المركز.">Pay online through the center’s donation page or pay cash in person at the center.</p>
-<a href="https://givebutter.com/NfHi5l" data-ar="دفع الرسوم عبر الإنترنت">Pay tuition online</a></div></div>
+<a class="tuition-link" href="https://givebutter.com/NfHi5l" data-ar="دفع الرسوم عبر الإنترنت">Pay tuition online</a></div></div>
 <form id="registration" data-form-id="__SCHOOL_FORM_ID__">
 <fieldset class="fields" disabled>
 <label><span data-ar="اسم ولي الأمر">Parent or guardian name</span><input name="guardian" required autocomplete="name" maxlength="120"></label>
