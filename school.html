@@ -1,0 +1,166 @@
+/* ------------------------------------------------------------------
+   prayer-engine.js  --  Islamic Center of Lumberton
+   Drop-in replacement for: officialTable, OCTOBER_TIMETABLE,
+   getCalculatedTimes, getDayPrayerTimes, addMinutes (iqamah) and the
+   "next prayer" logic in updateCountdown().
+
+   - Always computed for Lumberton, NC (America/New_York), no matter
+     where the visitor's phone/computer is set.
+   - ISNA method (Fajr 15, Isha 15), standard Asr (shadow = 1x).
+   - Iqamah rules from the official site: Fajr +20, Dhuhr/Asr/Maghrib/
+     Isha +15, and Isha +30 during Ramadan.
+------------------------------------------------------------------- */
+const MASJID = { lat: 34.616731, lng: -79.008271 };
+const METHOD = { fajrAngle: 15, ishaAngle: 15, asrFactor: 1 };
+
+// Minutes added to the calculated athan (use to match a printed timetable).
+const ADJUST = { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 };
+
+// Iqamah = minutes after athan (from the official website).
+const IQAMAH = { fajr: 20, dhuhr: 15, asr: 15, maghrib: 15, isha: 15, ishaRamadan: 30 };
+
+// Optional manual Ramadan dates, e.g. { start: "2027-02-08", end: "2027-03-09" }.
+// If null, Ramadan is detected from the Umm al-Qura calendar (can be off by a day).
+const RAMADAN_OVERRIDE = null;
+
+const _rad = d => d * Math.PI / 180;
+const _deg = r => r * 180 / Math.PI;
+
+function _julianDay(y, m, d) {
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+}
+
+function _sun(jd) {
+  const D = jd - 2451545.0;
+  const g = _rad(((357.529 + 0.98560028 * D) % 360 + 360) % 360);
+  const q = ((280.459 + 0.98564736 * D) % 360 + 360) % 360;
+  const L = _rad(((q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) % 360 + 360) % 360);
+  const e = _rad(23.439 - 0.00000036 * D);
+  const dec = Math.asin(Math.sin(e) * Math.sin(L));
+  let RA = _deg(Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L))) / 15;
+  RA = ((RA % 24) + 24) % 24;
+  let eqt = q / 15 - RA;
+  if (eqt > 12) eqt -= 24;
+  if (eqt < -12) eqt += 24;
+  return { dec: _deg(dec), eqt };
+}
+
+function _hourAngle(lat, decDeg, altDeg) {
+  const c = (Math.sin(_rad(altDeg)) - Math.sin(_rad(lat)) * Math.sin(_rad(decDeg))) /
+            (Math.cos(_rad(lat)) * Math.cos(_rad(decDeg)));
+  return _deg(Math.acos(Math.max(-1, Math.min(1, c)))) / 15;
+}
+
+// US Eastern DST: 2nd Sunday of March -> 1st Sunday of November.
+function _nthSunday(year, monthIndex, n) {
+  const first = new Date(Date.UTC(year, monthIndex, 1)).getUTCDay();
+  return 1 + ((7 - first) % 7) + (n - 1) * 7;
+}
+function _easternOffset(y, m, d) {
+  const ymd = y * 10000 + m * 100 + d;
+  const start = y * 10000 + 3 * 100 + _nthSunday(y, 2, 2);
+  const end = y * 10000 + 11 * 100 + _nthSunday(y, 10, 1);
+  return (ymd >= start && ymd < end) ? -4 : -5;
+}
+
+function _toMinutes(hours, tz, add) {
+  const t = (((hours + tz) % 24) + 24) % 24;
+  return Math.round(t * 60) + add;
+}
+function _fmt(totalMin) {
+  const m = ((totalMin % 1440) + 1440) % 1440;
+  return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+}
+
+/** Athan times for a calendar date in Lumberton. Returns "HH:MM" (24h) strings. */
+function computeTimes(y, m, d) {
+  const tz = _easternOffset(y, m, d);
+  const { dec, eqt } = _sun(_julianDay(y, m, d) - MASJID.lng / 360);
+  const noon = 12 - MASJID.lng / 15 - eqt;
+  const asrAlt = _deg(Math.atan(1 / (METHOD.asrFactor +
+                 Math.tan(Math.abs(_rad(MASJID.lat) - _rad(dec))))));
+  const at = (h, key) => _fmt(_toMinutes(h, tz, ADJUST[key]));
+  return {
+    fajr:    at(noon - _hourAngle(MASJID.lat, dec, -METHOD.fajrAngle), "fajr"),
+    sunrise: at(noon - _hourAngle(MASJID.lat, dec, -0.833), "sunrise"),
+    dhuhr:   at(noon, "dhuhr"),
+    asr:     at(noon + _hourAngle(MASJID.lat, dec, asrAlt), "asr"),
+    maghrib: at(noon + _hourAngle(MASJID.lat, dec, -0.833), "maghrib"),
+    isha:    at(noon + _hourAngle(MASJID.lat, dec, -METHOD.ishaAngle), "isha")
+  };
+}
+
+function _addMin(hhmm, mins) {
+  const [h, m] = hhmm.split(":").map(Number);
+  return _fmt(h * 60 + m + mins);
+}
+
+function isRamadan(y, m, d) {
+  const ymd = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  if (RAMADAN_OVERRIDE) return ymd >= RAMADAN_OVERRIDE.start && ymd <= RAMADAN_OVERRIDE.end;
+  try {
+    const month = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+      month: "numeric", timeZone: "UTC"
+    }).format(new Date(Date.UTC(y, m - 1, d, 12)));
+    return parseInt(month, 10) === 9;
+  } catch (e) { return false; }
+}
+
+/** Athan + iqamah for a date. Same shape your table code already expects. */
+function getDayPrayerTimes(ymd) {
+  const [y, m, d] = ymd.split("-").map(Number);
+  const t = computeTimes(y, m, d);
+  const ishaIq = isRamadan(y, m, d) ? IQAMAH.ishaRamadan : IQAMAH.isha;
+  return {
+    ...t,
+    iqamah: {
+      fajr: _addMin(t.fajr, IQAMAH.fajr),
+      dhuhr: _addMin(t.dhuhr, IQAMAH.dhuhr),
+      asr: _addMin(t.asr, IQAMAH.asr),
+      maghrib: _addMin(t.maghrib, IQAMAH.maghrib),
+      isha: _addMin(t.isha, ishaIq)
+    }
+  };
+}
+
+/** "Now" in Lumberton, independent of the visitor's device time zone. */
+function lumbertonNow() {
+  const parts = {};
+  new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", hour12: false,
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit"
+  }).formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; });
+  const hour = parseInt(parts.hour, 10) % 24;
+  return {
+    y: +parts.year, m: +parts.month, d: +parts.day,
+    ymd: `${parts.year}-${parts.month}-${parts.day}`,
+    secondsIntoDay: hour * 3600 + (+parts.minute) * 60 + (+parts.second)
+  };
+}
+
+function _nextDay(y, m, d) {
+  const dt = new Date(Date.UTC(y, m - 1, d + 1));
+  return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+}
+
+/** Next athan: { key, time:"HH:MM", seconds, tomorrow:boolean } */
+function getNextPrayer() {
+  const now = lumbertonNow();
+  const today = computeTimes(now.y, now.m, now.d);
+  for (const key of ["fajr", "dhuhr", "asr", "maghrib", "isha"]) {
+    const [h, mm] = today[key].split(":").map(Number);
+    const diff = h * 3600 + mm * 60 - now.secondsIntoDay;
+    if (diff > 0) return { key, time: today[key], seconds: diff, tomorrow: false };
+  }
+  const n = _nextDay(now.y, now.m, now.d);
+  const tm = computeTimes(n.y, n.m, n.d);
+  const [h, mm] = tm.fajr.split(":").map(Number);
+  return { key: "fajr", time: tm.fajr, seconds: 86400 - now.secondsIntoDay + h * 3600 + mm * 60, tomorrow: true };
+}
+
+if (typeof module !== "undefined") {
+  module.exports = { computeTimes, getDayPrayerTimes, getNextPrayer, lumbertonNow, isRamadan };
+}
