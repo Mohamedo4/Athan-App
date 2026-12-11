@@ -1,54 +1,35 @@
+"""Queue upcoming athan alerts using the same feed as the website."""
+import json
 import os
-import sys
-import datetime
-import requests
+import time
+import uuid
+from urllib.request import Request, urlopen
+from datetime import datetime, timezone
+from prayer.events import load
 
-APP_ID = "athan-app-e3dec" # Firebase project ID reference
-RAW_KEY = os.environ.get("FIREBASE_SERVER_KEY", "").strip()
-
-# Complete verified Masjid Timetable dictionary matching your official printed sheet
-MASJID_TIMETABLE = {
-    (9, 1): ("5:47 AM", "6:56 AM", "1:14 PM", "4:46 PM", "7:30 PM", "8:39 PM"),
-    (9, 2): ("5:48 AM", "6:56 AM", "1:14 PM", "4:45 PM", "7:28 PM", "8:37 PM"),
-    (9, 3): ("5:49 AM", "6:57 AM", "1:13 PM", "4:44 PM", "7:27 PM", "8:36 PM"),
-    (9, 4): ("5:50 AM", "6:58 AM", "1:13 PM", "4:43 PM", "7:25 PM", "8:34 PM"),
-    (9, 5): ("5:50 AM", "6:59 AM", "1:13 PM", "4:42 PM", "7:24 PM", "8:33 PM"),
-    (9, 6): ("5:51 AM", "6:59 AM", "1:12 PM", "4:41 PM", "7:23 PM", "8:31 PM"),
-    (9, 7): ("5:52 AM", "7:00 AM", "1:12 PM", "4:41 PM", "7:21 PM", "8:30 PM"),
-    (9, 8): ("5:53 AM", "7:01 AM", "1:11 PM", "4:40 PM", "7:20 PM", "8:28 PM"),
-    (9, 9): ("5:54 AM", "7:01 AM", "1:11 PM", "4:39 PM", "7:18 PM", "8:27 PM"),
-    (9, 10): ("5:54 AM", "7:02 AM", "1:11 PM", "4:38 PM", "7:17 PM", "8:25 PM"),
-    (9, 11): ("5:55 AM", "7:03 AM", "1:10 PM", "4:37 PM", "7:15 PM", "8:24 PM"),
-    (9, 12): ("5:56 AM", "7:04 AM", "1:10 PM", "4:36 PM", "7:14 PM", "8:22 PM"),
-    (9, 13): ("5:57 AM", "7:04 AM", "1:10 PM", "4:35 PM", "7:13 PM", "8:21 PM"),
-    (9, 14): ("5:57 AM", "7:05 AM", "1:10 PM", "4:34 PM", "7:11 PM", "8:19 PM"),
-    (9, 15): ("5:58 AM", "7:05 AM", "1:09 PM", "4:33 PM", "7:10 PM", "8:18 PM"),
-    (9, 16): ("5:58 AM", "7:06 AM", "1:09 PM", "4:32 PM", "7:08 PM", "8:16 PM"),
-    (9, 17): ("5:59 AM", "7:06 AM", "1:09 PM", "4:31 PM", "7:07 PM", "8:15 PM"),
-    (9, 18): ("6:00 AM", "7:07 AM", "1:08 PM", "4:30 PM", "7:06 PM", "8:13 PM"),
-    (9, 19): ("6:01 AM", "7:08 AM", "1:08 PM", "4:29 PM", "7:04 PM", "8:12 PM"),
-    (9, 20): ("6:01 AM", "7:09 AM", "1:08 PM", "4:29 PM", "7:04 PM", "8:12 PM"),
-    (9, 21): ("6:02 AM", "7:09 AM", "1:07 PM", "4:28 PM", "7:03 PM", "8:11 PM"),
-    (9, 22): ("6:03 AM", "7:10 AM", "1:07 PM", "4:28 PM", "7:01 PM", "8:09 PM"),
-    (9, 23): ("6:04 AM", "7:11 AM", "1:07 PM", "4:27 PM", "7:00 PM", "8:08 PM"),
-    (9, 24): ("6:04 AM", "7:12 AM", "1:06 PM", "4:26 PM", "6:59 PM", "8:06 PM"),
-    (9, 25): ("6:05 AM", "7:12 AM", "1:06 PM", "4:25 PM", "6:57 PM", "8:05 PM"),
-    (9, 26): ("5:58 AM", "7:06 AM", "1:09 PM", "4:32 PM", "7:08 PM", "8:16 PM"),
-    (9, 27): ("5:59 AM", "7:06 AM", "1:09 PM", "4:31 PM", "7:07 PM", "8:15 PM"),
-    (9, 28): ("6:00 AM", "7:07 AM", "1:08 PM", "4:30 PM", "7:06 PM", "8:13 PM"),
-    (9, 29): ("6:01 AM", "7:08 AM", "1:08 PM", "4:29 PM", "7:04 PM", "8:12 PM"),
-    (9, 30): ("6:01 AM", "7:09 AM", "1:08 PM", "4:29 PM", "7:04 PM", "8:12 PM"),
-    (10, 1): ("6:02 AM", "7:09 AM", "1:07 PM", "4:28 PM", "7:03 PM", "8:11 PM"),
-    (10, 2): ("6:03 AM", "7:10 AM", "1:07 PM", "4:28 PM", "7:01 PM", "8:09 PM"),
-    (10, 3): ("6:04 AM", "7:11 AM", "1:07 PM", "4:27 PM", "7:00 PM", "8:08 PM"),
-    (10, 4): ("6:04 AM", "7:12 AM", "1:06 PM", "4:26 PM", "6:59 PM", "8:06 PM"),
-    (10, 5): ("6:05 AM", "7:12 AM", "1:06 PM", "4:25 PM", "6:57 PM", "8:05 PM"),
-    (10, 6): ("6:06 AM", "7:13 AM", "1:06 PM", "4:24 PM", "6:56 PM", "8:04 PM"),
-    (10, 7): ("6:07 AM", "7:14 AM", "1:05 PM", "4:23 PM", "6:54 PM", "8:02 PM"),
-    (10, 8): ("6:07 AM", "7:15 AM", "1:05 PM", "4:22 PM", "6:53 PM", "8:01 PM"),
-    (10, 9): ("6:08 AM", "7:15 AM", "1:05 PM", "4:21 PM", "6:52 PM", "8:00 PM"),
-    (10, 10): ("6:09 AM", "7:16 AM", "1:05 PM", "4:20 PM", "6:50 PM", "7:58 PM"),
-    (10, 11): ("6:10 AM", "7:17 AM", "1:04 PM", "4:19 PM", "6:49 PM", "7:57 PM")
-}
-
-print("Timetable script updated successfully.")
+app = os.environ.get('ONESIGNAL_APP_ID', '').strip()
+secret = os.environ.get('ONESIGNAL_REST_API_KEY', '').strip()
+if not app or not secret:
+    raise SystemExit('Set ONESIGNAL_APP_ID and ONESIGNAL_REST_API_KEY to enable background alerts.')
+now = time.time()
+for event in load():
+    stamp = event['time']
+    if event['kind'] != 'athan' or not now + 30 < stamp <= now + 36*3600:
+        continue
+    name = event['prayer']
+    key = str(uuid.uuid3(uuid.NAMESPACE_URL, f'{app}/lumberton/{name}/{stamp}'))
+    payload = dict(app_id=app, target_channel='push', included_segments=['Subscribed Users'],
+                   headings={'en':f'{name} athan','ar':'حان وقت الأذان'},
+                   contents={'en':f'It is time for {name} in Lumberton.',
+                             'ar':'حان وقت الصلاة في لومبرتون.'},
+                   send_after=datetime.fromtimestamp(stamp, timezone.utc).isoformat(),
+                   ttl=180, idempotency_key=key,
+                   url='https://mohamedo4.github.io/Athan-App/#prayers')
+    req = Request('https://api.onesignal.com/notifications', data=json.dumps(payload).encode(),
+                  headers={'Authorization':'Key '+secret, 'Content-Type':'application/json'})
+    with urlopen(req, timeout=20) as res:
+        result=json.load(res)
+    if not result.get('id'):
+        print(f'{name}: provider accepted no recipients; check for opted-in devices.')
+    else:
+        print(f'{name}: queued or already scheduled.')

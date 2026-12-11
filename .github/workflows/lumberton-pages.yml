@@ -3,6 +3,8 @@ name: Publish Lumberton website
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '19 8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,16 +27,23 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Prepare website
         env:
+          ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID }}
           SCHOOL_FORM_ID: ${{ vars.SCHOOL_FORM_ID }}
         run: |
           mkdir -p _site
+          cp -R prayer _site/
+          rm -f _site/prayer/events.py
+          python3 prayer/events.py _site/prayer/times.json
           python3 - <<'PY'
           import os, re
           from pathlib import Path
           value = os.environ.get("SCHOOL_FORM_ID", "").strip()
           if value and not re.fullmatch(r"[a-zA-Z0-9]{6,32}", value):
               raise SystemExit("SCHOOL_FORM_ID must contain only the public form ID after /f/ in your Formspree URL.")
-          page = Path("index.html").read_text()
+          push_id = os.environ.get("ONESIGNAL_APP_ID", "").strip()
+          if push_id and not re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", push_id):
+              raise SystemExit("ONESIGNAL_APP_ID must be the public app UUID.")
+          page = Path("index.html").read_text().replace("__ONESIGNAL_APP_ID__", push_id)
           Path("_site/index.html").write_text(page.replace("__SCHOOL_FORM_ID__", value))
           PY
           for file in CNAME icon.svg manifest.json sw.js firebase-messaging-sw.js images; do

@@ -57,6 +57,10 @@ footer{padding:1.5rem 0}
 .skip:focus{top:.5rem}
 @media(max-width:720px){.split{grid-template-columns:1fr}.bar,nav{gap:.7rem}.widget{order:initial}}
 </style>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./prayer/touch-icon.png">
+<meta name="theme-color" content="#123e33">
+<script defer src="./prayer/client.js"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>
@@ -85,6 +89,15 @@ footer{padding:1.5rem 0}
 <div>
 <h2 data-ar="أوقات الصلاة">Prayer times</h2>
 <p data-ar="يعرض الجدول الرسمي أوقات الفجر والشروق والظهر والعصر والمغرب والعشاء بالتوقيت المحلي لمدينة لومبرتون.">The center’s official timetable shows Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha in Lumberton local time. Use the arrows on the timetable to change days.</p>
+<section class="card" aria-label="Prayer countdown">
+<h3 id="event-name">Prayer countdown</h3>
+<strong dir="ltr" id="remaining" role="timer" style="font:600 clamp(2.5rem,7vw,4rem)/1.4 system-ui;font-variant-numeric:tabular-nums">—</strong>
+<div class="actions"><button class="cta" type="button" id="sound">Enable &amp; preview athan audio</button>
+<button class="cta" type="button" id="push" data-app-id="__ONESIGNAL_APP_ID__" hidden>Enable prayer notifications</button></div>
+<audio id="athan-player" src="./prayer/athan.mp3" preload="none"></audio>
+<span id="audio-status" role="status"></span><span id="push-status" role="status"></span>
+<p data-ar="يعمل صوت الأذان عند إبقاء الصفحة مفتوحة بعد تفعيله. على آيفون، أضف الموقع إلى الشاشة الرئيسية وافتحه من هناك لتفعيل الإشعارات.">For athan audio, enable sound and keep this page open. On iPhone, add the site to your Home Screen and open it there to enable notifications.</p>
+</section>
 <ul class="times">
 <li><span data-ar="خطبة الجمعة طوال العام">Friday khutbah, year-round</span><b>1:00 PM</b></li>
 <li><span data-ar="صلاة عيد الفطر وعيد الأضحى">Eid al-Fitr and Eid al-Adha prayers</span><b>8:00 AM</b></li>
@@ -120,7 +133,10 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 
 <section id="school" class="content"><div class="wrap split">
 <div><h2 data-ar="تسجيل طلاب مدرسة نهاية الأسبوع">Weekend school registration</h2>
-<p data-ar="يرجى من ولي الأمر تعبئة النموذج. سيتواصل المركز معكم لتأكيد التسجيل.">A parent or guardian should complete this form. The center will follow up to confirm enrollment.</p></div>
+<p data-ar="يرجى من ولي الأمر تعبئة النموذج. سيتواصل المركز معكم لتأكيد التسجيل.">A parent or guardian should complete this form. The center will follow up to confirm enrollment.</p>
+<div class="card"><h3 data-ar="الرسوم الدراسية: ١٠٠ دولار شهريًا">School tuition · $100 per month</h3>
+<p data-ar="يمكن دفع الرسوم عبر رابط التبرع الخاص بالمركز أو نقدًا في المركز.">Pay online through the center’s donation page or pay cash in person at the center.</p>
+<a href="https://givebutter.com/NfHi5l" data-ar="دفع الرسوم عبر الإنترنت">Pay tuition online</a></div></div>
 <form id="registration" data-form-id="__SCHOOL_FORM_ID__">
 <fieldset class="fields" disabled>
 <label><span data-ar="اسم ولي الأمر">Parent or guardian name</span><input name="guardian" required autocomplete="name" maxlength="120"></label>
