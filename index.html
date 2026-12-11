@@ -216,6 +216,7 @@
   </style>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging-compat.js"></script>
+  <script src="prayer-engine.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -439,59 +440,41 @@
       }
     };
 
-    const NOVEMBER_EXACT_TIMETABLE = {
-      18: { fajr: "5:40 AM", sunrise: "6:51 AM", dhuhr: "12:02 PM", asr: "2:50 PM", maghrib: "5:12 PM", isha: "6:24 PM" },
-      19: { fajr: "5:41 AM", sunrise: "6:52 AM", dhuhr: "12:02 PM", asr: "2:50 PM", maghrib: "5:12 PM", isha: "6:24 PM" },
-      20: { fajr: "5:42 AM", sunrise: "6:53 AM", dhuhr: "12:03 PM", asr: "2:49 PM", maghrib: "5:11 PM", isha: "6:23 PM" },
-      21: { fajr: "5:43 AM", sunrise: "6:54 AM", dhuhr: "12:03 PM", asr: "2:49 PM", maghrib: "5:11 PM", isha: "6:23 PM" },
-      22: { fajr: "5:44 AM", sunrise: "6:55 AM", dhuhr: "12:03 PM", asr: "2:49 PM", maghrib: "5:11 PM", isha: "6:23 PM" },
-      23: { fajr: "5:44 AM", sunrise: "6:55 AM", dhuhr: "12:04 PM", asr: "2:48 PM", maghrib: "5:10 PM", isha: "6:22 PM" },
-      24: { fajr: "5:45 AM", sunrise: "6:56 AM", dhuhr: "12:04 PM", asr: "2:48 PM", maghrib: "5:10 PM", isha: "6:22 PM" },
-      25: { fajr: "5:46 AM", sunrise: "6:57 AM", dhuhr: "12:04 PM", asr: "2:48 PM", maghrib: "5:10 PM", isha: "6:22 PM" },
-      26: { fajr: "5:47 AM", sunrise: "6:58 AM", dhuhr: "12:05 PM", asr: "2:48 PM", maghrib: "5:10 PM", isha: "6:22 PM" },
-      27: { fajr: "5:48 AM", sunrise: "6:59 AM", dhuhr: "12:05 PM", asr: "2:47 PM", maghrib: "5:09 PM", isha: "6:21 PM" },
-      28: { fajr: "5:49 AM", sunrise: "7:00 AM", dhuhr: "12:05 PM", asr: "2:47 PM", maghrib: "5:09 PM", isha: "6:21 PM" },
-      29: { fajr: "5:50 AM", sunrise: "7:01 AM", dhuhr: "12:06 PM", asr: "2:47 PM", maghrib: "5:09 PM", isha: "6:21 PM" },
-      30: { fajr: "5:50 AM", sunrise: "7:01 AM", dhuhr: "12:06 PM", asr: "2:47 PM", maghrib: "5:09 PM", isha: "6:21 PM" }
-    };
-
-    function getTimesForDate(year, month, day) {
-      if (month === 10 && NOVEMBER_EXACT_TIMETABLE[day]) {
-        return NOVEMBER_EXACT_TIMETABLE[day];
-      }
-      return { fajr: "5:40 AM", sunrise: "6:51 AM", dhuhr: "12:02 PM", asr: "2:50 PM", maghrib: "5:12 PM", isha: "6:24 PM" };
+    function formatTime(time) {
+      const [hours, minutes] = time.split(":").map(Number);
+      const suffix = hours >= 12 ? "PM" : "AM";
+      return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${suffix}`;
     }
 
-    function addMins(timeStr, mins) {
-      if (!timeStr || timeStr === "-") return "-";
-      let parts = timeStr.split(" ");
-      let timeParts = parts[0].split(":");
-      let h = parseInt(timeParts[0]);
-      let m = parseInt(timeParts[1]);
-      if (parts[1] === "PM" && h !== 12) h += 12;
-      if (parts[1] === "AM" && h === 12) h = 0;
-      let dt = new Date(2000, 0, 1, h, m + mins);
-      let resH = dt.getHours();
-      let resM = dt.getMinutes();
-      let suffix = resH >= 12 ? "PM" : "AM";
-      resH = resH % 12 || 12;
-      return `${resH}:${resM < 10 ? "0" : ""}${resM} ${suffix}`;
+    function getDateKey(year, month, day) {
+      return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+
+    function secondsUntil(ymd, time) {
+      const [year, month, day] = ymd.split("-").map(Number);
+      const [hours, minutes] = time.split(":").map(Number);
+      const now = lumbertonNow();
+      const targetDay = Date.UTC(year, month - 1, day);
+      const currentDay = Date.UTC(now.year, now.month - 1, now.day);
+      return (targetDay - currentDay) / 1000
+        + hours * 3600 + minutes * 60
+        - now.secondsIntoDay;
     }
 
     let selectedYear = 2026, selectedMonth = 10;
 
     function renderSchedule(month, day) {
-      const data = getTimesForDate(selectedYear, month, day);
+      const data = getDayPrayerTimes(getDateKey(selectedYear, month + 1, day));
       const tbody = document.getElementById("prayer-table-body");
       const t = translations[currentLang].prayers;
 
       const rows = [
-        { key: "Fajr", name: t.Fajr, athan: data.fajr, iqamah: addMins(data.fajr, 20) },
-        { key: "Sunrise", name: t.Sunrise, athan: data.sunrise, iqamah: "-" },
-        { key: "Dhuhr", name: t.Dhuhr, athan: data.dhuhr, iqamah: addMins(data.dhuhr, 15) },
-        { key: "Asr", name: t.Asr, athan: data.asr, iqamah: addMins(data.asr, 15) },
-        { key: "Maghrib", name: t.Maghrib, athan: data.maghrib, iqamah: addMins(data.maghrib, 15) },
-        { key: "Isha", name: t.Isha, athan: data.isha, iqamah: addMins(data.isha, 15) }
+        { key: "Fajr", name: t.Fajr, athan: formatTime(data.fajr), iqamah: formatTime(data.iqamah.fajr) },
+        { key: "Sunrise", name: t.Sunrise, athan: formatTime(data.sunrise), iqamah: "-" },
+        { key: "Dhuhr", name: t.Dhuhr, athan: formatTime(data.dhuhr), iqamah: formatTime(data.iqamah.dhuhr) },
+        { key: "Asr", name: t.Asr, athan: formatTime(data.asr), iqamah: formatTime(data.iqamah.asr) },
+        { key: "Maghrib", name: t.Maghrib, athan: formatTime(data.maghrib), iqamah: formatTime(data.iqamah.maghrib) },
+        { key: "Isha", name: t.Isha, athan: formatTime(data.isha), iqamah: formatTime(data.iqamah.isha) }
       ];
 
       tbody.innerHTML = rows.map(r => `
@@ -507,102 +490,60 @@
         </tr>
       `).join("");
 
-      document.getElementById("next-prayer-name").innerText = t.Maghrib;
-      document.getElementById("next-prayer-time").innerText = `${currentLang === 'ar' ? 'الأذان في' : 'Athan at'} ${data.maghrib}`;
+      updateCountdown();
     }
 
-    setInterval(() => {
-      const now = new Date();
+    function updateCountdown() {
+      const nextPrayer = getNextPrayer();
+      const prayerName = translations[currentLang].prayers[
+        nextPrayer.key.charAt(0).toUpperCase() + nextPrayer.key.slice(1)
+      ];
+      const hours = Math.floor(nextPrayer.seconds / 3600);
+      const minutes = Math.floor((nextPrayer.seconds / 60) % 60);
+      const seconds = nextPrayer.seconds % 60;
+
+      document.getElementById("next-prayer-name").innerText = prayerName;
+      document.getElementById("next-prayer-time").innerText =
+        `${currentLang === "ar" ? "الأذان في" : "Athan at"} ${formatTime(nextPrayer.time)}`;
+      document.getElementById("cd-hours").innerText = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").innerText = String(minutes).padStart(2, "0");
+      document.getElementById("cd-secs").innerText = String(seconds).padStart(2, "0");
+
       const monthSelect = document.getElementById("month-select");
       const daySelect = document.getElementById("day-select");
       if (!monthSelect || !daySelect) return;
-      
-      const data = getTimesForDate(selectedYear, parseInt(monthSelect.value), parseInt(daySelect.value || 18));
-      
-      // Determine next upcoming prayer Athan
-      const prayerList = [
-        { name: "Fajr", time: data.fajr },
-        { name: "Sunrise", time: data.sunrise },
-        { name: "Dhuhr", time: data.dhuhr },
-        { name: "Asr", time: data.asr },
-        { name: "Maghrib", time: data.maghrib },
-        { name: "Isha", time: data.isha }
-      ];
 
-      function parseTimeToDate(timeStr) {
-        if (!timeStr || timeStr === "-") return null;
-        let parts = timeStr.split(" ");
-        let tParts = parts[0].split(":");
-        let h = parseInt(tParts[0]), m = parseInt(tParts[1]);
-        if (parts[1] === "PM" && h !== 12) h += 12;
-        if (parts[1] === "AM" && h === 12) h = 0;
-        let d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
-        return d;
-      }
+      const ymd = getDateKey(
+        selectedYear,
+        parseInt(monthSelect.value) + 1,
+        parseInt(daySelect.value || 18)
+      );
+      const data = getDayPrayerTimes(ymd);
 
-      let nextPrayer = prayerList[0];
-      let nextDate = parseTimeToDate(nextPrayer.time);
-      
-      for (let p of prayerList) {
-        let d = parseTimeToDate(p.time);
-        if (d && d > now) {
-          nextPrayer = p;
-          nextDate = d;
-          break;
-        }
-      }
-      if (nextDate <= now) {
-        // If all prayers passed today, next is Fajr tomorrow
-        nextPrayer = prayerList[0];
-        nextDate = parseTimeToDate(nextPrayer.time);
-        nextDate.setDate(nextDate.getDate() + 1);
-      }
+      Object.entries(data.iqamah).forEach(([key, time]) => {
+        const element = document.getElementById(`iqamah-cd-${key.charAt(0).toUpperCase() + key.slice(1)}`);
+        if (!element) return;
 
-      document.getElementById("next-prayer-name").innerText = nextPrayer.name;
-      document.getElementById("next-prayer-time").innerText = `${currentLang === 'ar' ? 'الأذان في' : 'Athan at'} ${nextPrayer.time}`;
-
-      let diff = nextDate - now;
-      if (diff > 0) {
-        let hrs = Math.floor(diff / (1000 * 60 * 60));
-        let mins = Math.floor((diff / (1000 * 60)) % 60);
-        let secs = Math.floor((diff / 1000) % 60);
-        document.getElementById("cd-hours").innerText = String(hrs).padStart(2, '0');
-        document.getElementById("cd-mins").innerText = String(mins).padStart(2, '0');
-        document.getElementById("cd-secs").innerText = String(secs).padStart(2, '0');
-      }
-
-      const prayersWithIqamah = [
-        { key: "Fajr", time: addMins(data.fajr, 20) },
-        { key: "Dhuhr", time: addMins(data.dhuhr, 15) },
-        { key: "Asr", time: addMins(data.asr, 15) },
-        { key: "Maghrib", time: addMins(data.maghrib, 15) },
-        { key: "Isha", time: addMins(data.isha, 15) }
-      ];
-
-      prayersWithIqamah.forEach(p => {
-        let parts = p.time.split(" ");
-        let tParts = parts[0].split(":");
-        let h = parseInt(tParts[0]), m = parseInt(tParts[1]);
-        if (parts[1] === "PM" && h !== 12) h += 12;
-        if (parts[1] === "AM" && h === 12) h = 0;
-
-        let targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
-        let diff = targetDate - now;
-
-        let el = document.getElementById(`iqamah-cd-${p.key}`);
-        if (el) {
-          if (diff > 0) {
-            let hrs = Math.floor(diff / (1000 * 60 * 60));
-            let mins = Math.floor((diff / (1000 * 60)) % 60);
-            let secs = Math.floor((diff / 1000) % 60);
-            let timeStr = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m ${secs}s`;
-            el.innerText = currentLang === 'ar' ? `⏳ متبقي ${timeStr} للإقامة` : `⏳ ${timeStr} left to Iqamah`;
-          } else {
-            el.innerText = currentLang === 'ar' ? "⏳ اقيمت الصلاة" : "⏳ Iqamah passed";
-          }
+        const diff = secondsUntil(ymd, time);
+        if (diff > 0) {
+          const remainingHours = Math.floor(diff / 3600);
+          const remainingMinutes = Math.floor((diff / 60) % 60);
+          const remainingSeconds = diff % 60;
+          const remaining = remainingHours > 0
+            ? `${remainingHours}h ${remainingMinutes}m`
+            : `${remainingMinutes}m ${remainingSeconds}s`;
+          element.innerText = currentLang === "ar"
+            ? `⏳ متبقي ${remaining} للإقامة`
+            : `⏳ ${remaining} left to Iqamah`;
+        } else {
+          element.innerText = currentLang === "ar"
+            ? "⏳ اقيمت الصلاة"
+            : "⏳ Iqamah passed";
         }
       });
-    }, 1000);
+    }
+
+    setInterval(updateCountdown, 1000);
 
     document.getElementById("theme-btn").addEventListener("click", () => {
       let isDark = document.documentElement.getAttribute("data-theme") === "dark";
