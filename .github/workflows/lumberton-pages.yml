@@ -1,0 +1,48 @@
+name: Publish Lumberton website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: lumberton-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepare website
+        env:
+          SCHOOL_FORM_ID: ${{ vars.SCHOOL_FORM_ID }}
+        run: |
+          mkdir -p _site
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          value = os.environ.get("SCHOOL_FORM_ID", "").strip()
+          if value and not re.fullmatch(r"[a-zA-Z0-9]{6,32}", value):
+              raise SystemExit("SCHOOL_FORM_ID must contain only the public form ID after /f/ in your Formspree URL.")
+          page = Path("index.html").read_text()
+          Path("_site/index.html").write_text(page.replace("__SCHOOL_FORM_ID__", value))
+          PY
+          for file in CNAME icon.svg manifest.json sw.js firebase-messaging-sw.js images; do
+            if [ -e "$file" ]; then cp -R "$file" _site/; fi
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy website
+        id: deploy
+        uses: actions/deploy-pages@v4

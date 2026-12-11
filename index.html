@@ -1,721 +1,197 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Islamic Center of Lumberton</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-color: #0d1527;
-      --card-bg: #162238;
-      --card-border: #233554;
-      --text-color: #f8fafc;
-      --text-muted: #94a3b8;
-      --emerald-accent: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.25);
-      --gold-accent: #fbbf24;
-      --gold-glow: rgba(251, 191, 36, 0.2);
-      --blue-accent: #38bdf8;
-    }
-    [data-theme="light"] {
-      --bg-color: #f8fafc;
-      --card-bg: #ffffff;
-      --card-border: #e2e8f0;
-      --text-color: #0f172a;
-      --text-muted: #64748b;
-      --emerald-accent: #059669;
-      --emerald-glow: rgba(5, 150, 105, 0.15);
-      --gold-accent: #d97706;
-      --blue-accent: #0284c7;
-    }
-    * { box-sizing: border-box; }
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      margin: 0;
-      padding: 0;
-      line-height: 1.6;
-      transition: background-color 0.3s, color 0.3s;
-    }
-    body[dir="rtl"] { direction: rtl; text-align: right; }
-    .site-header {
-      background: var(--card-bg);
-      border-bottom: 1px solid var(--card-border);
-      padding: 1rem 2rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .logo-text { font-size: 1.3rem; font-weight: 800; color: var(--emerald-accent); }
-    .nav-menu { display: flex; gap: 1.5rem; list-style: none; padding: 0; margin: 0; flex-wrap: wrap; }
-    .nav-link { color: var(--text-color); text-decoration: none; font-weight: 600; transition: color 0.2s; }
-    .nav-link:hover { color: var(--emerald-accent); }
-    .controls-group { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
-    .btn {
-      padding: 0.5rem 1rem;
-      border-radius: 0.6rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      color: var(--text-color);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .btn:hover { border-color: var(--emerald-accent); }
-    .btn-primary { background: var(--emerald-accent); color: #fff; font-weight: 700; border: none; }
-    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
-    .hero-header { text-align: center; margin-bottom: 2rem; }
-    .bismillah-text { font-family: 'Amiri', serif; font-size: 2.5rem; color: var(--gold-accent); margin-bottom: 0.25rem; }
-    .hero-title { font-size: 2.5rem; font-weight: 800; margin: 0 0 0.5rem 0; }
-    .hero-subtitle { color: var(--text-muted); margin: 0 0 1.25rem 0; }
-    .info-badges { display: flex; justify-content: center; gap: 0.875rem; flex-wrap: wrap; }
-    .badge-item {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      padding: 0.5rem 1.1rem;
-      border-radius: 2rem;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text-color);
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-    .badge-item:hover { border-color: var(--emerald-accent); color: var(--emerald-accent); }
-    .hero-upcoming-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 1.5rem;
-      padding: 2.5rem 2rem;
-      text-align: center;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.2);
-    }
-    .upcoming-tag {
-      display: inline-block;
-      background: var(--emerald-glow);
-      color: var(--emerald-accent);
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 0.35rem 1rem;
-      border-radius: 2rem;
-      margin-bottom: 0.75rem;
-    }
-    .upcoming-name { font-size: 3.25rem; font-weight: 800; margin: 0; }
-    .upcoming-time-str { font-size: 1.25rem; color: var(--gold-accent); font-weight: 700; margin-bottom: 1.25rem; }
-    .countdown-boxes { display: flex; justify-content: center; gap: 1rem; margin: 1.5rem 0; }
-    .countdown-unit {
-      background: var(--bg-color);
-      border: 1px solid var(--card-border);
-      padding: 0.875rem 1.25rem;
-      border-radius: 1rem;
-      min-width: 80px;
-    }
-    .countdown-value { font-size: 2rem; font-weight: 800; color: var(--emerald-accent); line-height: 1; }
-    .countdown-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; margin-top: 0.35rem; }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 1.25rem;
-      padding: 2rem;
-      margin-bottom: 2rem;
-    }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
-    .card-title { margin: 0; font-size: 1.5rem; font-weight: 800; }
-    .card-subtitle { margin: 0; color: var(--text-muted); font-size: 0.875rem; }
-    .form-select, .form-input {
-      background: var(--bg-color);
-      color: var(--text-color);
-      border: 1px solid var(--card-border);
-      padding: 0.6rem 1rem;
-      border-radius: 0.6rem;
-      font-family: inherit;
-      font-weight: 600;
-    }
-    .form-input { width: 100%; }
-    .form-group { margin-bottom: 1.25rem; }
-    .form-label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem; }
-    .prayer-table { width: 100%; border-collapse: collapse; text-align: left; }
-    body[dir="rtl"] .prayer-table { text-align: right; }
-    .prayer-table th, .prayer-table td { padding: 1rem; border-bottom: 1px solid var(--card-border); vertical-align: middle; }
-    .prayer-table th { color: var(--text-muted); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; }
-    .badge-iqamah {
-      background: var(--emerald-glow);
-      color: var(--emerald-accent);
-      padding: 0.3rem 0.85rem;
-      border-radius: 1rem;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: inline-block;
-    }
-    .iqamah-countdown {
-      font-size: 0.75rem;
-      color: var(--gold-accent);
-      margin-top: 0.35rem;
-      font-weight: 700;
-      background: var(--bg-color);
-      border: 1px solid var(--card-border);
-      padding: 0.25rem 0.5rem;
-      border-radius: 0.4rem;
-      display: inline-block;
-    }
-    .main-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 2rem;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
-    .services-column {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-    .service-list {
-      list-style-type: none;
-      padding: 0;
-      margin: 0;
-    }
-    .service-list li {
-      padding: 0.65rem 0;
-      border-bottom: 1px solid var(--card-border);
-      font-size: 0.95rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-    .service-list li:last-child { border-bottom: none; }
-    .program-title { font-size: 1.3rem; font-weight: 800; margin: 0 0 0.5rem 0; }
-    .program-time { color: var(--emerald-accent); font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; }
-    .program-desc { color: var(--text-muted); font-size: 0.925rem; margin: 0; }
-    .social-links {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
-  </style>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging-compat.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Official prayer timetable, visitor information and weekend school registration for the Islamic Center of Lumberton, North Carolina.">
+<title>Islamic Center of Lumberton</title>
+<style>
+:root{color-scheme:light;--paper:#faf8f1;--card:#fffef9;--ink:#183a31;--soft:#425b51;--line:#ccd5cb;--green:#123e33;--gold:#efcf89}
+:root.dark{color-scheme:dark;--paper:#12251e;--card:#1b3028;--ink:#f6f3e6;--soft:#c7d4ca;--line:#476052}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.22em}
+button,input,textarea{font:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #c18a21;outline-offset:3px}
+.wrap{width:min(1100px,calc(100% - 2rem));margin-inline:auto}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.bar,nav,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.bar{justify-content:space-between;padding-block:.9rem}
+.brand{font-weight:750;text-decoration:none}
+nav{font-size:.92rem}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav button{background:transparent;color:inherit;border:1px solid var(--line);border-radius:.4rem;padding:.35rem .65rem}
+.hero,footer{background:var(--green);color:#fffaf0}
+.hero .wrap{padding-block:clamp(2.6rem,6vw,5rem)}
+.arabic{color:var(--gold);width:fit-content;font:1.5rem/1.8 Georgia,serif;margin:0}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:0}
+h1{font-size:clamp(2.8rem,7vw,5.8rem);max-width:14ch;margin:.6rem 0}
+h2{font-size:clamp(2rem,4vw,3.1rem)}
+h3{font-size:1.45rem}
+.actions{margin-top:1.3rem}
+.cta{background:var(--gold);color:#17372d;border:0;border-radius:.4rem;padding:.72rem 1.1rem;font-weight:700;text-decoration:none}
+section.content{padding-block:clamp(2rem,5vw,4rem);border-bottom:1px solid var(--line)}
+.split,.cards,.fields{display:grid;gap:1.25rem}
+.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(1.3rem,5vw,4rem)}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));margin-top:1.4rem}
+.card,form{background:var(--card);border:1px solid var(--line);padding:1.35rem;border-radius:.65rem}
+.card{border-top:3px solid #b3985c}
+.card p{margin:.65rem 0 0;color:var(--soft)}
+.times{padding:0;list-style:none}
+.times li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.times b{white-space:nowrap}
+.widget{background:white;border:1px solid var(--line);border-radius:.65rem;overflow:hidden}
+iframe{display:block;width:100%;height:620px;border:0}
+details{margin-top:1rem}
+summary{padding:.65rem 0;font-weight:700}
+.month{height:650px;background:white}
+.fields{border:0;margin:0;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))}
+label{font-weight:600}
+input,textarea{display:block;width:100%;margin-top:.35rem;padding:.6rem;border-radius:.3rem;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.wide{grid-column:1/-1}
+button:disabled{opacity:.55;cursor:default}
+footer{padding:1.5rem 0}
+.skip{position:absolute;inset-inline-start:1rem;top:-5rem;background:white;color:black;padding:.5rem}
+.skip:focus{top:.5rem}
+@media(max-width:720px){.split{grid-template-columns:1fr}.bar,nav{gap:.7rem}.widget{order:initial}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-container">
-      <div class="logo-text" id="logo-title">Islamic Center of Lumberton</div>
-      <nav class="nav-menu">
-        <a href="#schedule" class="nav-link" id="nav-schedule">Prayer Times</a>
-        <a href="#services" class="nav-link" id="nav-services">Services</a>
-        <a href="#school-section" class="nav-link" id="nav-school">School</a>
-        <a href="https://sites.google.com/view/islamiccenteroflumberton/home" target="_blank" class="nav-link" id="nav-website">Website</a>
-      </nav>
-      <div class="controls-group">
-        <button id="alerts-btn" class="btn">🔔 Alerts: Off</button>
-        <button id="lang-btn" class="btn">🌐 العربية</button>
-        <button id="theme-btn" class="btn">🌙 Dark</button>
-        <a href="https://givebutter.com/NfHi5l" target="_blank" rel="noopener noreferrer" id="donate-btn" class="btn btn-primary">Donate / Pay Dues</a>
-      </div>
-    </div>
-  </header>
+<a class="skip" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="#main" data-ar="المركز الإسلامي في لومبرتون">Islamic Center of Lumberton</a>
+<nav>
+<a href="#prayers" data-ar="أوقات الصلاة">Prayer times</a>
+<a href="#services" data-ar="الخدمات">Services</a>
+<a href="#school" data-ar="تسجيل الطلاب">School registration</a>
+<button id="lang" type="button" lang="ar" hidden>العربية</button>
+<button id="theme" type="button" aria-pressed="false" data-ar="الوضع الليلي" hidden>Dark mode</button>
+</nav></div></header>
 
-  <main class="container">
-    <div class="hero-header">
-      <div class="bismillah-text">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-      <h1 class="hero-title" id="main-title">Islamic Center of Lumberton</h1>
-      <p class="hero-subtitle" id="main-subtitle">Serving the Muslim community in Lumberton and Robeson County, North Carolina.</p>
-      <div class="info-badges">
-        <a href="https://www.google.com/maps/dir/?api=1&destination=104+South+Chestnut+St,+Lumberton,+NC+28358" target="_blank" class="badge-item" id="badge-dir">📍 104 South Chestnut St, Lumberton, NC (Get Directions)</a>
-        <a href="tel:9108023212" class="badge-item">📞 (910) 802-3212</a>
-        <a href="https://givebutter.com/NfHi5l" target="_blank" class="badge-item" id="support-badge">🤲 Support the Masjid</a>
-      </div>
-    </div>
+<main id="main">
+<section class="hero"><div class="wrap">
+<p class="arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+<h1 data-ar="المركز الإسلامي في لومبرتون">Islamic Center of Lumberton</h1>
+<p data-ar="نرحب بكم للصلاة والتعلم في لومبرتون بولاية كارولاينا الشمالية.">Join us for prayer and learning in Lumberton, North Carolina.</p>
+<div class="actions">
+<a class="cta" href="#prayers" data-ar="عرض أوقات الصلاة">View prayer times</a>
+<a href="https://maps.app.goo.gl/EmPaLdiMJdfrarz29" data-ar="الاتجاهات إلى المركز">Get directions</a>
+<a href="https://givebutter.com/NfHi5l" data-ar="تبرع للمركز">Donate</a>
+</div></div></section>
 
-    <!-- Centered Upcoming Prayer Card -->
-    <section class="hero-upcoming-card">
-      <span class="upcoming-tag" id="upcoming-label">Upcoming Prayer</span>
-      <h2 id="next-prayer-name" class="upcoming-name">Maghrib</h2>
-      <div id="next-prayer-time" class="upcoming-time-str">Athan at 5:12 PM</div>
-      <div class="countdown-boxes">
-        <div class="countdown-unit"><div id="cd-hours" class="countdown-value">00</div><div class="countdown-label" id="lbl-hours">Hours</div></div>
-        <div class="countdown-unit"><div id="cd-mins" class="countdown-value">00</div><div class="countdown-label" id="lbl-mins">Mins</div></div>
-        <div class="countdown-unit"><div id="cd-secs" class="countdown-value">00</div><div class="countdown-label" id="lbl-secs">Secs</div></div>
-      </div>
-    </section>
+<section id="prayers" class="content"><div class="wrap split">
+<div>
+<h2 data-ar="أوقات الصلاة">Prayer times</h2>
+<p data-ar="يعرض الجدول الرسمي أوقات الفجر والشروق والظهر والعصر والمغرب والعشاء بالتوقيت المحلي لمدينة لومبرتون.">The center’s official timetable shows Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha in Lumberton local time. Use the arrows on the timetable to change days.</p>
+<ul class="times">
+<li><span data-ar="خطبة الجمعة طوال العام">Friday khutbah, year-round</span><b>1:00 PM</b></li>
+<li><span data-ar="صلاة عيد الفطر وعيد الأضحى">Eid al-Fitr and Eid al-Adha prayers</span><b>8:00 AM</b></li>
+</ul>
+<h3 data-ar="الإقامة بعد الأذان">Iqamah after athan</h3>
+<p data-ar="تقام الفجر بعد ٢٠ دقيقة. وتقام الظهر والعصر والمغرب والعشاء بعد ١٥ دقيقة. وفي رمضان تقام العشاء بعد ٣٠ دقيقة.">Fajr iqamah is 20 minutes after athan. Dhuhr, Asr, Maghrib and Isha are 15 minutes after athan. During Ramadan, Isha iqamah is 30 minutes after athan.</p>
+</div>
+<div class="widget">
+<iframe title="Official daily prayer and iqamah times for Lumberton"
+src="https://timing.athanplus.com/masjid/widgets/embed?theme=1&amp;masjid_id=x8K958Kp"></iframe>
+</div></div>
+<div class="wrap"><details id="monthly"><summary data-ar="عرض التقويم الشهري">View monthly prayer calendar</summary>
+<iframe class="month" title="Official monthly prayer calendar for Lumberton" loading="lazy"
+src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x8K958Kp"></iframe>
+</details></div></section>
 
-    <!-- Main Content Grid -->
-    <div class="main-grid">
-      <div class="left-column">
-        <section id="schedule" class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title" id="sched-title">Monthly Prayer Schedule</h2>
-              <p class="card-subtitle" id="sched-sub">Automatic Timetable Generator for Lumberton, NC</p>
-            </div>
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <select id="month-select" class="form-select">
-                <option value="9">October 2026</option>
-                <option value="10" selected>November 2026</option>
-                <option value="11">December 2026</option>
-                <option value="0">January 2027</option>
-                <option value="1">February 2027</option>
-                <option value="2">March 2027</option>
-                <option value="3">April 2027</option>
-                <option value="4">May 2027</option>
-                <option value="5">June 2027</option>
-                <option value="6">July 2027</option>
-                <option value="7">August 2027</option>
-                <option value="8">September 2027</option>
-                <option value="9">October 2027</option>
-                <option value="10">November 2027</option>
-                <option value="11">December 2027</option>
-              </select>
-              <select id="day-select" class="form-select"></select>
-            </div>
-          </div>
-          <table class="prayer-table">
-            <thead>
-              <tr>
-                <th id="th-prayer">Prayer</th>
-                <th id="th-athan">Athan</th>
-                <th id="th-iqamah">Iqamah & Live Countdown</th>
-              </tr>
-            </thead>
-            <tbody id="prayer-table-body"></tbody>
-          </table>
-        </section>
+<section id="services" class="content"><div class="wrap">
+<h2 data-ar="خدمات المركز">Center services</h2>
+<div class="cards">
+<article class="card"><h3 data-ar="مدرسة نهاية الأسبوع">Weekend school</h3>
+<p data-ar="دروس القرآن واللغة العربية والدراسات الإسلامية يومي السبت والأحد.">Quran, Arabic and Islamic studies classes meet on Saturdays and Sundays.</p>
+<a href="#school" data-ar="تسجيل طالب">Register a student</a></article>
+<article class="card"><h3 data-ar="الإرشاد والتواصل">Guidance &amp; outreach</h3>
+<p data-ar="يقدم المركز الإرشاد الديني والتعريف بالإسلام لغير المسلمين.">The center offers religious counseling and guidance, as well as outreach for neighbors interested in Islam.</p></article>
+<article class="card"><h3 data-ar="الزواج والجنائز">Weddings &amp; funerals</h3>
+<p data-ar="يخدم المركز حفلات الزواج والمناسبات الإسلامية، ويوفر غرفة لتجهيز الجنائز بالتعاون مع مقبرة المهاجرين.">The center supports Islamic weddings and functions, and provides a funeral room in coordination with Muhajreen Cemetery.</p></article>
+<article class="card"><h3 data-ar="الأنشطة الرياضية">Community recreation</h3>
+<p data-ar="يوفر مركز الترفيه أنشطة رياضية للمجتمع.">The recreation center offers sports activities for the community.</p></article>
+<article class="card"><h3 data-ar="زيارة المركز">Visit the center</h3>
+<p dir="ltr">104 South Chestnut Street<br>Lumberton, NC 28358</p>
+<a href="tel:+19108023212" dir="ltr">(910) 802-3212</a> · <a href="https://wa.me/19108023212">WhatsApp</a></article>
+</div></div></section>
 
-        <!-- Weekend Islamic School Section -->
-        <section id="school-section" class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title" id="school-title-text">📖 Weekend Islamic School</h2>
-              <p class="card-subtitle" id="school-sub-text">Saturdays & Sundays | Arabic, Islamic Studies & Quran</p>
-            </div>
-          </div>
-          <form id="school-registration-form" onsubmit="event.preventDefault(); alert('Student registration submitted successfully! We will contact you soon.'); this.reset();">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
-              <div class="form-group"><label class="form-label" id="lbl-parent">Parent / Guardian Name</label><input type="text" class="form-input" placeholder="e.g. Mohamed Obaid" required></div>
-              <div class="form-group"><label class="form-label" id="lbl-email">Email Address</label><input type="email" class="form-input" placeholder="parent@example.com" required></div>
-              <div class="form-group"><label class="form-label" id="lbl-phone">Phone Number</label><input type="tel" class="form-input" placeholder="(910) 000-0000" required></div>
-              <div class="form-group"><label class="form-label" id="lbl-student">Student Name(s) & Age(s)</label><input type="text" class="form-input" placeholder="e.g. Ahmad (Age 8)" required></div>
-            </div>
-            <button type="submit" class="btn btn-primary" id="btn-submit-school" style="margin-top: 1rem; width: 100%; justify-content: center;">Submit Student Registration</button>
-          </form>
-        </section>
-      </div>
+<section id="school" class="content"><div class="wrap split">
+<div><h2 data-ar="تسجيل طلاب مدرسة نهاية الأسبوع">Weekend school registration</h2>
+<p data-ar="يرجى من ولي الأمر تعبئة النموذج. سيتواصل المركز معكم لتأكيد التسجيل.">A parent or guardian should complete this form. The center will follow up to confirm enrollment.</p></div>
+<form id="registration" data-form-id="__SCHOOL_FORM_ID__">
+<fieldset class="fields" disabled>
+<label><span data-ar="اسم ولي الأمر">Parent or guardian name</span><input name="guardian" required autocomplete="name" maxlength="120"></label>
+<label><span data-ar="البريد الإلكتروني">Email address</span><input name="email" type="email" required autocomplete="email"></label>
+<label><span data-ar="رقم الهاتف">Phone number</span><input name="phone" type="tel" required autocomplete="tel" maxlength="40"></label>
+<label class="wide"><span data-ar="أسماء الطلاب وأعمارهم">Student names and ages</span><textarea name="students" required rows="2" maxlength="360"></textarea></label>
+<button class="cta wide" type="submit" data-ar="إرسال طلب التسجيل">Submit registration</button>
+</fieldset>
+<p id="status" role="status">For registration assistance, call the center.</p>
+<a href="tel:+19108023212" dir="ltr">(910) 802-3212</a>
+</form></div></section>
+</main>
+<footer><div class="wrap bar"><span data-ar="المركز الإسلامي في لومبرتون">Islamic Center of Lumberton</span>
+<a href="https://www.facebook.com/IslamicCenterofLumberton" data-ar="المركز على فيسبوك">Find us on Facebook</a></div></footer>
 
-      <!-- Right Column: Services (Jumu'ah, Eids & All Center Services) -->
-      <div class="services-column" id="services">
-        <div class="card">
-          <div style="font-size: 2rem; margin-bottom: 0.5rem;">🕌</div>
-          <h3 class="program-title" id="jumuah-title">Jumu'ah Prayer</h3>
-          <div class="program-time" id="jumuah-time">Khutbah Start All Year Long: 1:00 PM</div>
-          <p class="program-desc" id="jumuah-desc">Friday Congregational Prayer. Join us for Khutbah followed by Jumu'ah prayer.</p>
-        </div>
-        <div class="card">
-          <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌙</div>
-          <h3 class="program-title" id="eid-title">Eid Prayers</h3>
-          <div class="program-time" id="eid-time" style="color: var(--gold-accent);">Both Eids Prayers: 8:00 AM</div>
-          <p class="program-desc" id="eid-desc">Special Eid al-Fitr & Eid al-Adha prayer gatherings for the whole family.</p>
-        </div>
-
-        <div class="card">
-          <h3 class="program-title" id="services-title">Our Center Services</h3>
-          <ul class="service-list" id="services-list-content">
-            <li>✅ <strong>Five Daily Prayers:</strong> Always Open. Iqamah intervals: Fajr 20 Min; Dhuhr, Asr, Maghrib & Isha 15 Min (30 Min for Isha during Ramadan).</li>
-            <li>✅ <strong>Weekend Classes:</strong> Saturday & Sunday for Arabic, Islamic Studies & Quran.</li>
-            <li>✅ <strong>Recreation Center:</strong> Sports activities and community engagement.</li>
-            <li>✅ <strong>Religious Counseling:</strong> Spiritual guidance and counseling.</li>
-            <li>✅ <strong>Islamic Weddings & Functions:</strong> Facilities and coordination.</li>
-            <li>✅ <strong>Dawah:</strong> Outreach and support for non-Muslims.</li>
-            <li>✅ <strong>Funeral Services:</strong> Funeral room at the Islamic Center of Lumberton in correlation with Muhajreen Cemetery.</li>
-          </ul>
-          <div class="social-links">
-            <a href="https://sites.google.com/view/islamiccenteroflumberton/home" target="_blank" class="btn">🌐 Official Website</a>
-            <a href="https://www.facebook.com/IslamicCenterofLumberton" target="_blank" class="btn">📘 Facebook Page</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <script>
-    const firebaseConfig = { apiKey: "AIzaSyC_oAsF6b9sjXHzD0gessQCknqJROjd5c", projectId: "athan-app-e3dec", messagingSenderId: "945830754340", appId: "1:945830754340:web:3ef17560a0bd1a916a00b1" };
-    firebase.initializeApp(firebaseConfig);
-    const messaging = firebase.messaging();
-
-    let currentLang = 'en';
-
-    const translations = {
-      en: {
-        logo: "Islamic Center of Lumberton",
-        navSched: "Prayer Times",
-        navServices: "Services",
-        navSchool: "School",
-        navWebsite: "Website",
-        alertsOff: "🔔 Alerts: Off",
-        alertsOn: "🔔 Alerts: On",
-        themeDark: "🌙 Dark",
-        themeLight: "☀️ Light",
-        donate: "Donate / Pay Dues",
-        subTitle: "Serving the Muslim community in Lumberton and Robeson County, North Carolina.",
-        dirBadge: "📍 104 South Chestnut St, Lumberton, NC (Get Directions)",
-        supportBadge: "🤲 Support the Masjid",
-        upcomingTag: "Upcoming Prayer",
-        schedTitle: "Monthly Prayer Schedule",
-        schedSub: "Automatic Timetable Generator for Lumberton, NC",
-        thPrayer: "Prayer",
-        thAthan: "Athan",
-        thIqamah: "Iqamah & Live Countdown",
-        jumuahTitle: "Jumu'ah Prayer",
-        jumuahTime: "Khutbah Start All Year Long: 1:00 PM",
-        jumuahDesc: "Friday Congregational Prayer. Join us for Khutbah followed by Jumu'ah prayer.",
-        eidTitle: "Eid Prayers",
-        eidTime: "Both Eids Prayers: 8:00 AM",
-        eidDesc: "Special Eid al-Fitr & Eid al-Adha prayer gatherings for the whole family.",
-        servicesTitle: "Our Center Services",
-        schoolTitle: "📖 Weekend Islamic School",
-        schoolSub: "Saturdays & Sundays | Arabic, Islamic Studies & Quran",
-        lblParent: "Parent / Guardian Name",
-        lblEmail: "Email Address",
-        lblPhone: "Phone Number",
-        lblStudent: "Student Name(s) & Age(s)",
-        btnSubmit: "Submit Student Registration",
-        prayers: { Fajr: "Fajr", Sunrise: "Sunrise", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" }
-      },
-      ar: {
-        logo: "المركز الإسلامي في لومبرتون",
-        navSched: "أوقات الصلاة",
-        navServices: "الخدمات",
-        navSchool: "المدرسة",
-        navWebsite: "الموقع الإلكتروني",
-        alertsOff: "🔔 التنبيهات: معطلة",
-        alertsOn: "🔔 التنبيهات: مفعلة",
-        themeDark: "🌙 الليلي",
-        themeLight: "☀️ النهاري",
-        donate: "تبرع / دفع الاشتراكات",
-        subTitle: "خدمة الجالية المسلمة في لومبرتون ومقاطعة روبيسون، كارولينا الشمالية.",
-        dirBadge: "📍 104 South Chestnut St, Lumberton, NC (الاتجاهات)",
-        supportBadge: "🤲 ادعم المسجد",
-        upcomingTag: "الصلاة القادمة",
-        schedTitle: "جدول الصلاة الشهري",
-        schedSub: "مولد جدول المواقيت التلقائي لومبرتون، كارولينا الشمالية",
-        thPrayer: "الصلاة",
-        thAthan: "الأذان",
-        thIqamah: "الإقامة والعد التنازلي",
-        jumuahTitle: "صلاة الجمعة",
-        jumuahTime: "بداية خطبة الجمعة طوال العام: 1:00 ظهراً",
-        jumuahDesc: "صلاة الجمعة الجماعية. انضم إلينا لحضور الخطبة تليها صلاة الجمعة.",
-        eidTitle: "صلاة العيد",
-        eidTime: "صلوات العيدين تبدأ الساعة: 8:00 صباحاً",
-        eidDesc: "تجمعات صلاة عيد الفطر وعيد الأضحى المبارك لجميع أفراد العائلة.",
-        servicesTitle: "خدمات المركز",
-        schoolTitle: "📖 المدرسة الإسلامية الأسبوعية",
-        schoolSub: "السبت والأحد | اللغة العربية، الدراسات الإسلامية والقرآن الكريم",
-        lblParent: "اسم ولي الأمر",
-        lblEmail: "البريد الإلكتروني",
-        lblPhone: "رقم الهاتف",
-        lblStudent: "اسم الطالب (الطلاب) وأعمارهم",
-        btnSubmit: "إرسال تسجيل الطالب",
-        prayers: { Fajr: "الفجر", Sunrise: "الشروق", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" }
-      }
-    };
-
-    const NOVEMBER_EXACT_TIMETABLE = {
-      18: { fajr: "5:40 AM", sunrise: "6:51 AM", dhuhr: "12:02 PM", asr: "2:50 PM", maghrib: "5:12 PM", isha: "6:24 PM" },
-      19: { fajr: "5:41 AM", sunrise: "6:52 AM", dhuhr: "12:02 PM", asr: "2:50 PM", maghrib: "5:12 PM", isha: "6:24 PM" },
-      20: { fajr: "5:42 AM", sunrise: "6:53 AM", dhuhr: "12:03 PM", asr: "2:49 PM", maghrib: "5:11 PM", isha: "6:23 PM" },
-      21: { fajr: "5:43 AM", sunrise: "6:54 AM", dhuhr: "12:03 PM", asr: "2:49 PM", maghrib: "5:11 PM", isha: "6:23 PM" },
-      22: { fajr: "5:44 AM", sunrise: "6:55 AM", dhuhr: "12:03 PM", asr: "2:49 PM", maghrib: "5:11 PM", isha: "6:23 PM" },
-      23: { fajr: "5:44 AM", sunrise: "6:55 AM", dhuhr: "12:04 PM", asr: "2:48 PM", maghrib: "5:10 PM", isha: "6:22 PM" },
-      24: { fajr: "5:45 AM", sunrise: "6:56 AM", dhuhr: "12:04 PM", asr: "2:48 PM", maghrib: "5:10 PM", isha: "6:22 PM" },
-      25: { fajr: "5:46 AM", sunrise: "6:57 AM", dhuhr: "12:04 PM", asr: "2:48 PM", maghrib: "5:10 PM", isha: "6:22 PM" },
-      26: { fajr: "5:47 AM", sunrise: "6:58 AM", dhuhr: "12:05 PM", asr: "2:48 PM", maghrib: "5:10 PM", isha: "6:22 PM" },
-      27: { fajr: "5:48 AM", sunrise: "6:59 AM", dhuhr: "12:05 PM", asr: "2:47 PM", maghrib: "5:09 PM", isha: "6:21 PM" },
-      28: { fajr: "5:49 AM", sunrise: "7:00 AM", dhuhr: "12:05 PM", asr: "2:47 PM", maghrib: "5:09 PM", isha: "6:21 PM" },
-      29: { fajr: "5:50 AM", sunrise: "7:01 AM", dhuhr: "12:06 PM", asr: "2:47 PM", maghrib: "5:09 PM", isha: "6:21 PM" },
-      30: { fajr: "5:50 AM", sunrise: "7:01 AM", dhuhr: "12:06 PM", asr: "2:47 PM", maghrib: "5:09 PM", isha: "6:21 PM" }
-    };
-
-    function getTimesForDate(year, month, day) {
-      if (month === 10 && NOVEMBER_EXACT_TIMETABLE[day]) {
-        return NOVEMBER_EXACT_TIMETABLE[day];
-      }
-      return { fajr: "5:40 AM", sunrise: "6:51 AM", dhuhr: "12:02 PM", asr: "2:50 PM", maghrib: "5:12 PM", isha: "6:24 PM" };
-    }
-
-    function addMins(timeStr, mins) {
-      if (!timeStr || timeStr === "-") return "-";
-      let parts = timeStr.split(" ");
-      let timeParts = parts[0].split(":");
-      let h = parseInt(timeParts[0]);
-      let m = parseInt(timeParts[1]);
-      if (parts[1] === "PM" && h !== 12) h += 12;
-      if (parts[1] === "AM" && h === 12) h = 0;
-      let dt = new Date(2000, 0, 1, h, m + mins);
-      let resH = dt.getHours();
-      let resM = dt.getMinutes();
-      let suffix = resH >= 12 ? "PM" : "AM";
-      resH = resH % 12 || 12;
-      return `${resH}:${resM < 10 ? "0" : ""}${resM} ${suffix}`;
-    }
-
-    let selectedYear = 2026, selectedMonth = 10;
-
-    function renderSchedule(month, day) {
-      const data = getTimesForDate(selectedYear, month, day);
-      const tbody = document.getElementById("prayer-table-body");
-      const t = translations[currentLang].prayers;
-
-      const rows = [
-        { key: "Fajr", name: t.Fajr, athan: data.fajr, iqamah: addMins(data.fajr, 20) },
-        { key: "Sunrise", name: t.Sunrise, athan: data.sunrise, iqamah: "-" },
-        { key: "Dhuhr", name: t.Dhuhr, athan: data.dhuhr, iqamah: addMins(data.dhuhr, 15) },
-        { key: "Asr", name: t.Asr, athan: data.asr, iqamah: addMins(data.asr, 15) },
-        { key: "Maghrib", name: t.Maghrib, athan: data.maghrib, iqamah: addMins(data.maghrib, 15) },
-        { key: "Isha", name: t.Isha, athan: data.isha, iqamah: addMins(data.isha, 15) }
-      ];
-
-      tbody.innerHTML = rows.map(r => `
-        <tr>
-          <td><strong>${r.name}</strong></td>
-          <td>${r.athan}</td>
-          <td>
-            ${r.iqamah !== "-" ? `
-              <span class="badge-iqamah">${r.iqamah}</span>
-              <div class="iqamah-countdown" id="iqamah-cd-${r.key}">⏳ calculating...</div>
-            ` : "-"}
-          </td>
-        </tr>
-      `).join("");
-
-      document.getElementById("next-prayer-name").innerText = t.Maghrib;
-      document.getElementById("next-prayer-time").innerText = `${currentLang === 'ar' ? 'الأذان في' : 'Athan at'} ${data.maghrib}`;
-    }
-
-    setInterval(() => {
-      const now = new Date();
-      const monthSelect = document.getElementById("month-select");
-      const daySelect = document.getElementById("day-select");
-      if (!monthSelect || !daySelect) return;
-      
-      const data = getTimesForDate(selectedYear, parseInt(monthSelect.value), parseInt(daySelect.value || 18));
-      
-      // Determine next upcoming prayer Athan
-      const prayerList = [
-        { name: "Fajr", time: data.fajr },
-        { name: "Sunrise", time: data.sunrise },
-        { name: "Dhuhr", time: data.dhuhr },
-        { name: "Asr", time: data.asr },
-        { name: "Maghrib", time: data.maghrib },
-        { name: "Isha", time: data.isha }
-      ];
-
-      function parseTimeToDate(timeStr) {
-        if (!timeStr || timeStr === "-") return null;
-        let parts = timeStr.split(" ");
-        let tParts = parts[0].split(":");
-        let h = parseInt(tParts[0]), m = parseInt(tParts[1]);
-        if (parts[1] === "PM" && h !== 12) h += 12;
-        if (parts[1] === "AM" && h === 12) h = 0;
-        let d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
-        return d;
-      }
-
-      let nextPrayer = prayerList[0];
-      let nextDate = parseTimeToDate(nextPrayer.time);
-      
-      for (let p of prayerList) {
-        let d = parseTimeToDate(p.time);
-        if (d && d > now) {
-          nextPrayer = p;
-          nextDate = d;
-          break;
-        }
-      }
-      if (nextDate <= now) {
-        // If all prayers passed today, next is Fajr tomorrow
-        nextPrayer = prayerList[0];
-        nextDate = parseTimeToDate(nextPrayer.time);
-        nextDate.setDate(nextDate.getDate() + 1);
-      }
-
-      document.getElementById("next-prayer-name").innerText = nextPrayer.name;
-      document.getElementById("next-prayer-time").innerText = `${currentLang === 'ar' ? 'الأذان في' : 'Athan at'} ${nextPrayer.time}`;
-
-      let diff = nextDate - now;
-      if (diff > 0) {
-        let hrs = Math.floor(diff / (1000 * 60 * 60));
-        let mins = Math.floor((diff / (1000 * 60)) % 60);
-        let secs = Math.floor((diff / 1000) % 60);
-        document.getElementById("cd-hours").innerText = String(hrs).padStart(2, '0');
-        document.getElementById("cd-mins").innerText = String(mins).padStart(2, '0');
-        document.getElementById("cd-secs").innerText = String(secs).padStart(2, '0');
-      }
-
-      const prayersWithIqamah = [
-        { key: "Fajr", time: addMins(data.fajr, 20) },
-        { key: "Dhuhr", time: addMins(data.dhuhr, 15) },
-        { key: "Asr", time: addMins(data.asr, 15) },
-        { key: "Maghrib", time: addMins(data.maghrib, 15) },
-        { key: "Isha", time: addMins(data.isha, 15) }
-      ];
-
-      prayersWithIqamah.forEach(p => {
-        let parts = p.time.split(" ");
-        let tParts = parts[0].split(":");
-        let h = parseInt(tParts[0]), m = parseInt(tParts[1]);
-        if (parts[1] === "PM" && h !== 12) h += 12;
-        if (parts[1] === "AM" && h === 12) h = 0;
-
-        let targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
-        let diff = targetDate - now;
-
-        let el = document.getElementById(`iqamah-cd-${p.key}`);
-        if (el) {
-          if (diff > 0) {
-            let hrs = Math.floor(diff / (1000 * 60 * 60));
-            let mins = Math.floor((diff / (1000 * 60)) % 60);
-            let secs = Math.floor((diff / 1000) % 60);
-            let timeStr = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m ${secs}s`;
-            el.innerText = currentLang === 'ar' ? `⏳ متبقي ${timeStr} للإقامة` : `⏳ ${timeStr} left to Iqamah`;
-          } else {
-            el.innerText = currentLang === 'ar' ? "⏳ اقيمت الصلاة" : "⏳ Iqamah passed";
-          }
-        }
-      });
-    }, 1000);
-
-    document.getElementById("theme-btn").addEventListener("click", () => {
-      let isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      let t = isDark ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", t);
-      localStorage.setItem("theme", t);
-      document.getElementById("theme-btn").innerText = isDark ? translations[currentLang].themeLight : translations[currentLang].themeDark;
+<script>
+const root = document.documentElement;
+const lang = document.querySelector('#lang');
+const theme = document.querySelector('#theme');
+const form = document.querySelector('#registration');
+const fields = form.querySelector('fieldset');
+const formId = form.dataset.formId;
+const enabled = /^[a-zA-Z0-9]{6,32}$/.test(formId);
+const labels = Array.from(document.querySelectorAll('[data-ar]'), el => [el, el.textContent]);
+const messages = {
+  closed: ['To register, call the center at the number below.', 'للتسجيل، اتصل بالمركز على الرقم أدناه.'],
+  ready: ['Your request will be sent to the center through Formspree.', 'سيُرسل طلبك إلى المركز عبر Formspree.'],
+  sending: ['Sending your request…', 'جارٍ إرسال طلبك…'],
+  done: ['Registration request received. The center will confirm enrollment.', 'تم استلام طلب التسجيل. سيتواصل المركز معكم لتأكيد القبول.'],
+  error: ['Receipt could not be confirmed. Your entries are still here. Call the center to check or try again.', 'تعذر تأكيد الاستلام. بياناتك ما زالت هنا. اتصل بالمركز أو حاول مرة أخرى.']
+};
+let state = enabled ? 'ready' : 'closed';
+function showStatus() {
+  document.querySelector('#status').textContent = messages[state][root.lang === 'ar' ? 1 : 0];
+}
+fields.disabled = !enabled;
+lang.hidden = theme.hidden = false;
+showStatus();
+lang.addEventListener('click', () => {
+  const ar = root.lang === 'en';
+  root.lang = ar ? 'ar' : 'en';
+  root.dir = ar ? 'rtl' : 'ltr';
+  lang.lang = ar ? 'en' : 'ar';
+  lang.textContent = ar ? 'English' : 'العربية';
+  for (const [el, english] of labels) el.textContent = ar ? el.dataset.ar : english;
+  showStatus();
+});
+theme.addEventListener('click', () => {
+  theme.setAttribute('aria-pressed', String(root.classList.toggle('dark')));
+});
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!enabled || state === 'sending' || !form.reportValidity()) return;
+  const body = new FormData(form);
+  fields.disabled = true;
+  state = 'sending';
+  showStatus();
+  try {
+    const response = await fetch('https://formspree.io/f/' + formId, {
+      method: 'POST', headers: { Accept: 'application/json' }, body
     });
-
-    document.getElementById("lang-btn").addEventListener("click", () => {
-      currentLang = currentLang === 'en' ? 'ar' : 'en';
-      const tr = translations[currentLang];
-      document.body.setAttribute("dir", currentLang === 'ar' ? "rtl" : "ltr");
-      document.getElementById("logo-title").innerText = tr.logo;
-      document.getElementById("nav-schedule").innerText = tr.navSched;
-      document.getElementById("nav-services").innerText = tr.navServices;
-      document.getElementById("nav-school").innerText = tr.navSchool;
-      document.getElementById("nav-website").innerText = tr.navWebsite;
-      document.getElementById("lang-btn").innerText = currentLang === 'ar' ? "🌐 English" : "🌐 العربية";
-      document.getElementById("theme-btn").innerText = document.documentElement.getAttribute("data-theme") === "dark" ? tr.themeDark : tr.themeLight;
-      document.getElementById("donate-btn").innerText = tr.donate;
-      document.getElementById("main-title").innerText = tr.logo;
-      document.getElementById("main-subtitle").innerText = tr.subTitle;
-      document.getElementById("badge-dir").innerText = tr.dirBadge;
-      document.getElementById("support-badge").innerText = tr.supportBadge;
-      document.getElementById("upcoming-label").innerText = tr.upcomingTag;
-      document.getElementById("sched-title").innerText = tr.schedTitle;
-      document.getElementById("sched-sub").innerText = tr.schedSub;
-      document.getElementById("th-prayer").innerText = tr.thPrayer;
-      document.getElementById("th-athan").innerText = tr.thAthan;
-      document.getElementById("th-iqamah").innerText = tr.thIqamah;
-      document.getElementById("jumuah-title").innerText = tr.jumuahTitle;
-      document.getElementById("jumuah-time").innerText = tr.jumuahTime;
-      document.getElementById("jumuah-desc").innerText = tr.jumuahDesc;
-      document.getElementById("eid-title").innerText = tr.eidTitle;
-      document.getElementById("eid-time").innerText = tr.eidTime;
-      document.getElementById("eid-desc").innerText = tr.eidDesc;
-      document.getElementById("services-title").innerText = tr.servicesTitle;
-      document.getElementById("school-title-text").innerText = tr.schoolTitle;
-      document.getElementById("school-sub-text").innerText = tr.schoolSub;
-      document.getElementById("lbl-parent").innerText = tr.lblParent;
-      document.getElementById("lbl-email").innerText = tr.lblEmail;
-      document.getElementById("lbl-phone").innerText = tr.lblPhone;
-      document.getElementById("lbl-student").innerText = tr.lblStudent;
-      document.getElementById("btn-submit-school").innerText = tr.btnSubmit;
-      
-      const daySel = document.getElementById("day-select");
-      renderSchedule(selectedMonth, parseInt(daySel.value || 18));
-    });
-
-    document.getElementById("alerts-btn").addEventListener("click", async () => {
-      try {
-        if (!('Notification' in window)) {
-          alert(currentLang === 'ar' ? "هذا المتصفح لا يدعم الإشعارات." : "This browser does not support notifications.");
-          return;
-        }
-
-        const isCurrentlyOn = localStorage.getItem("alerts_enabled") === "true";
-
-        if (isCurrentlyOn) {
-          // Turn Off
-          localStorage.removeItem("alerts_enabled");
-          localStorage.removeItem("fcm_token");
-          document.getElementById("alerts-btn").innerText = translations[currentLang].alertsOff;
-          alert(currentLang === 'ar' ? "تم إيقاف تفعيل تنبيهات الصلاة." : "Prayer alerts turned off.");
-        } else {
-          // Turn On
-          const perm = await Notification.requestPermission();
-          if (perm === "granted") {
-            localStorage.setItem("alerts_enabled", "true");
-            document.getElementById("alerts-btn").innerText = translations[currentLang].alertsOn;
-            alert(currentLang === 'ar' ? "تم تفعيل تنبيهات الصلاة بنجاح!" : "Prayer alerts enabled successfully!");
-          } else {
-            alert(currentLang === 'ar' ? "يرجى السماح بالإشعارات من إعدادات المتصفح." : "Please enable notifications in your browser settings.");
-          }
-        }
-      } catch (e) {
-        console.error(e);
-        alert(currentLang === 'ar' ? "حدث خطأ أثناء تغيير إعدادات التنبيهات." : "Error toggling notifications.");
-      }
-    });
-
-    // Check initial state on load
-    document.addEventListener("DOMContentLoaded", () => {
-      if (localStorage.getItem("alerts_enabled") === "true") {
-        document.getElementById("alerts-btn").innerText = translations[currentLang].alertsOn;
-      }
-    });
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const monthSelect = document.getElementById("month-select");
-      const daySelect = document.getElementById("day-select");
-      monthSelect.value = "10";
-
-      function updateDays() {
-        selectedMonth = parseInt(monthSelect.value);
-        selectedYear = selectedMonth >= 9 && selectedMonth <= 11 ? 2026 : 2027;
-        const daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
-        daySelect.innerHTML = "";
-        for (let i = 1; i <= daysInMonth; i++) {
-          const opt = document.createElement("option");
-          opt.value = i;
-          opt.innerText = currentLang === 'ar' ? `اليوم ${i}` : `Day ${i}`;
-          if (i === 18) opt.selected = true;
-          daySelect.appendChild(opt);
-        }
-        renderSchedule(selectedMonth, 18);
-      }
-
-      monthSelect.addEventListener("change", updateDays);
-      daySelect.addEventListener("change", (e) => renderSchedule(selectedMonth, parseInt(e.target.value)));
-      updateDays();
-    });
-  </script>
+    if (!response.ok) throw new Error('Submission failed');
+    state = 'done';
+    form.reset();
+  } catch {
+    state = 'error';
+  } finally {
+    fields.disabled = false;
+    showStatus();
+  }
+});
+</script>
 </body>
 </html>
