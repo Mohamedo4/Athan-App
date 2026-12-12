@@ -4,8 +4,30 @@
   const msg = (en, arabic) => ar() ? arabic : en;
   const names = {Fajr:'الفجر', Dhuhr:'الظهر', Asr:'العصر', Maghrib:'المغرب', Isha:'العشاء'};
   const audio = el('athan-player');
+  const preference = 'icl.athan.enabled';
+  const appId = el('push').dataset.appId;
+  const configured = /^[0-9a-f-]{36}$/i.test(appId);
   let events = [], sound = false, lastTick = Date.now()/1000, lastFetch = 0, loading = false;
-  let push, audioError = false, pushError = false;
+  let push, state = configured ? 'loading' : 'setup';
+  let blocked = false, storageError = false;
+  try { sound = localStorage.getItem(preference) === 'yes'; } catch { storageError = true; }
+
+  function stopAudio() {
+    audio.pause();
+    audio.currentTime = 0;
+  }
+
+  async function playClip() {
+    blocked = false;
+    audio.currentTime = 0;
+    try {
+      await audio.play();
+    } catch (error) {
+      if (error.name !== 'AbortError') blocked = true;
+    }
+    controls();
+  }
+
   function tick() {
     const now = Date.now()/1000;
     const next = events.find(e => e.time > now);
@@ -18,21 +40,29 @@
       .map(n=>String(n).padStart(2,'0')).join(':') : '—';
     const due = events.find(e => e.kind === 'athan' && lastTick < e.time && e.time <= now && now-e.time < 5);
     lastTick = now;
-    if (due && sound && !document.hidden) {
-      audio.currentTime=0;
-      audio.play().catch(()=>{sound=false;audioError=true;controls();});
-    }
+    if (due && sound && !document.hidden) playClip();
     if(!document.hidden && Date.now()-lastFetch > 15*60*1000) refresh();
   }
-  function controls(){
-    el('sound').textContent = sound ? msg('Turn off athan audio','إيقاف صوت الأذان') : msg('Enable & preview athan audio','تفعيل صوت الأذان ومعاينته');
-    el('sound').setAttribute('aria-pressed',String(sound));
-    el('audio-status').textContent=audioError?msg('Audio could not play. Tap to retry.','تعذر تشغيل الصوت. اضغط للمحاولة.'):'';
-    const on=!!push?.User.PushSubscription.optedIn;
-    el('push').textContent=on?msg('Turn off prayer notifications','إيقاف إشعارات الصلاة'):msg('Enable prayer notifications','تفعيل إشعارات الصلاة');
-    el('push').setAttribute('aria-pressed',String(on));
-    el('push-status').textContent=pushError?msg('Check notification permissions and try again.','تحقق من أذونات الإشعارات وحاول مجددًا.'):'';
+  function controls() {
+    el('sound').textContent = sound ? msg('Athan audio on · Turn off','صوت الأذان مفعّل · إيقاف') : msg('Enable athan audio','تفعيل صوت الأذان');
+    el('sound').setAttribute('aria-pressed', String(sound));
+    el('listen').textContent = audio.paused ? msg('Play four takbirs','تشغيل التكبيرات الأربع') : msg('Stop audio','إيقاف الصوت');
+    el('audio-status').textContent = blocked ? msg('Tap Play four takbirs to allow playback.','اضغط على تشغيل التكبيرات للسماح بالصوت.') :
+      storageError ? msg('This browser cannot save your audio preference.','تعذر حفظ إعداد الصوت في هذا المتصفح.') : '';
+    const subscribed = !!push?.User.PushSubscription.optedIn && window.Notification?.permission === 'granted';
+    el('push').hidden = !push;
+    el('push').setAttribute('aria-pressed', String(subscribed));
+    el('push').textContent = subscribed ? msg('Notifications on · Turn off','الإشعارات مفعّلة · إيقاف') : msg('Enable prayer notifications','تفعيل إشعارات الصلاة');
+    const notices = {
+      setup: msg('Background notifications are awaiting setup by the center.','بانتظار تفعيل المركز للإشعارات.'),
+      unsupported: msg('Use a compatible browser. On iPhone, open the Home Screen app.','استخدم متصفحًا متوافقًا. على آيفون افتح التطبيق من الشاشة الرئيسية.'),
+      failed: msg('Could not connect to notifications. Reload to retry.','تعذر الاتصال بخدمة الإشعارات. أعد تحميل الصفحة.'),
+      denied: msg('Allow notifications in your device settings, then try again.','اسمح بالإشعارات في إعدادات الجهاز ثم أعد المحاولة.'),
+      waiting: msg('Waiting for subscription confirmation…','بانتظار تأكيد الاشتراك…')
+    };
+    el('push-status').textContent = notices[state] || '';
   }
+
   async function refresh() {
     if(loading) return;
     loading=true;lastFetch=Date.now();
@@ -42,40 +72,69 @@
     } catch {} finally {loading=false;}
     tick();
   }
-  el('sound').onclick=async()=>{
-    audioError=false;
-    if(sound){sound=false;audio.pause();}
-    else {try{audio.currentTime=0;await audio.play();sound=true;}catch{audioError=true;}}
+  for (const event of ['play', 'pause', 'ended']) audio.addEventListener(event, controls);
+  el('listen').onclick = () => audio.paused ? playClip() : stopAudio();
+  el('sound').onclick = () => {
+    sound = !sound;
+    try {
+      localStorage.setItem(preference, sound ? 'yes' : 'no');
+      storageError = false;
+    } catch { storageError = true; }
+    blocked = false;
+    if (sound) playClip();
+    else stopAudio();
     controls();
   };
-  const appId=el('push').dataset.appId;
-  if (/^[0-9a-f-]{36}$/i.test(appId)) {
-    const sdk=document.createElement('script');
-    sdk.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
-    window.OneSignalDeferred=window.OneSignalDeferred||[];
-    window.OneSignalDeferred.push(async os=>{
-      try{
-        if(!os.Notifications.isPushSupported())return;
-        const dir=new URL('./prayer/',document.baseURI).pathname;
-        await os.init({appId,serviceWorkerPath:dir+'OneSignalSDKWorker.js',serviceWorkerParam:{scope:dir}});
-        push=os;
-        el('push').hidden=false;
-        push.User.PushSubscription.addEventListener('change',controls);
-        controls();
-      }catch{pushError=true;controls();}
+  window.addEventListener('storage', event => {
+    if (event.key !== preference) return;
+    sound = event.newValue === 'yes';
+    if (!sound) stopAudio();
+    controls();
+  });
+
+  function updateSubscription() {
+    state = window.Notification?.permission === 'denied' ? 'denied' : 'ready';
+    controls();
+  }
+  if (configured) {
+    const sdk = document.createElement('script');
+    sdk.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+    sdk.onerror = () => { state = 'failed'; controls(); };
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(async os => {
+      try {
+        if (!os.Notifications.isPushSupported()) {
+          state = 'unsupported';
+          controls();
+          return;
+        }
+        const dir = new URL('./prayer/', document.baseURI).pathname;
+        await os.init({appId, serviceWorkerPath:dir.slice(1)+'OneSignalSDKWorker.js', serviceWorkerParam:{scope:dir}});
+        push = os;
+        push.User.PushSubscription.addEventListener('change', updateSubscription);
+        push.Notifications.addEventListener('permissionChange', updateSubscription);
+        updateSubscription();
+      } catch { state = 'failed'; controls(); }
     });
     document.head.append(sdk);
   }
-  el('push').onclick=async()=>{
-    el('push').disabled=true;pushError=false;
-    try{
-      const sub=push.User.PushSubscription;
-      if(sub.optedIn)await sub.optOut();
-      else {await sub.optIn();if(Notification.permission!=='granted')pushError=true;}
-    }catch{pushError=true;}
-    el('push').disabled=false;controls();
+  el('push').onclick = async () => {
+    const sub = push.User.PushSubscription;
+    const turnOn = !sub.optedIn || window.Notification?.permission !== 'granted';
+    el('push').disabled = true;
+    try {
+      if (turnOn) await sub.optIn();
+      else await sub.optOut();
+      updateSubscription();
+      if (turnOn && window.Notification?.permission === 'granted' && !sub.optedIn) state = 'waiting';
+    } catch { state = window.Notification?.permission === 'denied' ? 'denied' : 'failed'; }
+    finally { el('push').disabled = false; controls(); }
   };
-  new MutationObserver(()=>{controls();tick();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
-  controls();tick();setInterval(tick,1000);
+  new MutationObserver(() => { controls(); tick(); }).observe(document.documentElement, {attributes:true,attributeFilter:['lang']});
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { controls(); tick(); }
+  });
+  controls();
+  tick();
+  setInterval(tick, 1000);
 })();
