@@ -68,13 +68,47 @@
   id('monthly-gift').onchange=checkout;
   const player=id('recital'),select=id('surah'),verses=id('verses');
   let current, chapters, generation=0, track=0;
+  const reciter=id('reciter');
+  const voices=[
+    ['Alafasy_128kbps','Mishary Alafasy','مشاري العفاسي'],
+    ['MaherAlMuaiqly128kbps','Maher Al Muaiqly','ماهر المعيقلي'],
+    ['Abdurrahmaan_As-Sudais_192kbps','Abdul Rahman Al-Sudais','عبد الرحمن السديس'],
+    ['Saood_ash-Shuraym_128kbps','Saud Al-Shuraim','سعود الشريم'],
+    ['Abdul_Basit_Murattal_192kbps','Abdul Basit Abdus Samad','عبد الباسط عبد الصمد'],
+    ['Husary_128kbps','Mahmoud Khalil Al-Husary','محمود خليل الحصري'],
+    ['Minshawy_Murattal_128kbps','Muhammad Siddiq Al-Minshawi','محمد صديق المنشاوي']
+  ];
+  function source(i){
+    const pad=n=>String(n).padStart(3,'0');
+    return 'https://everyayah.com/data/'+reciter.value+'/'+pad(select.value)+pad(i+1)+'.mp3';
+  }
   function titles(){
+    const voice=reciter.value||read('reciter');
+    reciter.replaceChildren(...voices.map(([code,en,arabic])=>new Option(t(en,arabic),code)));
+    if(voices.some(([code])=>code===voice))reciter.value=voice;
     if(!chapters)return;
     const number=select.value||read('chapter')||'1';
     select.replaceChildren(...chapters.map(([name,arabic],i)=>new Option((i+1)+' · '+t(name,arabic),String(i+1))));
     select.value=number;
   }
+  titles();
+  reciter.onchange=()=>{
+    save('reciter',reciter.value);
+    if(!current)return;
+    if(!player.paused)play(track);
+    else player.src=source(track);
+  };
+  player.onerror=()=>{
+    if(!current)return;
+    if(reciter.value===voices[0][0] && player.src===source(track) && current[track].audio){
+      player.src=current[track].audio;
+      return;
+    }
+    id('audio-status').textContent=t('Audio unavailable. Try another reciter or tap the verse to retry.','تعذر تشغيل الصوت. اختر قارئًا آخر أو اضغط على الآية للمحاولة مجددًا.');
+  };
+  player.onloadstart=()=>{id('audio-status').textContent='';};
   async function load(){
+    current=null;
     const request=++generation;
     player.pause();player.removeAttribute('src');player.load();
     verses.textContent=t('Loading…','جارٍ التحميل…');
@@ -101,7 +135,7 @@
         row.append(button,text,english);
         verses.append(row);
       });
-      track=0;player.src=current[0].audio;verses.scrollTop=0;
+      track=0;player.src=source(0);verses.scrollTop=0;
     }catch{
       if(request!==generation)return;
       const retry=node('button',t('Retry','إعادة المحاولة'));retry.onclick=load;
@@ -111,11 +145,13 @@
   }
   function play(i){
     track=i;
-    player.src=current[i].audio;
+    player.src=source(i);
+    verses.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    verses.children[i]?.setAttribute('aria-current','true');
     player.play().catch(()=>{player.controls=true;});
     verses.children[i]?.scrollIntoView({block:'nearest'});
   }
-  player.onended=()=>{if(id('reader').open && track+1<current.length)play(track+1);};
+  player.onended=()=>{if(current && id('reader').open && track+1<current.length)play(track+1);};
   id('reader').onclose=()=>player.pause();
   document.querySelector('[data-popup="reader"]').addEventListener('click',()=>{if(!current)load();});
   select.onchange=load;

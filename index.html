@@ -332,9 +332,13 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 </dialog>
 <dialog id="reader"><button class="close" data-ar="إغلاق ×">Close ×</button>
 <h2 data-ar="القرآن الكريم">Quran reader</h2>
-<select id="surah" aria-label="Surah"></select>
+<div class="reader-options">
+<label><span data-ar="السورة">Surah</span><select id="surah" aria-label="Surah"></select></label>
+<label><span data-ar="القارئ">Reciter</span><select id="reciter"></select></label>
+</div>
 <audio controls id="recital" preload="none"></audio>
-<small>Al Quran Cloud · Muhammad Asad · Mishary Alafasy</small>
+<small>Al Quran Cloud · Muhammad Asad · EveryAyah</small>
+<div id="audio-status" role="status"></div>
 <div id="verses" tabindex="0"></div>
 </dialog>
 <dialog id="beads"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="التسبيح">Tasbeeh</h2>

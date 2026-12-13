@@ -36,16 +36,37 @@ const hub = (() => {
   document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false);});
   let position=0,rotation;
   const heroImage=document.querySelector('.hall img');
-  const photos=[{url:heroImage.src,alt:heroImage.alt},{url:'./images/prayer-hall.jpg',alt:heroImage.alt}];
+  // Additional views from anonymous contributors to Prayers Connect, mosque 84088173.
+  const photos=[
+    {url:heroImage.src,alt:heroImage.alt},
+    {url:'./images/wide-hall.jpg',remote:'https://images.prayersconnect.com/cdn-cgi/image/quality=90/xrsm7xol1pzid6jitin1jjnttk2w',alt:'Carpeted prayer rows inside the Islamic Center of Lumberton'},
+    {url:'./images/prayer-hall.jpg',alt:heroImage.alt},
+    {url:'./images/front-hall.jpg',remote:'https://images.prayersconnect.com/cdn-cgi/image/quality=90/27ug8a5pnz1pdouf9weyxkaoe3dc',alt:'The minbar and the front of the prayer hall'}
+  ];
+  const builtIn=photos.length;
+  let change=0;
   window.addEventListener('icl-gallery',e=>{
-    photos.splice(2,photos.length,...e.detail);
-    position=0;
-    Object.assign(heroImage,{src:photos[0].url,alt:photos[0].alt});
+    photos.splice(builtIn,photos.length,...e.detail);
+    if(position>=photos.length){position=-1;flip();}
   });
   function flip(){
-    position=(position+1)%photos.length;
-    heroImage.src=photos[position].url;
-    heroImage.alt=photos[position].alt;
+    const request=++change;
+    let remaining=photos.length;
+    function advance(){
+      if(request!==change || !remaining--)return;
+      position=(position+1)%photos.length;
+      const item=photos[position], next=new Image();
+      next.onload=()=>{
+        if(request===change)Object.assign(heroImage,{src:next.src,alt:item.alt});
+      };
+      next.onerror=()=>{
+        if(request!==change)return;
+        if(item.remote && next.src!==item.remote)next.src=item.remote;
+        else advance();
+      };
+      next.src=item.url;
+    }
+    advance();
   }
   id('photo').onclick = flip;
   id('cycle').onclick = () => {
@@ -157,9 +178,6 @@ const hub = (() => {
   function community(){
     const upcoming=friday();
     const list=[{id:'khutbah-'+day(upcoming),title:t('Friday khutbah','خطبة الجمعة'),date:upcoming,body:t('Join us for the khutbah, followed by Jumu’ah prayer.','انضموا إلينا لخطبة الجمعة ثم الصلاة.')}];
-    const evening=schedule.find(e=>e.prayer==='Isha'&&e.kind==='athan'&&at(e)>new Date());
-    const sunset=evening && schedule.find(e=>e.prayer==='Maghrib'&&e.kind==='athan'&&day(at(e))===day(at(evening)));
-    if(sunset)list.push({id:'play-'+sunset.time,title:t('Recreation Center','مركز الترفيه'),date:at(sunset),end:at(evening),body:t('Children can drop in to play between Maghrib and Isha.','يلعب الأطفال بين المغرب والعشاء دون موعد.')});
     const notices=id('notices');
     notices.replaceChildren();
     for(const p of posts){
@@ -182,10 +200,19 @@ const hub = (() => {
       }
       id('events').append(card);
     }
+    const play=node('article');
+    play.className='card';
+    const details=node('a',t('Recreation details →','تفاصيل الترفيه ←'));
+    details.href='#recreation';
+    play.append(node('h3',t('Recreation Center','مركز الترفيه')),
+      node('strong',t('Between Maghrib and Isha','بين صلاتي المغرب والعشاء')),
+      node('p',t('Children can drop in to play. No registration needed.','يمكن للأطفال الحضور للعب دون تسجيل مسبق.')),details);
+    id('events').append(play);
     const school=node('a',t('Weekend school · Saturdays & Sundays →','مدرسة نهاية الأسبوع · السبت والأحد ←'));
     school.href='#school';school.className='service-card';
     id('events').append(school);
   }
+  new MutationObserver(community).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   setInterval(community,60000);
   dateRefresh();community();
   return {id,t,node,day,ar,save,read,dateText,setPosts(data){posts=data;community();}};

@@ -89,3 +89,8 @@ header .bar{display:grid;grid-template-columns:1fr auto;width:92%}
 .display-mode #board{margin-top:1rem}
 dialog{padding:1rem}
 }
+
+.reader-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.4rem 1rem}
+.reader-options label{min-width:0;font-weight:600}
+.reader-options select{font-weight:400;border-radius:.6rem;border:1px solid currentColor}
+#verses [aria-current]{border-inline-start:4px solid #c39743;padding-inline-start:.8rem;background:rgba(199,156,60,.10)}
