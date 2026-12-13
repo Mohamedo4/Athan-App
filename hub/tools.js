@@ -37,11 +37,71 @@
   id('reset').onclick=()=>change(0);
   id('undo').onclick=()=>change(before);
   let coords=[34.616731,-79.008271],located=false;
+  const dial=id('north'), live=id('live-compass'), guide=id('turn-guide');
+  let heading=null, active=false, target=0, timeout, epoch=0, state='manual';
+  function renderCompass(){
+    const offset=screen.orientation?.angle ?? window.orientation ?? 0;
+    const face=heading===null?0:heading+offset;
+    const delta=((target-face+900)%360)-180;
+    const aligned=heading!==null && Math.abs(delta)<=5;
+    dial.classList.toggle('aligned',aligned);
+    id('needle').style.transform='rotate('+delta+'deg)';
+    id('cardinal').style.transform='rotate('+(-face)+'deg)';
+    live.textContent=active?t('Stop compass','إيقاف البوصلة'):t('Start compass','تشغيل البوصلة');
+    guide.textContent=heading===null?t('Manual view · North is up','عرض يدوي · الشمال للأعلى'):
+      aligned?t('✓ Facing Qibla','✓ باتجاه القبلة'):
+      (delta>0?t('Turn right','اتجه يمينًا'):t('Turn left','اتجه يسارًا'))+' '+Math.round(Math.abs(delta))+'°';
+    const msg=state==='waiting'?t('Waiting for a compass heading…','بانتظار قراءة البوصلة…'):
+      state==='denied'?t('Motion access denied. Use a compass with the bearing above.','لم يُسمح بالحركة. استخدم الاتجاه أعلاه مع بوصلة.'):
+      state==='missing'?t('No reliable heading. Use a separate compass or try again.','لا توجد قراءة موثوقة. استخدم بوصلة أخرى أو حاول مجددًا.'):
+      aligned?t('Aligned within 5° of the estimated direction.','ضمن ٥ درجات من الاتجاه التقريبي.'):'';
+    if(id('compass-message').textContent!==msg)id('compass-message').textContent=msg;
+  }
+  function orient(e){
+    if(!active)return;
+    let value;
+    if(Number.isFinite(e.webkitCompassHeading)){
+      if(e.webkitCompassAccuracy<0 || e.webkitCompassAccuracy>25){
+        heading=null;state='missing';renderCompass();return;
+      }
+      value=e.webkitCompassHeading;
+    }else if((e.absolute===true || e.type==='deviceorientationabsolute') && Number.isFinite(e.alpha)){
+      value=360-e.alpha;
+    }else return;
+    clearTimeout(timeout);
+    heading=(value+360)%360;state='live';renderCompass();
+  }
+  function stopCompass(reason='manual'){
+    epoch++;active=false;heading=null;state=reason;
+    clearTimeout(timeout);
+    window.removeEventListener('deviceorientationabsolute',orient);
+    window.removeEventListener('deviceorientation',orient);
+    renderCompass();
+  }
+  live.onclick=async()=>{
+    if(active)return stopCompass();
+    const sensor=window.DeviceOrientationEvent;
+    if(!sensor)return stopCompass('missing');
+    const run=++epoch;
+    active=true;state='waiting';renderCompass();
+    try{
+      if(typeof sensor.requestPermission==='function'){
+        const permission=await sensor.requestPermission(true);
+        if(run!==epoch)return;
+        if(permission!=='granted')return stopCompass('denied');
+      }
+      window.addEventListener('deviceorientationabsolute',orient);
+      window.addEventListener('deviceorientation',orient);
+      timeout=setTimeout(()=>stopCompass('missing'),8000);
+    }catch{if(run===epoch)stopCompass('denied');}
+  };
+  id('compass').addEventListener('close',()=>stopCompass());
+  window.addEventListener('orientationchange',renderCompass);
   function bearing(){
     const rad=Math.PI/180;
     const lat=coords[0]*rad,delta=(39.8262-coords[1])*rad;
     const angle=(Math.atan2(Math.sin(delta),Math.cos(lat)*Math.tan(21.4225*rad)-Math.sin(lat)*Math.cos(delta))/rad+360)%360;
-    id('needle').style.transform='rotate('+angle+'deg)';
+    target=angle;renderCompass();
     id('bearing').textContent=(located?t('Your location','موقعك'):t('Lumberton','لومبرتون'))+' · '+angle.toFixed(1)+t('° clockwise from true north','° مع عقارب الساعة من الشمال الحقيقي');
   }
   bearing();
@@ -92,7 +152,46 @@
     select.value=number;
   }
   titles();
+  // Hold at most two upcoming verses in memory and keep the same audio element on iOS.
+  const ahead=new Map();
+  let activeBlob='';
+  function clearAhead(){
+    for(const item of ahead.values()){
+      item.controller.abort();
+      if(item.url)URL.revokeObjectURL(item.url);
+    }
+    ahead.clear();
+  }
+  function releaseAudio(){
+    clearAhead();
+    if(activeBlob)URL.revokeObjectURL(activeBlob);
+    activeBlob='';
+  }
+  function bufferNext(){
+    if(!current || !id('reader').open)return;
+    for(let i=track+1;i<=track+2 && i<current.length;i++){
+      const key=source(i);
+      if(ahead.has(key))continue;
+      const item={controller:new AbortController()};
+      ahead.set(key,item);
+      fetch(key,{signal:item.controller.signal}).then(res=>{
+        if(!res.ok)throw Error();
+        return res.blob();
+      }).then(blob=>{
+        if(ahead.get(key)===item && blob.size && !blob.type.includes('html'))item.url=URL.createObjectURL(blob);
+      }).catch(()=>{if(ahead.get(key)===item)ahead.delete(key);});
+    }
+  }
+  function markVerse(){
+    verses.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    const row=verses.children[track];
+    row?.setAttribute('aria-current','true');
+    if(row && (row.getBoundingClientRect().top<verses.getBoundingClientRect().top || row.getBoundingClientRect().bottom>verses.getBoundingClientRect().bottom))
+      verses.scrollTop=row.offsetTop-verses.firstElementChild.offsetTop;
+  }
+  player.onplay=()=>{if(current){markVerse();bufferNext();}};
   reciter.onchange=()=>{
+    releaseAudio();
     save('reciter',reciter.value);
     if(!current)return;
     if(!player.paused)play(track);
@@ -100,6 +199,12 @@
   };
   player.onerror=()=>{
     if(!current)return;
+    if(activeBlob){
+      URL.revokeObjectURL(activeBlob);activeBlob='';
+      player.src=source(track);
+      if(id('reader').open)player.play().catch(()=>{});
+      return;
+    }
     if(reciter.value===voices[0][0] && player.src===source(track) && current[track].audio){
       player.src=current[track].audio;
       return;
@@ -108,7 +213,7 @@
   };
   player.onloadstart=()=>{id('audio-status').textContent='';};
   async function load(){
-    current=null;
+    releaseAudio();current=null;
     const request=++generation;
     player.pause();player.removeAttribute('src');player.load();
     verses.textContent=t('Loading…','جارٍ التحميل…');
@@ -144,15 +249,19 @@
     }
   }
   function play(i){
+    const key=source(i), ready=ahead.get(key);
+    if(ready?.url)ahead.delete(key);
+    if(i!==track+1)clearAhead();
+    if(ahead.has(key)){ahead.get(key).controller.abort();ahead.delete(key);}
+    if(activeBlob)URL.revokeObjectURL(activeBlob);
+    activeBlob=ready?.url||'';
     track=i;
-    player.src=source(i);
-    verses.querySelector('[aria-current]')?.removeAttribute('aria-current');
-    verses.children[i]?.setAttribute('aria-current','true');
+    player.src=activeBlob||key;
     player.play().catch(()=>{player.controls=true;});
-    verses.children[i]?.scrollIntoView({block:'nearest'});
+    markVerse();
   }
   player.onended=()=>{if(current && id('reader').open && track+1<current.length)play(track+1);};
-  id('reader').onclose=()=>player.pause();
+  id('reader').onclose=()=>{player.pause();clearAhead();};
   document.querySelector('[data-popup="reader"]').addEventListener('click',()=>{if(!current)load();});
   select.onchange=load;
   new MutationObserver(()=>{reflect();holidays();titles();bearing();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

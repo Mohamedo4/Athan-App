@@ -345,9 +345,11 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <button id="count" aria-label="Count">0</button>
 <div class="bar"><button id="undo" data-ar="تراجع">Undo</button><span data-ar="اضغط للعدّ">Tap to count</span><button id="reset" data-ar="تصفير">Reset</button></div></dialog>
 <dialog id="compass"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="اتجاه القبلة">Qibla direction</h2>
-<div id="north">N<span id="needle">↑</span></div><p id="bearing" role="status"></p>
-<button class="cta" id="locate" data-ar="استخدام موقعي">Use my location</button>
-<p data-ar="الشمال الحقيقي للأعلى. استخدم بوصلة لتحديد الاتجاه. يتم الحساب على جهازك.">True north is up. Align with a compass. Your position is calculated on this device.</p></dialog>
+<div id="north" dir="ltr" aria-hidden="true"><span id="cardinal">N</span><span id="needle">↑</span></div><p id="bearing" role="status"></p>
+<p id="turn-guide"></p><p id="compass-message" role="status"></p>
+<button class="cta" id="live-compass" data-ar="تشغيل البوصلة">Start compass</button>
+<button class="directions" id="locate" data-ar="استخدام موقعي">Use my location</button>
+<p data-ar="ضع الهاتف بشكل أفقي وأدره ببطء حتى يتجه السهم لأعلى ويضيء بالأخضر. اختر موقعك إذا كنت خارج لومبرتون. قد تؤثر المعادن في دقة البوصلة.">Hold your phone flat and turn slowly until the arrow points up and glows green. Outside Lumberton, tap Use my location first. Keep away from metal and magnets.</p></dialog>
 <dialog id="zakat"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="تقدير الزكاة">Zakat estimate</h2>
 <p data-ar="أدخل صافي المال الزكوي بالدولار بعد تحقق النصاب والحول. استشر الشيخ عند الشك.">Enter your net eligible wealth in USD once the nisab and lunar-year conditions are met. Ask the Sheikh if unsure.</p>
 <label><span data-ar="صافي المال الزكوي">Eligible wealth ($)</span><input type="number" step="0.01" min="0" id="wealth"></label>

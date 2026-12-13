@@ -94,3 +94,12 @@ dialog{padding:1rem}
 .reader-options label{min-width:0;font-weight:600}
 .reader-options select{font-weight:400;border-radius:.6rem;border:1px solid currentColor}
 #verses [aria-current]{border-inline-start:4px solid #c39743;padding-inline-start:.8rem;background:rgba(199,156,60,.10)}
+
+#compass{text-align:center}
+#north{background:#152f42;box-shadow:0 0 0 5px #c49a4320;transition:background .18s,box-shadow .18s}
+#north:before{content:"";position:absolute;top:-16px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top:10px solid #c39843}
+#cardinal{position:absolute;inset:0;font-weight:bold}
+#north.aligned{background:#02623c;border-color:#53ff98;box-shadow:0 0 0 6px #14d07533,0 0 32px 6px #15df7880}
+#north.aligned #needle{color:#8affb4;text-shadow:0 0 14px #50ff95}
+#turn-guide{font-weight:700;font-size:1.15rem}
+#compass button:not(.close){margin:.3rem}
