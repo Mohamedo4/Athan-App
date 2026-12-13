@@ -1,0 +1,91 @@
+html{scroll-padding-top:1rem}
+body{overflow-wrap:anywhere}
+header .wrap{width:min(1320px,96%)}
+nav{gap:.75rem}
+#hamburger,.display-mode header,.display-mode footer,.display-mode .whatsapp,.display-mode main>:not(#prayers),.display-mode #preferences,.display-mode #monthly,.display-mode .times~*,.display-mode #board button:not(#selected-day){display:none}
+#dial{--progress:0%;width:min(100%,16rem);aspect-ratio:1;border-radius:50%;background:conic-gradient(#f7cb72 var(--progress),#38716a 0);padding:7px;margin:0 auto 1.1rem}
+#dial>div{border-radius:50%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#073936}
+#dial #remaining{color:white;font-size:clamp(1.65rem,6vw,2.6rem);font-variant-numeric:tabular-nums}
+#event-name{font-size:1.15rem;color:#ffe1a4;max-width:88%}
+#clock-panel{background:linear-gradient(140deg,#08433e,#0f554f);color:#fff9ec;text-align:center;border-top:0}
+#clock-panel p{color:#e7f1ec}
+#clock-panel .actions{justify-content:center}
+#prayer-options{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;border:1px solid #77a59a;padding:.75rem;margin:0;min-width:0}
+#prayer-options input,.inline input{display:inline-block;width:auto;accent-color:#167566;margin-inline-end:.4rem}
+#board{border:1px solid var(--line);border-radius:1.1rem;background:var(--card);overflow:hidden;box-shadow:0 12px 28px #0b49390b}
+#board .bar{padding:1.25rem .8rem;background:#0d5148;gap:.2rem;flex-wrap:nowrap}
+#board button{color:white;border:none;background:none;padding:.25rem .4rem;font-weight:600}
+#board button:not(#selected-day){font-size:1.6rem}
+#board table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:start}
+#board th,#board td{text-align:start;padding:1.15rem .92rem;border-bottom:1px solid var(--line)}
+#board thead{background:#99733c13;color:var(--soft)}
+#board p{font-size:.88rem;padding-inline:1rem}
+#board .upcoming{background:#fce4aa;color:#443211;font-weight:700}
+#dates,#events small{color:var(--soft)}
+.display-mode #prayers{padding:3vh 0}
+.display-mode #prayers .split{width:94%;align-items:center;font-size:clamp(1rem,1.9vw,2.2rem)}
+.display-mode #dial{width:min(32vh,90%)}
+.display-mode #remaining{font-size:min(5vh,3vw)}
+.display-mode #event-name{font-size:2.7vh}
+.display-mode #board th,.display-mode #board td{padding:1.5vh .8vw}
+#community{background:var(--card)}
+#events .card{border-top-color:#ac3952}
+#events .card h3{margin:.55rem 0}
+#events .service-card{font:1.5rem/1.45 Georgia,serif;padding-inline-end:3rem}
+#events button,dialog button:not(.cta),#cycle,#photo{font:inherit;border:1px solid var(--line);border-radius:.5rem;padding:.5rem .85rem;background:var(--card);color:var(--ink)}
+#events button{margin-top:1rem;margin-inline-end:.3rem}
+#notices article{padding:1rem;margin:1rem 0;border-inline-start:5px solid #c88d3c;background:var(--card)}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:1.5rem}
+.reflection{padding:clamp(1.4rem,4vw,2.4rem);background:linear-gradient(130deg,#213d67,#315785);color:white;border-radius:1rem}
+.reflection small{color:#f7d387;font-weight:600}
+.reflection p{font:1.7rem/1.33 Georgia,serif;margin:.8rem 0}
+.tool-list{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.tool-list button{font-weight:650;text-align:start;padding:1rem;border:1px solid var(--line);background:var(--card);border-radius:.8rem;border-inline-start:4px solid #11776c;color:var(--ink)}
+.tool-list button:nth-child(3n){border-inline-start-color:#ab3a59}
+.tool-list button:nth-child(3n+2){border-inline-start-color:#cb9441}
+.tool-list button:hover,#events button:hover{background:var(--green);color:white}
+.photo-controls{display:flex;justify-content:center;gap:.6rem;padding-top:.5rem}
+.hall img{aspect-ratio:1.24}
+#photo,#cycle{font-size:.82rem;background:transparent;color:#fff;border:none}
+#cycle[aria-pressed=true],#gifts [aria-pressed=true]{background:#0e645c;color:white}
+.whatsapp{position:fixed;bottom:1rem;inset-inline-end:1rem;z-index:1;padding:.55rem .9rem;color:white;background:#126449;border-radius:2rem;box-shadow:0 5px 20px #0002;font-size:.88rem;text-decoration:none}
+footer{padding-bottom:4.8rem}
+dialog{max-height:90dvh;overflow:auto}
+dialog select,dialog audio{width:100%;padding:.4rem;margin:.6rem 0;font:inherit}
+dialog input,dialog select,dialog textarea{color:var(--ink);background:var(--paper)}
+dialog .inline{display:block;margin-block:1rem}
+#reader{width:min(94%,48rem)}
+#verses{overflow:auto;max-height:44dvh}
+#verses section{padding:1rem 0;border-bottom:1px solid var(--line)}
+#verses [lang=ar]{font:1.9rem/2 serif}
+#north,#beads #count{width:11rem;height:11rem;border-radius:50%;border:5px double #dbb564;margin:1.5rem auto;display:block;text-align:center;background:#103e37;color:white}
+#beads #count{font-size:2.4rem;touch-action:manipulation}
+#north{position:relative}
+#needle{position:absolute;inset:0;display:grid;place-items:center;color:#ffdb8e;font-size:5rem}
+dialog form{margin:1rem 0;padding:1rem}
+dialog form label{display:block;margin:.6rem 0}
+dialog details,dialog .record{border-bottom:1px solid var(--line);padding:.75rem 0}
+dialog progress{width:100%;accent-color:#146655}
+@media(max-width:1080px){
+header .bar{display:grid;grid-template-columns:1fr auto;width:92%}
+#hamburger{display:block;color:inherit;background:none;border:1px solid var(--line);padding:.55rem;border-radius:.5rem}
+#main-nav{display:none;grid-column:1/-1}
+#main-nav.expanded{display:flex;flex-wrap:wrap}
+#service-links{z-index:3}
+}
+@media(max-width:760px){
+.tool-grid{grid-template-columns:1fr}
+#board th,#board td{padding:.9rem .48rem;font-size:.93rem}
+#board #selected-day{font-size:.84rem}
+#board .bar{padding:.55rem}
+#main-nav.expanded{display:grid;grid-template-columns:1fr 1fr;position:static}
+.browse{position:relative}
+#service-links{inset-inline-start:auto;inset-inline-end:0;max-width:80vw}
+#service-toggle{width:100%;text-align:start}
+#main-nav .give{grid-column:1/-1}
+#dial #remaining{font-size:1.8rem}
+#clock-panel{padding:1rem .6rem}
+.display-mode #prayers .split{display:block}
+.display-mode #board{margin-top:1rem}
+dialog{padding:1rem}
+}

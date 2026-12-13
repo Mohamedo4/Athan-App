@@ -28,14 +28,22 @@ jobs:
       - name: Prepare website
         env:
           ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID }}
+          HUB_URL: ${{ vars.HUB_URL }}
+          HUB_KEY: ${{ vars.HUB_KEY }}
           SCHOOL_FORM_ID: ${{ vars.SCHOOL_FORM_ID }}
         run: |
           mkdir -p _site
+          cp -R hub _site/
           cp -R prayer _site/
           rm -f _site/prayer/events.py
           python3 prayer/events.py _site/prayer/times.json
           python3 - <<'PY'
-          import os, re
+          import os, re, json
+          from pathlib import Path
+          url = os.getenv("HUB_URL","").strip().rstrip("/")
+          key = os.getenv("HUB_KEY","").strip()
+          if url and key and re.fullmatch(r"https://[a-z0-9-]+[.]supabase[.]co",url) and key.startswith("sb_publishable_"):
+              Path("_site/hub/config.json").write_text(json.dumps(dict(url=url,key=key)))
           from pathlib import Path
           value = os.environ.get("SCHOOL_FORM_ID", "").strip()
           if value and not re.fullmatch(r"[a-zA-Z0-9]{6,32}", value):

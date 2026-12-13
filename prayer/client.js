@@ -30,7 +30,8 @@
 
   function tick() {
     const now = Date.now()/1000;
-    const next = events.find(e => e.time > now);
+    const next = events.find(e => e.time > now && e.kind !== 'sunrise');
+    window.dispatchEvent(new CustomEvent('icl-clock',{detail:{events,now,next}}));
     el('event-name').textContent = next
       ? (ar() ? (next.kind === 'athan' ? 'الأذان القادم: ' : 'الإقامة القادمة: ') + names[next.prayer]
               : next.prayer + (next.kind === 'athan' ? ' athan in' : ' iqamah in'))
@@ -40,7 +41,7 @@
       .map(n=>String(n).padStart(2,'0')).join(':') : '—';
     const due = events.find(e => e.kind === 'athan' && lastTick < e.time && e.time <= now && now-e.time < 5);
     lastTick = now;
-    if (due && sound && !document.hidden) playClip();
+    if (due && sound && !document.hidden && !muted.has(due.prayer)) playClip();
     if(!document.hidden && Date.now()-lastFetch > 15*60*1000) refresh();
   }
   function controls() {
@@ -92,7 +93,36 @@
     controls();
   });
 
+  let muted = new Set();
+  try { muted = new Set(JSON.parse(localStorage.getItem('icl.muted') || '[]')); } catch {}
+  function syncChoices() {
+    if (!push?.User.PushSubscription.optedIn) return;
+    for (const name of Object.keys(names)) {
+      const key = 'mute_' + name;
+      if (muted.has(name)) push.User.addTag(key,'yes');
+      else if (push.User.getTags()[key]) push.User.removeTag(key);
+    }
+  }
+  for (const [name,arabic] of Object.entries(names)) {
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = !muted.has(name);
+    const text = document.createElement('span');
+    const translate = () => { text.textContent = msg(name,arabic); };
+    translate();
+    new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    box.onchange = () => {
+      if (box.checked) muted.delete(name); else muted.add(name);
+      try { localStorage.setItem('icl.muted',JSON.stringify([...muted])); } catch { storageError=true; }
+      syncChoices();
+    };
+    label.append(box,text);
+    el('prayer-options').append(label);
+  }
+
   function updateSubscription() {
+    syncChoices();
     state = window.Notification?.permission === 'denied' ? 'denied' : 'ready';
     controls();
   }

@@ -18,7 +18,7 @@ for event in load():
         continue
     name = event['prayer']
     key = str(uuid.uuid3(uuid.NAMESPACE_URL, f'{app}/lumberton/{name}/{stamp}'))
-    payload = dict(app_id=app, target_channel='push', included_segments=['Subscribed Users'],
+    payload = dict(app_id=app, target_channel='push', filters=[dict(field='tag',key='mute_'+name,relation='not_exists')],
                    headings={'en':f'{name} athan','ar':'حان وقت الأذان'},
                    contents={'en':f'It is time for {name} in Lumberton.',
                              'ar':'حان وقت الصلاة في لومبرتون.'},

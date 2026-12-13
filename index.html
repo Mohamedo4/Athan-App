@@ -130,13 +130,21 @@ nav{position:relative;font-size:.86rem}
 <link rel="apple-touch-icon" href="./prayer/touch-icon.png">
 <meta name="theme-color" content="#123e33">
 <script defer src="./prayer/client.js"></script>
+<link rel="stylesheet" href="./hub/style.css">
+<script defer src="./hub/community.js"></script>
+<script defer src="./hub/tools.js"></script>
+<script defer src="./hub/portal.js"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="#main" data-ar="المركز الإسلامي في لومبرتون">Islamic Center of Lumberton</a>
-<nav>
+<button id="hamburger" aria-controls="main-nav" aria-expanded="false" data-ar="القائمة ☰">Menu ☰</button>
+<nav id="main-nav">
+
 <a href="#prayers" data-ar="أوقات الصلاة">Prayer times</a>
+<a href="#community" data-ar="الفعاليات">Events</a>
+<a href="#tools" data-ar="الأدوات">Tools</a>
 <div class="browse">
 <button type="button" id="service-toggle" aria-expanded="false" aria-controls="service-links" data-ar="الخدمات ▾">Services ▾</button>
 <div id="service-links" hidden>
@@ -148,7 +156,7 @@ nav{position:relative;font-size:.86rem}
 <a href="#funerals" data-ar="خدمات الجنائز">Funeral services</a>
 <a href="#recreation" data-ar="مركز الترفيه">Recreation Center</a>
 </div></div>
-<a href="#school" data-ar="تسجيل الطلاب">School registration</a>
+<a href="#school" data-ar="المدرسة">School</a>
 <button id="lang" type="button" lang="ar" hidden>العربية</button>
 <button id="theme" type="button" aria-pressed="false" data-ar="الوضع الليلي" hidden>Dark mode</button>
 <button class="give" data-popup="donation" data-ar="تبرع للمسجد">Donate to the masjid</button></nav></div></header>
@@ -162,15 +170,21 @@ nav{position:relative;font-size:.86rem}
 <a class="cta" href="#prayers" data-ar="عرض أوقات الصلاة">View prayer times</a>
 <button class="directions" data-popup="visit" data-ar="الاتجاهات إلى المركز">Get directions</button>
 
-</div></div><figure class="hall"><img src="./images/minbar.webp" alt="Prayer hall at the Islamic Center of Lumberton" width="1125" height="860"></figure></div></section>
+</div></div><figure class="hall"><img src="./images/minbar.webp" alt="Prayer hall at the Islamic Center of Lumberton" width="1125" height="860"><div class="photo-controls"><button id="photo" data-ar="الصورة التالية ←">Next photo →</button><button id="cycle" aria-pressed="false" data-ar="عرض الشرائح">Slideshow</button></div></figure></div></section>
 
+<div id="notices" class="wrap" hidden></div>
 <section id="prayers" class="content"><div class="wrap split">
 <div>
 <h2 data-ar="أوقات الصلاة">Prayer times</h2>
-<p data-ar="يعرض الجدول الرسمي أوقات الفجر والشروق والظهر والعصر والمغرب والعشاء بالتوقيت المحلي لمدينة لومبرتون.">The center’s official timetable shows Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha in Lumberton local time. Use the arrows on the timetable to change days.</p>
-<section class="card" aria-label="Prayer countdown">
+<p id="dates"></p>
+<section class="card" id="clock-panel">
+<div id="dial"><div>
 <h3 id="event-name">Prayer countdown</h3>
-<strong dir="ltr" id="remaining" role="timer" style="font:600 clamp(2.5rem,7vw,4rem)/1.4 system-ui;font-variant-numeric:tabular-nums">—</strong>
+<strong dir="ltr" id="remaining" role="timer">—</strong>
+</div></div>
+<button id="tv" class="directions" data-ar="عرض شاشة المسجد">Masjid display</button>
+<details id="preferences"><summary data-ar="الصوت والإشعارات">Audio &amp; notifications</summary>
+<fieldset id="prayer-options"><legend data-ar="اختر الصلوات للتنبيهات">Choose prayers for alerts</legend></fieldset>
 <div class="actions">
 <button class="cta" type="button" id="sound">Enable athan audio</button>
 <button class="directions" type="button" id="listen">Play sample</button>
@@ -184,7 +198,7 @@ nav{position:relative;font-size:.86rem}
 <p data-ar="يعمل صوت التكبيرات الأربع عند فتح الصفحة. وقد يحتاج المتصفح إلى الضغط على زر التشغيل مرة أخرى. تستخدم إشعارات شاشة القفل صوت الجهاز.">The four takbirs play while this page is active. Your browser may need a tap to allow audio again. Lock-screen notifications use your device’s sound settings.</p>
 <p data-ar="على آيفون، افتح الموقع في سفاري، ثم اختر مشاركة وإضافة إلى الشاشة الرئيسية. افتح الأيقونة وفعّل الإشعارات.">On iPhone, open Safari, tap Share → Add to Home Screen, then open the icon and enable notifications.</p>
 <small><a href="https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg">Prophet’s Mosque recording by ejaz215</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · excerpt, pitch and EQ adjusted</small>
-</details>
+</details></details>
 </section>
 <ul class="times">
 <li><span data-ar="خطبة الجمعة طوال العام">Friday khutbah, year-round</span><b>1:00 PM</b></li>
@@ -193,14 +207,35 @@ nav{position:relative;font-size:.86rem}
 <h3 data-ar="الإقامة بعد الأذان">Iqamah after athan</h3>
 <p data-ar="تقام الفجر بعد ٢٠ دقيقة. وتقام الظهر والعصر والمغرب والعشاء بعد ١٥ دقيقة. وفي رمضان تقام العشاء بعد ٣٠ دقيقة.">Fajr iqamah is 20 minutes after athan. Dhuhr, Asr, Maghrib and Isha are 15 minutes after athan. During Ramadan, Isha iqamah is 30 minutes after athan.</p>
 </div>
+<div><div id="board" hidden>
+<div class="bar"><button id="prev-day" aria-label="Previous day">‹</button><button id="selected-day"></button><button id="next-day" aria-label="Next day">›</button></div>
+<table><thead><tr><th data-ar="الصلاة">Prayer</th><th data-ar="الأذان">Athan</th><th data-ar="الإقامة">Iqamah</th></tr></thead><tbody id="rows"></tbody></table>
+<p data-ar="بتوقيت لومبرتون · اضغط على التاريخ للعودة إلى اليوم">Lumberton time · Select the date to return to today</p></div>
 <div class="widget">
 <iframe title="Official daily prayer and iqamah times for Lumberton"
 src="https://timing.athanplus.com/masjid/widgets/embed?theme=1&amp;masjid_id=x8K958Kp"></iframe>
-</div></div>
+</div></div></div>
 <div class="wrap"><details id="monthly"><summary data-ar="عرض التقويم الشهري">View monthly prayer calendar</summary>
 <iframe class="month" title="Official monthly prayer calendar for Lumberton" loading="lazy"
 src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x8K958Kp"></iframe>
 </details></div></section>
+
+<section class="content" id="community"><div class="wrap">
+<div class="bar"><h2 data-ar="في المركز هذا الأسبوع">At the center</h2><button class="directions" data-popup="calendar" data-ar="التقويم الهجري">Islamic calendar</button></div>
+<div id="events" class="cards"></div>
+</div></section>
+<section class="content" id="tools"><div class="wrap">
+<h2 data-ar="أدوات يومية">Daily tools</h2>
+<div class="tool-grid">
+<div class="reflection"><small data-ar="من معاني الحديث">Daily hadith · Reflection</small><p id="hadith"></p><a id="source" target="_blank" rel="noopener"></a></div>
+<div class="tool-list">
+<button data-popup="reader" data-ar="قراءة القرآن والاستماع">Quran reader</button>
+<button data-popup="beads" data-ar="عداد التسبيح">Tasbeeh</button>
+<button data-popup="compass" data-ar="اتجاه القبلة">Find Qibla</button>
+<button data-popup="zakat" data-ar="تقدير الزكاة">Zakat estimate</button>
+<button data-popup="ask" data-ar="اسأل الشيخ">Ask the Sheikh</button>
+<button data-popup="accounts" data-ar="حساب ولي الأمر">Parent portal</button>
+</div></div></div></section>
 
 <section id="services" class="content"><div class="wrap">
 <h2 data-ar="خدمات المركز">Center services</h2>
@@ -218,7 +253,7 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <p data-ar="يمكن دفع الرسوم عبر رابط التبرع الخاص بالمركز أو نقدًا في المركز.">Pay online through the center’s donation page or pay cash in person at the center.</p>
 <a class="tuition-link" target="_blank" rel="noopener" href="https://givebutter.com/NfHi5l" data-ar="دفع الرسوم عبر الإنترنت">Pay tuition online</a></div></div>
 <form id="registration" data-form-id="__SCHOOL_FORM_ID__">
-<fieldset class="fields" disabled>
+<p><button class="directions" type="button" data-popup="accounts" data-ar="حساب ولي الأمر">Parent portal</button></p><fieldset class="fields" disabled>
 <label><span data-ar="اسم ولي الأمر">Parent or guardian name</span><input name="guardian" required autocomplete="name" maxlength="120"></label>
 <label><span data-ar="البريد الإلكتروني">Email address</span><input name="email" type="email" required autocomplete="email"></label>
 <label><span data-ar="رقم الهاتف">Phone number</span><input name="phone" type="tel" required autocomplete="tel" maxlength="40"></label>
@@ -289,10 +324,42 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <button class="close" data-ar="إغلاق ×">Close ×</button>
 <h2 id="giving-title" data-ar="تبرع للمسجد">Donate to the masjid</h2>
 <p data-ar="ساهم في تغطية نفقات المركز السنوية. اختر مبلغ التبرع وأكمل الدفع في علامة تبويب جديدة عبر موقع Givebutter.">Help cover the center’s annual expenses. Choose your gift amount and complete payment in a new tab on Givebutter.</p>
-<a class="cta" target="_blank" rel="noopener" href="https://givebutter.com/NfHi5l" data-ar="متابعة التبرع عبر Givebutter">Continue to Givebutter ↗</a>
+<div id="funding"></div>
+<div id="gifts" class="actions"><button>$10</button><button>$25</button><button>$50</button><button>$100</button><button data-ar="مبلغ آخر">Other</button></div>
+<label class="inline"><input id="monthly-gift" type="checkbox"><span data-ar="شهريًا إن توفر الخيار">Monthly if available</span></label>
+<a id="checkout" class="cta" target="_blank" rel="noopener" href="https://givebutter.com/NfHi5l" data-ar="متابعة التبرع عبر Givebutter">Continue to Givebutter ↗</a>
 <p><a href="#school" data-ar="دفع الرسوم المدرسية">Looking for school tuition?</a></p>
 </dialog>
-<footer><div class="wrap bar"><span data-ar="المركز الإسلامي في لومبرتون">Islamic Center of Lumberton</span>
+<dialog id="reader"><button class="close" data-ar="إغلاق ×">Close ×</button>
+<h2 data-ar="القرآن الكريم">Quran reader</h2>
+<select id="surah" aria-label="Surah"></select>
+<audio controls id="recital" preload="none"></audio>
+<small>Al Quran Cloud · Muhammad Asad · Mishary Alafasy</small>
+<div id="verses" tabindex="0"></div>
+</dialog>
+<dialog id="beads"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="التسبيح">Tasbeeh</h2>
+<button id="count" aria-label="Count">0</button>
+<div class="bar"><button id="undo" data-ar="تراجع">Undo</button><span data-ar="اضغط للعدّ">Tap to count</span><button id="reset" data-ar="تصفير">Reset</button></div></dialog>
+<dialog id="compass"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="اتجاه القبلة">Qibla direction</h2>
+<div id="north">N<span id="needle">↑</span></div><p id="bearing" role="status"></p>
+<button class="cta" id="locate" data-ar="استخدام موقعي">Use my location</button>
+<p data-ar="الشمال الحقيقي للأعلى. استخدم بوصلة لتحديد الاتجاه. يتم الحساب على جهازك.">True north is up. Align with a compass. Your position is calculated on this device.</p></dialog>
+<dialog id="zakat"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="تقدير الزكاة">Zakat estimate</h2>
+<p data-ar="أدخل صافي المال الزكوي بالدولار بعد تحقق النصاب والحول. استشر الشيخ عند الشك.">Enter your net eligible wealth in USD once the nisab and lunar-year conditions are met. Ask the Sheikh if unsure.</p>
+<label><span data-ar="صافي المال الزكوي">Eligible wealth ($)</span><input type="number" step="0.01" min="0" id="wealth"></label>
+<h3 id="estimate" role="status"></h3>
+<a href="https://www.islamic-relief.org.uk/giving/islamic-giving/zakat/zakat-facts/" data-ar="شروط الزكاة" target="_blank" rel="noopener">Check eligibility and the 2.5% rate ↗</a></dialog>
+<dialog id="calendar"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="التقويم الهجري">Islamic calendar</h2><p data-ar="تواريخ تقديرية قد تختلف حسب رؤية الهلال محليًا.">Estimated dates. Local moon sightings may differ.</p><div id="holidays"></div></dialog>
+<dialog id="ask"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="اسأل الشيخ">Ask the Sheikh</h2>
+<p data-ar="تفضل بزيارة المركز في أي وقت. غالبًا ما يكون الشيخ موجودًا وقت المغرب والعشاء.">Drop in anytime. The Sheikh is usually here around Maghrib and Isha.</p>
+<a href="tel:+19108023212" dir="ltr">(910) 802-3212</a>
+<div id="questions"></div><div id="answers"></div></dialog>
+<dialog id="accounts"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="الآباء والإدارة">Parents &amp; staff</h2>
+<div id="portal"><p data-ar="للاستفسار عن التسجيل أو الحضور أو الرسوم اتصل بالمركز.">For enrollment, attendance or tuition questions, call the center.</p><a href="tel:+19108023212" dir="ltr">(910) 802-3212</a></div>
+<p role="status" id="portal-status"></p></dialog>
+
+<a class="whatsapp" href="https://wa.me/19108023212" target="_blank" rel="noopener">WhatsApp ↗</a>
+<footer><div class="wrap bar"><button class="directions" data-popup="accounts" data-ar="الآباء والإدارة">Parents &amp; staff</button><span data-ar="المركز الإسلامي في لومبرتون">Islamic Center of Lumberton</span>
 <a href="https://www.facebook.com/IslamicCenterofLumberton" data-ar="المركز على فيسبوك">Find us on Facebook</a></div></footer>
 
 <script>
