@@ -1,0 +1,18 @@
+dialog.study{width:min(94vw,45rem);padding:clamp(1rem,4vw,2.3rem);overscroll-behavior:contain;line-height:1.7}
+.study details,.study #phrases section{border-block-end:1px solid var(--line);padding:.7rem 0;margin:0}
+.study [lang=ar],#comment-body [lang=ar]{font:1.65rem/2 "Geeza Pro","Noto Naskh Arabic",serif}
+.study li{margin-block:.7rem}
+.study h3{margin-block:1rem}
+.study .close{position:sticky;top:0;z-index:1}
+.study summary{color:var(--ink);font-size:1.08rem}
+#phrases p,#comment-body div{white-space:pre-line}
+#phrases section strong{display:inline-block;max-width:78%}
+#phrases section a{float:inline-end}
+#phrases section.complete{background:#6fa67c19}
+#phrases button:first-of-type,#test-alert{background:#f6d48e;color:#17382d}
+#dz-progress{width:72%;accent-color:#168468}
+#kinds{display:flex;justify-content:center;gap:1rem;margin-block:1rem}
+#kinds input{display:inline;width:auto;accent-color:#d4aa52}
+#alert-box{position:fixed;z-index:100;top:1rem;left:50%;transform:translateX(-50%);background:#073936;color:white;border:2px solid #ebc176;border-radius:1rem;box-shadow:0 10px 36px #0004;padding:1rem;width:min(94%,26rem)}
+#alert-box button{background:none;color:white;border:0;font-size:1.4rem;float:inline-end}
+#marks button,#verses button{font-size:.9rem;padding:.45rem .65rem}

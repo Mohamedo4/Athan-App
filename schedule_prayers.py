@@ -1,4 +1,4 @@
-"""Queue upcoming athan alerts using the same feed as the website."""
+"""Queue upcoming athan and iqamah alerts using the same feed as the website."""
 import json
 import os
 import time
@@ -14,13 +14,16 @@ if not app or not secret:
 now = time.time()
 for event in load():
     stamp = event['time']
-    if event['kind'] != 'athan' or not now + 30 < stamp <= now + 36*3600:
+    if event['kind'] not in ('athan','iqamah') or not now + 30 < stamp <= now + 36*3600:
         continue
     name = event['prayer']
+    iqamah = event['kind'] == 'iqamah'
+    kind = 'Iqamah' if iqamah else 'Athan'
+    choice = dict(field='tag', key='want_iqamah', relation='=', value='yes') if iqamah else dict(field='tag', key='mute_athan', relation='not_exists')
     key = str(uuid.uuid3(uuid.NAMESPACE_URL, f'{app}/lumberton/{name}/{stamp}'))
-    payload = dict(app_id=app, target_channel='push', filters=[dict(field='tag',key='mute_'+name,relation='not_exists')],
-                   headings={'en':f'{name} athan','ar':'حان وقت الأذان'},
-                   contents={'en':f'It is time for {name} in Lumberton.',
+    payload = dict(app_id=app, target_channel='push', filters=[dict(field='tag',key='mute_'+name,relation='not_exists'), choice],
+                   headings={'en':f'{name} · {kind}', 'ar':'حان وقت الإقامة' if iqamah else 'حان وقت الأذان'},
+                   contents={'en':f'{name} {kind} at the Islamic Center of Lumberton.',
                              'ar':'حان وقت الصلاة في لومبرتون.'},
                    send_after=datetime.fromtimestamp(stamp, timezone.utc).isoformat(),
                    ttl=180, idempotency_key=key,

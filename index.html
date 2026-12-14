@@ -145,6 +145,8 @@ nav{position:relative;font-size:.86rem}
 <script defer src="./hub/portal.js"></script>
 <link rel="stylesheet" href="./hub/day.css">
 <script defer src="./hub/day.js"></script>
+<link rel="stylesheet" href="./hub/study.css">
+<script defer src="./hub/study.js"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>
@@ -206,6 +208,8 @@ nav{position:relative;font-size:.86rem}
 <p data-ar="مدة تقديرية للصلاة. يوم الجمعة تُستخدم شاشة الخطبة بدلًا من تنبيهات الظهر.">Choose an estimated prayer length. The Friday display replaces Dhuhr prompts during Jumu’ah.</p>
 <a href="?display=1" data-ar="رابط الشاشة المباشر">Open dedicated TV link</a></details>
 <details id="preferences"><summary data-ar="الصوت والإشعارات">Audio &amp; notifications</summary>
+<p data-ar="اختر تنبيهات الأذان أو الإقامة ثم فعّل الإشعارات على هذا الجهاز. زر الاختبار يخص جهازك فقط.">Choose Athan, Iqamah or both, then enable alerts on this device. Test alert only reaches you.</p>
+<div id="kinds"><label><input type="checkbox" id="notify-athan" checked> <span data-ar="الأذان">Athan</span></label><label><input type="checkbox" id="notify-iqamah"> <span data-ar="الإقامة">Iqamah</span></label></div>
 <fieldset id="prayer-options"><legend data-ar="اختر الصلوات للتنبيهات">Choose prayers for alerts</legend></fieldset>
 <div class="actions">
 <button class="cta" type="button" id="sound">Enable athan audio</button>
@@ -213,7 +217,8 @@ nav{position:relative;font-size:.86rem}
 <button class="cta" type="button" id="push" data-app-id="__ONESIGNAL_APP_ID__" hidden>Enable notifications</button>
 </div>
 <audio id="athan-player" src="./prayer/madinah.mp3" preload="none"></audio>
-<p id="audio-status" role="status"></p>
+<div class="actions"><button id="local-alert" class="directions"></button><button id="test-alert" class="directions" data-ar="اختبار التنبيه">Test alert</button></div>
+<p id="alert-info" role="status"></p><p id="audio-status" role="status"></p>
 <p id="push-status" role="status"></p>
 <details>
 <summary data-ar="كيف تعمل التنبيهات؟">How alerts work</summary>
@@ -378,7 +383,7 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <audio controls id="recital" preload="none"></audio>
 <small>Al Quran Cloud · Muhammad Asad · EveryAyah</small>
 <div id="reader-status" role="status"></div>
-<div id="marks" class="actions"><button id="bookmark" data-ar="حفظ الآية">Save verse</button><button id="resume" hidden></button></div>
+<div id="marks" class="actions"><button id="full-tafsir" disabled data-ar="تفسير السورة">Surah Tafseer</button><button id="bookmark" data-ar="حفظ الآية">Save verse</button><button id="resume" hidden></button></div>
 <div id="verses" tabindex="0"></div>
 </dialog>
 <dialog id="beads"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="التسبيح">Tasbeeh</h2>
@@ -401,19 +406,65 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <p data-ar="آيفون: افتح الموقع في سفاري واختر مشاركة ثم إضافة إلى الشاشة الرئيسية.">iPhone · Open in Safari, tap Share, then Add to Home Screen.</p>
 <p data-ar="أندرويد: من قائمة كروم اختر إضافة إلى الشاشة الرئيسية أو تثبيت.">Android · Open Chrome’s menu, select Add to Home screen, then Install or Create shortcut.</p>
 <button id="install" hidden data-ar="تثبيت">Install app</button></dialog>
-<dialog id="dhikr"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="الأذكار">Adhkar</h2>
+<dialog id="dhikr" class="study"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="الأذكار">Adhkar</h2>
 <div class="actions"><button id="am" data-ar="الصباح">Morning</button><button id="pm" data-ar="المساء">Evening</button></div>
-<div id="phrases"></div><p><a href="https://sunnah.com/abudawud:5082">Abu Dawud 5082</a> · <a href="https://sunnah.com/muslim:2692">Muslim 2692</a></p></dialog>
+<p data-ar="حصن المسلم · الفصل ٢٧ · أذكار الصباح والمساء">Hisn al-Muslim · Chapter 27 · Morning and evening</p>
+<progress id="dz-progress" value="0" max="1"></progress> <span id="dz-total"></span>
+<select id="jump-dhikr" aria-label="Jump to remembrance"></select><div id="phrases"></div><p><a href="https://sunnah.com/abudawud:5082">Abu Dawud 5082</a> · <a href="https://sunnah.com/muslim:2692">Muslim 2692</a></p></dialog>
 <dialog id="names"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="أسماء الله الحسنى">99 Names of Allah</h2>
 <input type="search" id="search-names" placeholder="Search · بحث" aria-label="Search names"><div id="all-names"></div><small>AlAdhan · <a href="https://quran.com/7/180">Quran 7:180</a></small></dialog>
 <dialog id="fast"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="رمضان">Ramadan</h2><div id="fast-times"></div>
 <p data-ar="ينتهي السحور عند الفجر ويبدأ الإفطار عند المغرب. التراويح بعد صلاة العشاء. يرجى تأكيد الموعد وبداية الشهر مع المركز.">Finish suhoor by Fajr. Break the fast at Maghrib. Taraweeh follows Isha. Confirm the local dates and Taraweeh schedule with the center.</p>
 <a href="tel:+19108023212" dir="ltr">(910) 802-3212</a></dialog>
-<dialog id="intro"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="مرحبًا بكم في المسجد">Your first visit</h2>
-<p data-ar="يمكنك زيارتنا دون موعد. اسأل عن الشيخ وقت المغرب أو العشاء. اخلع حذاءك قبل دخول المصلى.">Come as you are. Leave your shoes outside the prayer hall. Ask for the Sheikh around Maghrib or Isha if you’d like someone to show you how to pray.</p>
-<h3 data-ar="الوضوء">Wudu</h3><p data-ar="انوِ الطهارة، واغسل يديك وتمضمض واستنشق، واغسل وجهك وذراعيك إلى المرفقين، وامسح رأسك وأذنيك، واغسل قدميك إلى الكعبين.">Intend to purify yourself. Wash your hands, rinse your mouth and nose, wash your face and arms through the elbows, wipe your head and ears, then wash both feet through the ankles.</p><a href="https://quran.com/5/6">Quran 5:6</a>
-<h3 data-ar="الصلاة">Joining the prayer</h3><p data-ar="استقبل القبلة وقف في الصف. اتبع الإمام في التكبير والقيام والركوع والسجود والجلوس والتسليم. اسألنا عن الفاتحة وعدد الركعات.">Face the Qibla and join a row. Follow the imam through the opening takbir, standing, bowing, prostrations, sitting and closing greetings. Ask us to practice a prayer unit and Surah Al-Fatihah together.</p>
-<a href="#contact" data-ar="تواصل معنا">Contact us →</a></dialog>
+<dialog id="intro" class="study"><button class="close" data-ar="إغلاق ×">Close ×</button>
+<h2 data-ar="دليل المسلم الجديد">A new Muslim’s guide</h2>
+<p data-ar="ابدأ بخطوة واحدة. إذا أردت أن تتعلم مع شخص آخر، زرنا وقت المغرب أو العشاء.">Start with one step. Come by around Maghrib or Isha if you’d like to practice with someone. You don’t need an appointment.</p>
+<details open><summary data-ar="١ · الإيمان والشهادة">1 · Faith and the Shahada</summary>
+<p data-ar="نعبد الله وحده ونؤمن أن محمدًا ﷺ رسول الله. الشهادة إقرار صادق بهذا الإيمان. يمكنك أن تسأل الشيخ عن معناها قبل أن تقولها.">Muslims worship Allah alone and follow Muhammad ﷺ as His messenger. The Shahada is a sincere declaration of that belief. If you are exploring Islam, ask questions and take time to understand what you’re saying.</p>
+<p lang="ar" dir="rtl">أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</p>
+<p dir="ltr">Ashhadu an la ilaha illa Allah, wa ashhadu anna Muhammadan rasul Allah.</p>
+<p data-ar="أركان الإسلام خمسة: الشهادتان، والصلاة، والزكاة، وصوم رمضان، وحج البيت لمن استطاع.">I testify that none is worthy of worship except Allah and that Muhammad is the messenger of Allah.</p>
+<p data-ar="ابدأ بتعلم الصلاة وقراءة سورة الفاتحة.">The five pillars are the testimony of faith, daily prayer, obligatory charity (Zakat), fasting in Ramadan and pilgrimage to Makkah for those able to make it.</p></details>
+<details><summary data-ar="٢ · الصلوات الخمس">2 · Find your next prayer</summary>
+<p data-ar="الأذان إعلان دخول الوقت والإقامة بداية صلاة الجماعة. الركعة وحدة من الصلاة. هذه أعداد ركعات الفرض.">Athan announces the prayer time. Iqamah signals that the congregation is about to begin. Each prayer consists of units called rak’ahs. These are the obligatory units.</p>
+<ul><li data-ar="الفجر قبل الشروق · ركعتان">Fajr · dawn, before sunrise · 2</li><li data-ar="الظهر · أربع ركعات">Dhuhr · midday · 4</li><li data-ar="العصر · أربع ركعات">Asr · afternoon · 4</li><li data-ar="المغرب · ثلاث ركعات">Maghrib · sunset · 3</li><li data-ar="العشاء · أربع ركعات">Isha · night · 4</li></ul>
+<p data-ar="تبدأ خطبة الجمعة الساعة الواحدة ظهرًا وتليها ركعتا الجمعة.">Friday khutbah starts at 1 PM at our center. Listen quietly to the sermon, then follow the imam for two units of Jumu’ah.</p><a href="#prayers" data-ar="مواقيت الصلاة">See today’s schedule →</a></details>
+<details><summary data-ar="٣ · الوضوء خطوة بخطوة">3 · Make wudu before praying</summary>
+<ol><li data-ar="انوِ الطهارة في قلبك وقل بسم الله.">Intend to purify yourself and say Bismillah.</li>
+<li data-ar="اغسل كفيك إلى الرسغين ثلاثًا وبين الأصابع.">Wash both hands to the wrists three times, including between the fingers.</li>
+<li data-ar="تمضمض واستنشق الماء برفق ثم استنثر ثلاث مرات.">Rinse your mouth and gently draw water into your nose and expel it, three times.</li>
+<li data-ar="اغسل وجهك من منبت الشعر إلى الذقن ومن الأذن إلى الأذن ثلاثًا.">Wash your face from hairline to chin and ear to ear three times.</li>
+<li data-ar="اغسل يديك إلى المرفقين بدءًا باليمين ثم اليسار ثلاثًا.">Wash each arm from fingertips through the elbow three times, right then left.</li>
+<li data-ar="امسح رأسك مرة بيدين مبللتين وامسح أذنيك.">With wet hands, wipe your head once, front to back and back again. Wipe your ears.</li>
+<li data-ar="اغسل القدمين إلى الكعبين وبين الأصابع ثلاثًا بدءًا باليمين.">Wash each foot through the ankle three times, right then left, including between the toes.</li></ol>
+<p data-ar="جدد الوضوء بعد قضاء الحاجة أو خروج الريح. اسأل الشيخ عن الغسل والتيمم إذا احتجت.">Use water sparingly. Renew wudu after using the toilet or passing wind. Ask the imam about situations that require a full wash (ghusl) or when water is unavailable.</p>
+<a href="https://quran.com/5/6">Quran 5:6</a> · <a href="https://sunnah.com/bukhari:159">Bukhari 159</a></details>
+<details><summary data-ar="٤ · الصلاة بالتفصيل">4 · Practice a two-unit prayer</summary>
+<p data-ar="تطهّر والبس لباسًا ساترًا واختر مكانًا طاهرًا واستقبل القبلة وانوِ الصلاة. اتبع الإمام في الجماعة ولا تسبقه.">Make wudu, wear clean clothing that covers you appropriately, stand in a clean place facing Makkah and intend the prayer. In congregation, follow the imam’s movements without going ahead. This is one common way to learn. Some details vary.</p>
+<ol><li data-ar="ارفع يديك وكبّر: الله أكبر، ثم ضع اليمنى على اليسرى.">Raise your hands and say Allahu akbar (Allah is greatest). Rest your right hand over the left.</li>
+<li data-ar="اقرأ الفاتحة ثم سورة قصيرة مثل الإخلاص.">Standing, recite Al-Fatihah, then a short surah such as Al-Ikhlas. Use the practice buttons below.</li>
+<li data-ar="كبّر واركع وضع يديك على ركبتيك وقل سبحان ربي العظيم ثلاثًا.">Say Allahu akbar and bow with hands on knees. Say Subhana Rabbiyal-‘Azim three times (glory to my Lord, the Magnificent).</li>
+<li data-ar="ارفع من الركوع قائلًا سمع الله لمن حمده إن كنت منفردًا، ثم ربنا ولك الحمد.">When praying alone, rise saying Sami‘ Allahu liman hamidah. Stand upright and say Rabbana wa lakal-hamd (our Lord, all praise is Yours).</li>
+<li data-ar="كبّر واسجد على الجبهة والأنف والكفين والركبتين وأطراف القدمين. قل سبحان ربي الأعلى ثلاثًا.">Say Allahu akbar and prostrate with forehead, nose, palms, knees and toes on the ground. Say Subhana Rabbiyal-A‘la three times (glory to my Lord, the Most High).</li>
+<li data-ar="كبّر واجلس وقل رب اغفر لي. ثم كبّر واسجد مرة ثانية. تمت الركعة الأولى.">Say Allahu akbar and sit. Say Rabbi-ghfir li (my Lord, forgive me). Say Allahu akbar and prostrate a second time. That completes one unit.</li>
+<li data-ar="كبّر وقم للركعة الثانية وكرر القراءة والركوع والسجدتين ثم اجلس للتشهد.">Say Allahu akbar, stand and repeat steps 2–6. Sit after the second prostration for the testimony below.</li></ol>
+<button data-learn="1">الفاتحة · Al-Fatihah</button> <button data-learn="112">الإخلاص · Al-Ikhlas</button>
+<h3 data-ar="التشهد">Seated testimony</h3>
+<p lang="ar" dir="rtl">التحيات لله والصلوات والطيبات، السلام عليك أيها النبي ورحمة الله وبركاته، السلام علينا وعلى عباد الله الصالحين، أشهد أن لا إله إلا الله وأشهد أن محمدًا عبده ورسوله.</p>
+<p dir="ltr">At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu ‘alayka ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu ‘alayna wa ‘ala ‘ibadillahis-salihin. Ashhadu an la ilaha illa Allah, wa ashhadu anna Muhammadan ‘abduhu wa rasuluh.</p>
+<p data-ar="في الصلاة الثلاثية أو الرباعية قم بعد التشهد الأول وأتم بقية الركعات بالفاتحة ثم اجلس للتشهد الأخير.">For three or four units, stand after this first testimony. Complete the remaining units reciting Al-Fatihah, bowing and prostrating twice in each. Sit again for the testimony after the last unit.</p>
+<h3 data-ar="الصلاة الإبراهيمية والتسليم">Final sitting and greeting</h3>
+<p lang="ar" dir="rtl">اللهم صل على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد، اللهم بارك على محمد وعلى آل محمد كما باركت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد.</p>
+<p dir="ltr">Allahumma salli ‘ala Muhammad wa ‘ala ali Muhammad, kama sallayta ‘ala Ibrahim wa ‘ala ali Ibrahim, innaka Hamidun Majid. Allahumma barik ‘ala Muhammad wa ‘ala ali Muhammad, kama barakta ‘ala Ibrahim wa ‘ala ali Ibrahim, innaka Hamidun Majid.</p>
+<p data-ar="سلّم عن اليمين ثم اليسار قائلًا السلام عليكم ورحمة الله.">Turn your head to the right, then left, saying As-salamu ‘alaykum wa rahmatullah to each side (peace and Allah’s mercy be upon you).</p>
+<a href="https://sunnah.com/bukhari:757">Bukhari 757</a> · <a href="https://sunnah.com/bukhari:831">831</a> · <a href="https://sunnah.com/bukhari:3370">3370</a></details>
+<details><summary data-ar="٥ · زيارة المسجد">5 · Visit the mosque</summary>
+<p data-ar="عنواننا ١٠٤ ساوث تشستنَت، لومبرتون خلف المكتبة العامة. اخلع حذاءك عند مدخل المصلى وأغلق صوت هاتفك واسأل عن مكان الوضوء والصفوف.">Find us behind the public library at 104 South Chestnut Street, Lumberton. Leave shoes outside the prayer hall, silence your phone and ask where to make wudu or join a row. If prayer is underway, follow the imam where you find him and ask afterward about missed units.</p>
+<p data-ar="اطلب من أحد المصلين تعليمك الوضوء وقراءة الفاتحة والصلاة معك.">A good first request is “I’m new. Could someone show me wudu, practice Al-Fatihah with me and help me join the next prayer?”</p>
+<a href="#contact" data-ar="تواصل معنا">Contact us →</a></details></dialog>
+<dialog id="commentary" class="study"><button class="close" data-ar="إغلاق ×">Close ×</button>
+<h2 data-ar="التفسير">Tafseer</h2><select id="edition" aria-label="Tafseer language"><option value="en-tafisr-ibn-kathir">English · Ibn Kathir (abridged)</option><option value="ar-tafsir-muyassar">العربية · التفسير الميسر</option></select>
+<div id="comment-body"></div><a href="https://github.com/spa5k/tafsir_api" target="_blank" rel="noopener">Tafsir API ↗</a></dialog>
 <dialog id="calendar"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="التقويم الهجري">Islamic calendar</h2><p data-ar="تواريخ تقديرية قد تختلف حسب رؤية الهلال محليًا.">Estimated dates. Local moon sightings may differ.</p><div id="holidays"></div></dialog>
 <dialog id="ask"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="اسأل الشيخ">Ask the Sheikh</h2>
 <p data-ar="تفضل بزيارة المركز في أي وقت. غالبًا ما يكون الشيخ موجودًا وقت المغرب والعشاء.">Drop in anytime. The Sheikh is usually here around Maghrib and Isha.</p>
@@ -424,7 +475,7 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <p role="status" id="portal-status"></p></dialog>
 
 <a class="whatsapp" href="https://wa.me/19108023212" target="_blank" rel="noopener">WhatsApp ↗</a>
-<footer><div class="wrap bar"><button class="directions" data-popup="access" data-ar="تثبيت الموقع وحجم النص">Install app · Text size</button><button class="directions" data-popup="accounts" data-ar="الآباء والإدارة">Parents &amp; staff</button><span data-ar="المركز الإسلامي في لومبرتون">Islamic Center of Lumberton</span>
+<aside id="alert-box" hidden role="alert"><strong></strong><button aria-label="Close">×</button></aside><footer><div class="wrap bar"><button class="directions" data-popup="access" data-ar="تثبيت الموقع وحجم النص">Install app · Text size</button><button class="directions" data-popup="accounts" data-ar="الآباء والإدارة">Parents &amp; staff</button><span data-ar="المركز الإسلامي في لومبرتون">Islamic Center of Lumberton</span>
 <a href="https://www.facebook.com/IslamicCenterofLumberton" data-ar="المركز على فيسبوك">Find us on Facebook</a></div></footer>
 
 <script>

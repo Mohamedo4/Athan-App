@@ -57,7 +57,7 @@ fetch('./hub/month.json').then(r=>r.json()).then(({month})=>{
  id('csv').href='./hub/'+month+'.csv';id('csv').hidden=false;
 }).catch(()=>{});
 const lines=['أَسْتَغْفِرُ اللَّهَ','اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ','سُبْحَانَ اللَّهِ','الْحَمْدُ لِلَّهِ','اللَّهُ أَكْبَرُ'];
-let snapshot,signature='',period;
+let snapshot,signature='';
 function season(today,events,ramadan,friday){
  const list=events.filter(e=>e.kind==='athan'&&day(when(e))===today);
  const format=n=>{const e=list.find(v=>v.prayer===n);return e?dateText(when(e),{hour:'numeric',minute:'2-digit'}):'—'};
@@ -78,7 +78,7 @@ function tick(data){
  const friday=new Date(today+'T12:00Z').getUTCDay()===5;
  const ramadan=+local(d,{calendar:'islamic-umalqura',month:'numeric'})===9;
  const key=today+ar()+events[0]?.time;
- if(signature!==key){signature=key;season(today,events,ramadan,friday);daily(today);if(period)adhkar(period)}
+ if(signature!==key){signature=key;season(today,events,ramadan,friday);daily(today);}
  document.body.dataset.sky=hour<7?'dawn':hour<16?'noon':hour<19?'sunset':'evening';
  if(!tv())return;
  show('wall-time',local(d,{hour:'2-digit',minute:'2-digit',second:'2-digit'}));
@@ -138,32 +138,6 @@ function daily(today){
 }
 daily(day(new Date()));
 id('recital').addEventListener('play',()=>id('verse-sound').pause());
-function adhkar(part){
- period=part;
- for(const key of ['am','pm'])id(key).setAttribute('aria-pressed',String(key===part));
- const box=id('phrases');box.replaceChildren();
- const key='remembrance.'+part;
- let store;try{store=JSON.parse(read(key))}catch{}
- const date=day(new Date());
- const counts=store?.date===date?store.counts:[0,0,0,0];
- const phrases=[['Al-Ikhlas','الإخلاص'],['Al-Falaq','الفلق'],['An-Nas','الناس'],['Subhan Allahi wa bihamdihi','سُبْحَانَ اللَّهِ وَبِحَمْدِهِ']];
- phrases.forEach((names,i)=>{
- const section=node('section'),total=i===3?100:3;
- const count=node('button'),undo=node('button',t('Undo','تراجع'));
- function update(){
- count.textContent=(counts[i]===total?'✓ ':'+ ')+counts[i]+' / '+total;
- count.disabled=counts[i]>=total;undo.disabled=!counts[i];
- save(key,JSON.stringify({date,counts}));
- }
- count.onclick=()=>{counts[i]++;update()};undo.onclick=()=>{counts[i]--;update()};
- section.append(node('strong',t(...names)));
- if(i<3){const open=node('button',t('Read','اقرأ'));open.onclick=()=>window.openChapter(112+i);section.append(open)}
- else section.append(node('p','سُبْحَانَ اللَّهِ وَبِحَمْدِهِ'));
- section.append(count,undo);update();box.append(section);
- });
-}
-for(const key of ['am','pm'])id(key).onclick=()=>adhkar(key);
-document.querySelector('[data-popup="dhikr"]').addEventListener('click',()=>adhkar(+local(new Date(),{hour:'numeric'})<15?'am':'pm'));
 let names=[];
 function drawNames(){
  const box=id('all-names'),clean=s=>s.toLowerCase().replace(/[\u064b-\u065f]/g,'');

@@ -12,6 +12,72 @@
   let blocked = false, storageError = false;
   try { sound = localStorage.getItem(preference) === 'yes'; } catch { storageError = true; }
 
+  const banner=el('alert-box'),info=el('alert-info');
+  let popup=false,hideTimer;
+  const options={athan:true,iqamah:false};
+  try{
+    popup=localStorage.getItem('icl.popup')==='yes';
+    options.athan=localStorage.getItem('icl.athanNotice')!=='no';
+    options.iqamah=localStorage.getItem('icl.iqamahNotice')==='yes';
+  }catch{}
+  const subscribed=()=>!!push?.User.PushSubscription.optedIn&&window.Notification?.permission==='granted';
+  const status=text=>{info.textContent=text};
+  function popupControls(){
+    el('local-alert').textContent=popup?msg('Page alerts on · Turn off','إيقاف تنبيهات الصفحة'):msg('Enable page alerts','تفعيل تنبيهات الصفحة');
+    el('local-alert').setAttribute('aria-pressed',String(popup));
+    el('local-alert').hidden=subscribed();
+  }
+  function showBanner(title){
+    banner.querySelector('strong').textContent=title;
+    banner.hidden=false;
+    clearTimeout(hideTimer);hideTimer=setTimeout(()=>banner.hidden=true,15000);
+  }
+  banner.querySelector('button').onclick=()=>banner.hidden=true;
+  async function displayNotice(title,tag,test=false){
+    if(!document.hidden)showBanner(title);
+    const text=msg('Islamic Center of Lumberton','المركز الإسلامي في لومبرتون');
+    if(window.Notification?.permission==='granted'){
+      const opts={body:text,tag,icon:new URL('./prayer/touch-icon.png',document.baseURI).href};
+      try{
+        if(navigator.serviceWorker){
+          const reg=await navigator.serviceWorker.register('./prayer/alerts/worker.js',{scope:'./prayer/alerts/'});
+          if(!reg.active)await new Promise((resolve,reject)=>{
+            const worker=reg.installing||reg.waiting;
+            if(!worker)return reject();
+            const timer=setTimeout(reject,5000);
+            worker.addEventListener('statechange',()=>{if(worker.state==='activated'){clearTimeout(timer);resolve()}});
+          });
+          await reg.showNotification(title,opts);
+        }else new Notification(title,opts);
+        if(test)status(msg('Test requested on this device. Check your notifications.','تحقق من إشعارات هذا الجهاز.'));
+        return;
+      }catch{}
+    }
+    status(msg('In-page alerts only. Allow notifications in your browser or Home Screen app.','تنبيه داخل الصفحة فقط. اسمح بالإشعارات في المتصفح أو تطبيق الشاشة الرئيسية.'));
+  }
+  async function permit(){
+    try{if(window.Notification?.permission==='default')await Notification.requestPermission()}catch{}
+  }
+  el('test-alert').onclick=async()=>{
+    await permit();
+    await displayNotice(msg('Test · Prayer reminder','اختبار · تذكير بالصلاة'),'icl-test',true);
+  };
+  el('local-alert').onclick=async()=>{
+    popup=!popup;
+    try{localStorage.setItem('icl.popup',popup?'yes':'no')}catch{}
+    popupControls();
+    if(popup)await permit();
+    status(popup?msg('Keep this page open for page alerts.','اترك الصفحة مفتوحة لتلقي تنبيهاتها.'):msg('Page alerts off.','تنبيهات الصفحة متوقفة.'));
+  };
+  for(const name of Object.keys(options)){
+    const box=el('notify-'+name);
+    box.checked=options[name];
+    box.onchange=()=>{
+      options[name]=box.checked;
+      try{localStorage.setItem('icl.'+name+'Notice',box.checked?'yes':'no')}catch{}
+      syncChoices();
+    };
+  }
   function stopAudio() {
     audio.pause();
     audio.currentTime = 0;
@@ -40,11 +106,17 @@
     el('remaining').textContent = next ? [Math.floor(sec/3600), Math.floor(sec/60)%60, sec%60]
       .map(n=>String(n).padStart(2,'0')).join(':') : '—';
     const due = events.find(e => e.kind === 'athan' && lastTick < e.time && e.time <= now && now-e.time < 5);
+    const alert=events.find(e=>options[e.kind]&&lastTick<e.time&&e.time<=now&&now-e.time<30&&!muted.has(e.prayer));
+    if(alert&&popup&&!subscribed()){
+      const title=msg(alert.prayer+(alert.kind==='athan'?' · Athan time':' · Iqamah now'),(alert.kind==='athan'?'حان وقت أذان ':'حان وقت إقامة ')+names[alert.prayer]);
+      displayNotice(title,'icl-'+alert.time);
+    }
     lastTick = now;
     if (due && sound && !document.hidden && !muted.has(due.prayer)) playClip();
     if(!document.hidden && Date.now()-lastFetch > 15*60*1000) refresh();
   }
   function controls() {
+    popupControls();
     el('sound').textContent = sound ? msg('Athan audio on · Turn off','صوت الأذان مفعّل · إيقاف') : msg('Enable athan audio','تفعيل صوت الأذان');
     el('sound').setAttribute('aria-pressed', String(sound));
     el('listen').textContent = audio.paused ? msg('Play four takbirs','تشغيل التكبيرات الأربع') : msg('Stop audio','إيقاف الصوت');
@@ -53,7 +125,7 @@
     const subscribed = !!push?.User.PushSubscription.optedIn && window.Notification?.permission === 'granted';
     el('push').hidden = !push;
     el('push').setAttribute('aria-pressed', String(subscribed));
-    el('push').textContent = subscribed ? msg('Notifications on · Turn off','الإشعارات مفعّلة · إيقاف') : msg('Enable prayer notifications','تفعيل إشعارات الصلاة');
+    el('push').textContent = subscribed ? msg('Background alerts on · Turn off','الإشعارات مفعّلة · إيقاف') : msg('Enable background notifications','تفعيل إشعارات الصلاة');
     const notices = {
       setup: msg('Background notifications are awaiting setup by the center.','بانتظار تفعيل المركز للإشعارات.'),
       unsupported: msg('Use a compatible browser. On iPhone, open the Home Screen app.','استخدم متصفحًا متوافقًا. على آيفون افتح التطبيق من الشاشة الرئيسية.'),
@@ -97,6 +169,11 @@
   try { muted = new Set(JSON.parse(localStorage.getItem('icl.muted') || '[]')); } catch {}
   function syncChoices() {
     if (!push?.User.PushSubscription.optedIn) return;
+    const tags=push.User.getTags()||{};
+    for(const [key,enabled] of [['mute_athan',!options.athan],['want_iqamah',options.iqamah]]){
+      if(enabled&&tags[key]!=='yes')push.User.addTag(key,'yes');
+      else if(!enabled&&tags[key])push.User.removeTag(key);
+    }
     for (const name of Object.keys(names)) {
       const key = 'mute_' + name;
       if (muted.has(name)) push.User.addTag(key,'yes');
@@ -122,6 +199,10 @@
   }
 
   function updateSubscription() {
+    if(subscribed()){
+      popup=false;
+      try{localStorage.setItem('icl.popup','no')}catch{}
+    }
     syncChoices();
     state = window.Notification?.permission === 'denied' ? 'denied' : 'ready';
     controls();

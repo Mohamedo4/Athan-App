@@ -213,6 +213,7 @@
   };
   player.onloadstart=()=>{id('reader-status').textContent='';};
   async function load(){
+    id('full-tafsir').disabled=true;
     releaseAudio();current=null;
     const request=++generation;
     player.pause();player.removeAttribute('src');player.load();
@@ -230,6 +231,8 @@
       const [original,translation,recitation]=payload.data;
       if(original.number!==n||original.ayahs.length!==translation.ayahs.length||original.ayahs.length!==recitation.ayahs.length)throw Error();
       current=recitation.ayahs;
+      id('full-tafsir').disabled=false;
+      id('full-tafsir').onclick=()=>window.tafseer(n,0,original.ayahs);
       verses.replaceChildren();
       original.ayahs.forEach((verse,i)=>{
         const row=node('section');
@@ -239,7 +242,9 @@
         flag.onclick=()=>{save('mark',n+':'+(i+1));showMark();};
         const text=node('p',verse.text);text.dir='rtl';text.lang='ar';
         const english=node('p',translation.ayahs[i].text);english.dir='ltr';english.lang='en';
-        row.append(button,flag,text,english);
+        const info=node('button',t('Tafseer','تفسير'));
+        info.onclick=()=>window.tafseer(n,i+1,original.ayahs);
+        row.append(button,flag,info,text,english);
         verses.append(row);
       });
       track=0;player.src=source(0);verses.scrollTop=0;
