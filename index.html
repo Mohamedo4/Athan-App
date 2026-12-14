@@ -125,6 +125,15 @@ nav{position:relative;font-size:.86rem}
 .hero h1{font-size:clamp(2.6rem,11vw,3.5rem)}
 .hero .actions{gap:.6rem;font-size:.9rem}
 }
+#contact{padding:clamp(2rem,5vw,4rem) 0;border-top:1px solid var(--line)}
+#contact h2{margin:0 0 1.25rem}
+.contact-grid{display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.contact-grid a{background:var(--card);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.9rem;padding:1.1rem;border:1px solid var(--line);border-radius:1rem;overflow-wrap:anywhere}
+.contact-grid a:hover,.contact-grid a:focus-visible{border-color:#bf903e}
+.contact-grid svg{width:2.7rem;height:2.7rem;flex:none;padding:.65rem;background:var(--badge);border-radius:50%;color:white}
+.contact-grid strong{display:block;font-size:1.05rem}
+.contact-grid bdi{font-size:.9rem;color:var(--soft)}
+@media(min-width:1081px) and (max-width:1190px){header #main-nav{gap:.5rem;font-size:.86rem}}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./prayer/touch-icon.png">
@@ -157,6 +166,7 @@ nav{position:relative;font-size:.86rem}
 <a href="#recreation" data-ar="مركز الترفيه">Recreation Center</a>
 </div></div>
 <a href="#school" data-ar="المدرسة">School</a>
+<a href="#contact" data-ar="تواصل معنا">Contact</a>
 <button id="lang" type="button" lang="ar" hidden>العربية</button>
 <button id="theme" type="button" aria-pressed="false" data-ar="الوضع الليلي" hidden>Dark mode</button>
 <button class="give" data-popup="donation" data-ar="تبرع للمسجد">Donate to the masjid</button></nav></div></header>
@@ -263,8 +273,13 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <p id="status" role="status">For registration assistance, call the center.</p>
 <a href="tel:+19108023212" dir="ltr">(910) 802-3212</a>
 </form></div></section>
-<section class="wrap bar contact"><span dir="ltr">104 South Chestnut Street, Lumberton, NC 28358</span>
-<a href="tel:+19108023212" dir="ltr">(910) 802-3212</a><a href="https://wa.me/19108023212">WhatsApp</a></section>
+<section class="wrap" id="contact" aria-labelledby="contact-title"><h2 id="contact-title" data-ar="تواصل معنا">Contact us</h2><div class="contact-grid">
+<a href="tel:+19108023212"><svg aria-hidden="true" viewBox="0 0 24 24" style="--badge:#126353" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M7 3H4Q2 3 3 8Q5 19 17 21Q21 22 21 19V16L16 14L14 16Q9 14 8 10L10 8Z"/></svg><span><strong data-ar="الهاتف">Phone</strong><bdi dir="ltr">(910) 802-3212</bdi></span></a>
+<a href="https://wa.me/19108023212" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" style="--badge:#12764a" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 16A9 9 0 1 1 8 20L2 22Z M8 8Q8 14 16 16L17 14L14 13L13 14M8 8L10 7L11 10L10 11"/></svg><span><strong data-ar="واتساب">WhatsApp</strong><bdi dir="ltr">(910) 802-3212</bdi></span></a>
+<a href="mailto:islamiclumberton@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" style="--badge:#955c22" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M2 5H22V19H2Z M2 5L12 13L22 5"/></svg><span><strong data-ar="البريد الإلكتروني">Email</strong><bdi dir="ltr">islamiclumberton@gmail.com</bdi></span></a>
+<a href="https://www.facebook.com/IslamicCenterofLumberton" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" style="--badge:#2159aa" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M17 3H14Q10 3 10 8V21H13V13H16L17 10H13V8Q13 6 15 6H17Z M7 10H10M7 13H10"/></svg><span><strong data-ar="فيسبوك">Facebook</strong><bdi dir="ltr">Islamic Center of Lumberton</bdi></span></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=104+South+Chestnut+St,+Lumberton,+NC+28358" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" style="--badge:#126353" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 22Q4 13 4 10A8 8 0 1 1 20 10Q20 13 12 22 M15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10"/></svg><span><strong data-ar="زورونا">Visit us</strong><bdi dir="ltr">104 South Chestnut Street, Lumberton, NC 28358</bdi></span></a>
+</div></section>
 <article class="service-page" id="worship" hidden>
 <div class="wrap">
 <a href="#services" data-ar="جميع الخدمات">All services</a>
