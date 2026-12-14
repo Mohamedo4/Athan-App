@@ -147,6 +147,8 @@ nav{position:relative;font-size:.86rem}
 <script defer src="./hub/day.js"></script>
 <link rel="stylesheet" href="./hub/study.css">
 <script defer src="./hub/study.js"></script>
+<link rel="stylesheet" href="./hub/guide.css">
+<script defer src="./hub/guide.js"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>
@@ -416,20 +418,49 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <dialog id="fast"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="رمضان">Ramadan</h2><div id="fast-times"></div>
 <p data-ar="ينتهي السحور عند الفجر ويبدأ الإفطار عند المغرب. التراويح بعد صلاة العشاء. يرجى تأكيد الموعد وبداية الشهر مع المركز.">Finish suhoor by Fajr. Break the fast at Maghrib. Taraweeh follows Isha. Confirm the local dates and Taraweeh schedule with the center.</p>
 <a href="tel:+19108023212" dir="ltr">(910) 802-3212</a></dialog>
-<dialog id="intro" class="study"><button class="close" data-ar="إغلاق ×">Close ×</button>
-<h2 data-ar="دليل المسلم الجديد">A new Muslim’s guide</h2>
-<p data-ar="ابدأ بخطوة واحدة. إذا أردت أن تتعلم مع شخص آخر، زرنا وقت المغرب أو العشاء.">Start with one step. Come by around Maghrib or Isha if you’d like to practice with someone. You don’t need an appointment.</p>
-<details open><summary data-ar="١ · الإيمان والشهادة">1 · Faith and the Shahada</summary>
+<dialog id="intro" class="study" aria-labelledby="gm-title"><button class="close" data-ar="إغلاق ×">Close ×</button>
+<h2 id="gm-title" data-ar="دليل المسلم الجديد">A new Muslim’s guide</h2>
+<div class="gm-menu" role="group" aria-labelledby="gm-title"><button type="button" data-step="0" aria-controls="gm-0" data-ar="البداية">Start here</button>
+<button type="button" data-step="1" aria-controls="gm-1" data-ar="تعلّم الصلاة">Learn to pray</button>
+<button type="button" data-step="2" aria-controls="gm-2" data-ar="الحياة اليومية">Daily life</button>
+<button type="button" data-step="3" aria-controls="gm-3" data-ar="مصطلحات وكتب">Words &amp; books</button>
+</div></div><section class="gm-pane" id="gm-0"><p class="gm-tip" data-ar="إذا اقترب موعد الصلاة، انتقل إلى «تعلّم الصلاة». يمكنك التدرب مع أحد المصلين حتى لو لم تحفظ الأذكار بعد.">If prayer time is near, go straight to “Learn to pray.” You can practice with someone at the masjid even if you haven’t memorized the words yet.</p>
+<details open><summary  data-ar="بماذا أبدأ؟">What should I learn first?</summary>
+<p  data-ar="اليوم، تعرّف على معنى الشهادة، وتحقق من وقت الصلاة القادمة وابحث عن مكان طاهر للصلاة. اطلب من أحد المصلين أن يريك كيف تتوضأ ويقف بجانبك في الصف.">Today, learn what the Shahada means. Check the next prayer time and find a clean place to pray. Ask someone to show you wudu and stand beside you in the prayer row.</p>
+<p  data-ar="هذا الأسبوع، رتّب يومك حول الصلوات الخمس. استمع إلى الفاتحة آية آية وكرّر كل آية بصوت مسموع. اطلب من معلّم أن يستمع إليك واسأله في زيارتك القادمة عما يصعب عليك نطقه.">This week, plan around the five daily prayers. Listen to Al-Fatihah one verse at a time. Repeat each line aloud, then ask a teacher to listen. Bring the words you find difficult to your next visit.</p>
+<button type="button" data-learn="1" data-ar="تدرّب على الفاتحة">Practice Al-Fatihah</button>
+<button type="button" data-step="1" data-ar="خطوات الصلاة">Prayer steps</button>
+<p  data-ar="ابدأ بالأسئلة التي تمسّ يومك. إن اقترب رمضان فاسأل عن الصيام، وإن دُعيت إلى عشاء عائلي فاقرأ عن الطعام في قسم الحياة اليومية.">As questions come up, start with the ones that affect you today. If Ramadan is approaching, ask about fasting. If you’re invited to a family dinner, start with the meal guide.</p>
+</details>
+<details><summary data-ar="الإيمان والشهادة">Faith and the Shahada</summary>
 <p data-ar="نعبد الله وحده ونؤمن أن محمدًا ﷺ رسول الله. الشهادة إقرار صادق بهذا الإيمان. يمكنك أن تسأل الشيخ عن معناها قبل أن تقولها.">Muslims worship Allah alone and follow Muhammad ﷺ as His messenger. The Shahada is a sincere declaration of that belief. If you are exploring Islam, ask questions and take time to understand what you’re saying.</p>
 <p lang="ar" dir="rtl">أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</p>
 <p dir="ltr">Ashhadu an la ilaha illa Allah, wa ashhadu anna Muhammadan rasul Allah.</p>
-<p data-ar="أركان الإسلام خمسة: الشهادتان، والصلاة، والزكاة، وصوم رمضان، وحج البيت لمن استطاع.">I testify that none is worthy of worship except Allah and that Muhammad is the messenger of Allah.</p>
-<p data-ar="ابدأ بتعلم الصلاة وقراءة سورة الفاتحة.">The five pillars are the testimony of faith, daily prayer, obligatory charity (Zakat), fasting in Ramadan and pilgrimage to Makkah for those able to make it.</p></details>
-<details><summary data-ar="٢ · الصلوات الخمس">2 · Find your next prayer</summary>
+<p data-ar="أشهد أن لا إله إلا الله وأشهد أن محمدًا رسول الله.">I testify that none is worthy of worship except Allah and that Muhammad is the messenger of Allah.</p>
+<p data-ar="أركان الإسلام خمسة: الشهادتان، والصلاة، والزكاة، وصوم رمضان، وحج البيت لمن استطاع.">The five pillars are the testimony of faith, daily prayer, obligatory charity (Zakat), fasting in Ramadan and pilgrimage to Makkah for those able to make it.</p></details><details><summary  data-ar="بماذا يؤمن المسلمون؟">What do Muslims believe?</summary>
+<p  data-ar="تبيّن أركان الإسلام الخمسة أعمال العبادة، وتبيّن أركان الإيمان الستة ما نؤمن به.">The five pillars describe acts of worship. The six articles of iman describe beliefs.</p>
+<ol><li  data-ar="الله واحد نعبده وحده وندعوه مباشرة.">Allah is one. Worship Him alone and speak to Him directly in your own words.</li>
+<li  data-ar="الملائكة عباد لله ينفّذون أوامره.">Angels are servants of Allah who carry out His commands.</li>
+<li  data-ar="أنزل الله الكتب لهداية الناس، وخاتمها القرآن الكريم.">Allah revealed scriptures to guide people, including the Quran, His final revelation.</li>
+<li  data-ar="أرسل الله رسلًا منهم إبراهيم وموسى وعيسى ومحمد خاتم النبيين، عليهم الصلاة والسلام.">Allah sent messengers, including Abraham, Moses, Jesus and Muhammad, the final prophet. Peace be upon them all.</li>
+<li  data-ar="يبعث الله الناس يوم القيامة ويحاسبهم على أعمالهم.">On the Last Day, people will be raised and held accountable for their deeds.</li>
+<li  data-ar="القدر هو تقدير الله للأمور. نؤمن بعلم الله وقدره ونتحمل مسؤولية اختياراتنا.">Qadar means divine decree. Trust in Allah’s knowledge and decree while taking responsibility for your choices.</li>
+</ol><button type="button" data-learn="112" data-ar="اقرأ عن توحيد الله · سورة الإخلاص">Read about Allah’s oneness · Surah 112</button>
+</details>
+<details><summary  data-ar="كيف أعرف ما يجب عليّ؟">How do I know what is required?</summary>
+<p  data-ar="قد يصف المعلّم الفعل بأنه واجب أو مستحب أو مباح أو مكروه أو محرّم. فالصلوات الخمس واجبة، وهناك صلوات أخرى يتطوّع بها المسلم.">A teacher may describe an action as obligatory, recommended, permissible, discouraged or forbidden. For example, the five daily prayers are obligatory. Additional voluntary prayers are a separate practice.</p>
+<p  data-ar="إذا اختلفت النصائح، فاسأل عمّا ثبت في القرآن أو السنة، وما اختلف فيه العلماء، وما هو عادة عائلية. ومن الأسئلة المفيدة «هل تصحّ صلاتي إن تركت هذا الفعل؟»">If two people give different advice, ask which part comes from the Quran or the Prophet’s example, where scholars differ, and what is simply a family custom. A useful question is “If I leave this out, is my prayer still valid?”</p>
+<button type="button" data-popup="ask" data-ar="اسأل الشيخ">Ask the Sheikh</button>
+</details>
+<details><summary data-ar="زيارة المسجد">Visit the mosque</summary>
+<p data-ar="عنواننا ١٠٤ ساوث تشستنَت، لومبرتون خلف المكتبة العامة. اخلع حذاءك عند مدخل المصلى وأغلق صوت هاتفك واسأل عن مكان الوضوء والصفوف.">Find us behind the public library at 104 South Chestnut Street, Lumberton. Leave shoes outside the prayer hall, silence your phone and ask where to make wudu or join a row. If prayer is underway, follow the imam where you find him and ask afterward about missed units.</p>
+<p data-ar="اطلب من أحد المصلين تعليمك الوضوء وقراءة الفاتحة والصلاة معك.">A good first request is “I’m new. Could someone show me wudu, practice Al-Fatihah with me and help me join the next prayer?”</p>
+<a href="#contact" data-ar="تواصل معنا">Contact us →</a></details></section>
+<section class="gm-pane" id="gm-1"><p class="gm-tip" data-ar="استخدم الخطوات التالية للتدرّب. قبل الانضمام إلى الجماعة، ضع هاتفك على الصامت واسأل أين تقف.">Use the steps below during practice. Before joining a congregation, silence your phone and ask where to stand.</p>
+<details open><summary data-ar="الصلوات الخمس">Find your next prayer</summary>
 <p data-ar="الأذان إعلان دخول الوقت والإقامة بداية صلاة الجماعة. الركعة وحدة من الصلاة. هذه أعداد ركعات الفرض.">Athan announces the prayer time. Iqamah signals that the congregation is about to begin. Each prayer consists of units called rak’ahs. These are the obligatory units.</p>
 <ul><li data-ar="الفجر قبل الشروق · ركعتان">Fajr · dawn, before sunrise · 2</li><li data-ar="الظهر · أربع ركعات">Dhuhr · midday · 4</li><li data-ar="العصر · أربع ركعات">Asr · afternoon · 4</li><li data-ar="المغرب · ثلاث ركعات">Maghrib · sunset · 3</li><li data-ar="العشاء · أربع ركعات">Isha · night · 4</li></ul>
-<p data-ar="تبدأ خطبة الجمعة الساعة الواحدة ظهرًا وتليها ركعتا الجمعة.">Friday khutbah starts at 1 PM at our center. Listen quietly to the sermon, then follow the imam for two units of Jumu’ah.</p><a href="#prayers" data-ar="مواقيت الصلاة">See today’s schedule →</a></details>
-<details><summary data-ar="٣ · الوضوء خطوة بخطوة">3 · Make wudu before praying</summary>
+<p data-ar="تبدأ خطبة الجمعة الساعة الواحدة ظهرًا وتليها ركعتا الجمعة.">Friday khutbah starts at 1 PM at our center. Listen quietly to the sermon, then follow the imam for two units of Jumu’ah.</p><a href="#prayers" data-ar="مواقيت الصلاة">See today’s schedule →</a></details><details><summary data-ar="الوضوء خطوة بخطوة">Make wudu before praying</summary>
 <ol><li data-ar="انوِ الطهارة في قلبك وقل بسم الله.">Intend to purify yourself and say Bismillah.</li>
 <li data-ar="اغسل كفيك إلى الرسغين ثلاثًا وبين الأصابع.">Wash both hands to the wrists three times, including between the fingers.</li>
 <li data-ar="تمضمض واستنشق الماء برفق ثم استنثر ثلاث مرات.">Rinse your mouth and gently draw water into your nose and expel it, three times.</li>
@@ -438,8 +469,12 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <li data-ar="امسح رأسك مرة بيدين مبللتين وامسح أذنيك.">With wet hands, wipe your head once, front to back and back again. Wipe your ears.</li>
 <li data-ar="اغسل القدمين إلى الكعبين وبين الأصابع ثلاثًا بدءًا باليمين.">Wash each foot through the ankle three times, right then left, including between the toes.</li></ol>
 <p data-ar="جدد الوضوء بعد قضاء الحاجة أو خروج الريح. اسأل الشيخ عن الغسل والتيمم إذا احتجت.">Use water sparingly. Renew wudu after using the toilet or passing wind. Ask the imam about situations that require a full wash (ghusl) or when water is unavailable.</p>
-<a href="https://quran.com/5/6">Quran 5:6</a> · <a href="https://sunnah.com/bukhari:159">Bukhari 159</a></details>
-<details><summary data-ar="٤ · الصلاة بالتفصيل">4 · Practice a two-unit prayer</summary>
+<a href="https://quran.com/5/6">Quran 5:6</a> · <a href="https://sunnah.com/bukhari:159">Bukhari 159</a></details><details><summary  data-ar="قبل تكبيرة الإحرام">Before the first takbir</summary>
+<p  data-ar="تأكد من دخول وقت الصلاة، وتوضأ إن احتجت إلى ذلك. اختر مكانًا طاهرًا، والبس ثيابًا طاهرة تستر العورة، واستقبل القبلة، أي جهة الكعبة في مكة. ولا يشترط وجود سجادة صلاة.">Check that the prayer time has begun. Make wudu if needed. Choose a clean spot, wear clean clothing that covers you for prayer, and face the Qibla, the direction of the Kaaba in Makkah. A prayer mat is optional.</p>
+<p  data-ar="انوِ بقلبك الصلاة التي ستؤديها. إن كنت لا تزال تتعلم القراءة فاسأل الإمام عمّا تقوله ريثما تحفظ الفاتحة.">Decide in your heart which prayer you are offering. If you are still learning the recitation, ask the imam what to say while you memorize Al-Fatihah.</p>
+<button type="button" data-popup="compass" data-ar="اتجاه القبلة">Find Qibla</button>
+</details>
+<details><summary data-ar="الصلاة بالتفصيل">Practice a two-unit prayer</summary>
 <p data-ar="تطهّر والبس لباسًا ساترًا واختر مكانًا طاهرًا واستقبل القبلة وانوِ الصلاة. اتبع الإمام في الجماعة ولا تسبقه.">Make wudu, wear clean clothing that covers you appropriately, stand in a clean place facing Makkah and intend the prayer. In congregation, follow the imam’s movements without going ahead. This is one common way to learn. Some details vary.</p>
 <ol><li data-ar="ارفع يديك وكبّر: الله أكبر، ثم ضع اليمنى على اليسرى.">Raise your hands and say Allahu akbar (Allah is greatest). Rest your right hand over the left.</li>
 <li data-ar="اقرأ الفاتحة ثم سورة قصيرة مثل الإخلاص.">Standing, recite Al-Fatihah, then a short surah such as Al-Ikhlas. Use the practice buttons below.</li>
@@ -457,11 +492,52 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <p lang="ar" dir="rtl">اللهم صل على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد، اللهم بارك على محمد وعلى آل محمد كما باركت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد.</p>
 <p dir="ltr">Allahumma salli ‘ala Muhammad wa ‘ala ali Muhammad, kama sallayta ‘ala Ibrahim wa ‘ala ali Ibrahim, innaka Hamidun Majid. Allahumma barik ‘ala Muhammad wa ‘ala ali Muhammad, kama barakta ‘ala Ibrahim wa ‘ala ali Ibrahim, innaka Hamidun Majid.</p>
 <p data-ar="سلّم عن اليمين ثم اليسار قائلًا السلام عليكم ورحمة الله.">Turn your head to the right, then left, saying As-salamu ‘alaykum wa rahmatullah to each side (peace and Allah’s mercy be upon you).</p>
-<a href="https://sunnah.com/bukhari:757">Bukhari 757</a> · <a href="https://sunnah.com/bukhari:831">831</a> · <a href="https://sunnah.com/bukhari:3370">3370</a></details>
-<details><summary data-ar="٥ · زيارة المسجد">5 · Visit the mosque</summary>
-<p data-ar="عنواننا ١٠٤ ساوث تشستنَت، لومبرتون خلف المكتبة العامة. اخلع حذاءك عند مدخل المصلى وأغلق صوت هاتفك واسأل عن مكان الوضوء والصفوف.">Find us behind the public library at 104 South Chestnut Street, Lumberton. Leave shoes outside the prayer hall, silence your phone and ask where to make wudu or join a row. If prayer is underway, follow the imam where you find him and ask afterward about missed units.</p>
-<p data-ar="اطلب من أحد المصلين تعليمك الوضوء وقراءة الفاتحة والصلاة معك.">A good first request is “I’m new. Could someone show me wudu, practice Al-Fatihah with me and help me join the next prayer?”</p>
-<a href="#contact" data-ar="تواصل معنا">Contact us →</a></details></dialog>
+<a href="https://sunnah.com/bukhari:757">Bukhari 757</a> · <a href="https://sunnah.com/bukhari:831">831</a> · <a href="https://sunnah.com/bukhari:3370">3370</a></details><details><summary  data-ar="بعد الصلاة">After prayer</summary>
+<p  data-ar="استغفر الله بعد الصلاة، ويمكنك قول «أستغفر الله» ثلاث مرات. ثم اطلب من أحد المصلين أن يشاهدك وأنت تتدرّب على ركعة ويعلّمك شيئًا واحدًا لتحسينها.">Take a quiet moment to ask Allah for forgiveness. You can say Astaghfirullah three times. Then ask someone to watch you practice one rak’ah and give you one thing to work on.</p>
+<p  data-ar="قبل أن تغادر، تحقّق من موعد الصلاة التالية. وإذا واجهتك صعوبة بسبب العمل أو الدراسة فاسأل الشيخ عن حالتك.">Before leaving, check the next prayer time. If work or school makes it difficult, ask the Sheikh how to plan for your situation.</p>
+<a href="#prayers" data-ar="مواقيت الصلاة">Prayer schedule →</a></details>
+</section>
+<section class="gm-pane" id="gm-2"><details open><summary  data-ar="الطعام الحلال مع العائلة">Family meals and halal food</summary>
+<p  data-ar="يمكنك مشاركة أهلك الوجبات المألوفة. اسأل عن المكوّنات بما فيها المرق والدهون. تجنّب لحم الخنزير والمسكرات. إن لم تعرف مصدر اللحم فاسأل عنه أو أحضر طبقًا يناسبك ويكفي للمشاركة.">You can share familiar meals with your family. Ask what went into the dish, including the broth or cooking fat. Avoid pork and intoxicants. If you’re unsure about meat, ask how it was sourced or bring a dish you’re comfortable sharing.</p>
+<p class="gm-tip" data-ar="يمكنك أن تقول «أتطلّع للعشاء معكم. هل يمكن أن نترك بعض الأرز جانبًا قبل إضافة مرق اللحم؟ سأحضر طبق عدس للجميع».">Try saying “I’m looking forward to dinner. Could we set aside some rice before adding the meat broth? I’ll bring a lentil dish for everyone.”</p>
+</details>
+<details><summary  data-ar="الأهل واللباس والمجتمع">Family, clothing and community</summary>
+<p  data-ar="أحسن إلى والديك وأقاربك ولو اختلف الدين. يمكنك الاعتذار بأدب عن مشاركة دينية مع عرض المساعدة في إعداد الطعام أو ترتيب زيارة أخرى.">Keep showing kindness to parents and relatives who do not share your faith. You can decline a religious activity respectfully and still offer to help with the meal or arrange another visit.</p>
+<p  data-ar="اختر لزيارتك الأولى ملابس فضفاضة غير شفافة، واسأل عن لباس الصلاة. يمكنك الاحتفاظ بطراز لباسك المعتاد. إن ضغط عليك أحد لاتخاذ قرار فخذ وقتك واستشر معلّمًا موثوقًا على انفراد.">For your first visit, choose loose, opaque clothing and ask a host about prayer attire. You can keep your own cultural style. If someone pressures you into a commitment, take time to ask a trusted teacher privately.</p>
+<a href="https://quran.com/31/15" target="_blank" rel="noopener">Quran 31:15 ↗</a></details>
+<details><summary  data-ar="رمضان الأول">A first Ramadan</summary>
+<p  data-ar="تأكد من التواريخ مع المسجد. تناول السحور قبل الفجر، فالصيام يبدأ عند الفجر قبل الشروق. امتنع عن الطعام والشراب والجماع حتى غروب الشمس، وأفطر عند المغرب.">Check the dates with the masjid. Plan a meal before dawn called suhoor. The fast begins at Fajr, earlier than sunrise. During the fast, abstain from food, drink and marital intimacy until sunset. Break your fast at Maghrib with iftar.</p>
+<p  data-ar="اختر خُلُقًا تتدرّب عليه مع الصيام، مثل كفّ اللسان عن الردّ الجارح. اسأل الإمام عن السفر أو الظروف الأخرى التي تؤثر في الصيام.">Choose one habit to practice alongside the fast, such as holding back a hurtful reply. Ask the imam about travel or other circumstances that affect fasting.</p>
+<button type="button" data-popup="fast" data-ar="مواقيت السحور والإفطار">See suhoor and iftar times</button>
+</details>
+<details><summary  data-ar="الزكاة والصدقة والحج">Zakat, voluntary giving and Hajj</summary>
+<p  data-ar="تجب الزكاة عند تحقق شروطها، أما الصدقة فتطوّع. إن لم تعرف هل تجب عليك الزكاة فاسأل عن نوع المال الذي تملكه والنصاب ومدة ملكك له.">Zakat is obligatory giving when its conditions are met. Sadaqah is voluntary. If you are unsure whether Zakat applies, ask about the kind of wealth you own, the threshold and how long you have held it.</p>
+<p  data-ar="الحج قصد مكة لأداء المناسك، وهو واجب مرة في العمر على المستطيع. تعلّم المناسك مع معلّم قبل ترتيب السفر.">Hajj is the pilgrimage to Makkah, required once in a lifetime for Muslims who are able. Before making travel plans, learn about the rites with a teacher.</p>
+</details>
+<details><summary  data-ar="ماذا أفعل إن أخطأت؟">What if I make a mistake?</summary>
+<p  data-ar="التوبة رجوع إلى الله. أقلع عن الذنب، واندم عليه، واستغفر الله واعزم على عدم العودة إليه. وإن تعلّق الأمر بحق شخص آخر فاسعَ إلى ردّ الحق.">Tawbah means returning to Allah. Stop the wrong action, feel sincere regret, ask Allah to forgive you and resolve to avoid repeating it. If someone else’s rights were affected, take steps to put things right.</p>
+<p class="gm-tip" data-ar="إن تأخرت في ردّ شيء استعرته، فأعده واعتذر واتفق في المرة القادمة على موعد واضح لإعادته. وإن تعقّد الأمر فاطلب المشورة على انفراد.">If you borrowed something and kept it too long, return it, apologize and agree on a clearer return date next time. If making amends is complicated, ask for private guidance.</p>
+<button type="button" data-popup="ask" data-ar="اسأل الشيخ">Ask the Sheikh</button>
+</details>
+</section>
+<section class="gm-pane" id="gm-3"><h3  data-ar="كلمات تسمعها في المسجد">Words you’ll hear at the masjid</h3>
+<dl><dt dir="ltr">Imam · إمام</dt><dd  data-ar="من يؤمّ الناس في الصلاة.">The person leading the prayer.</dd>
+<dt dir="ltr">Salah · صلاة</dt><dd  data-ar="عبادة بأقوال وأفعال مخصوصة.">Ritual prayer with prescribed words and movements.</dd>
+<dt dir="ltr">Du’a · دعاء</dt><dd  data-ar="أن تسأل الله حاجتك مباشرة.">Asking Allah directly for what you need.</dd>
+<dt dir="ltr">Wudu · وضوء</dt><dd  data-ar="طهارة مخصوصة استعدادًا للصلاة.">Washing for ritual purity before prayer.</dd>
+<dt dir="ltr">Athan · أذان</dt><dd  data-ar="نداء دخول وقت الصلاة.">The call announcing prayer time.</dd>
+<dt dir="ltr">Iqamah · إقامة</dt><dd  data-ar="نداء البدء بصلاة الجماعة.">The call just before the congregation starts praying.</dd>
+<dt dir="ltr">Rak’ah · ركعة</dt><dd  data-ar="وحدة من الصلاة فيها ركوع وسجدتان.">A unit of prayer including bowing and two prostrations.</dd>
+<dt dir="ltr">Sunnah · سنّة</dt><dd  data-ar="هدي النبي ﷺ، وقد تُطلق في بعض السياقات على العمل المستحب.">The example of the Prophet ﷺ. In some contexts it also means a recommended practice.</dd>
+<dt dir="ltr">Surah · سورة</dt><dd  data-ar="جزء من القرآن يضم عددًا من الآيات.">A chapter of the Quran. An ayah is a verse within it.</dd>
+<dt dir="ltr">Tafseer · تفسير</dt><dd  data-ar="بيان معاني القرآن الكريم.">An explanation of the meaning of the Quran.</dd>
+</dl><h3  data-ar="للمطالعة باللغة الإنجليزية">Further reading in English</h3>
+<div class="gm-source"><a dir="ltr" target="_blank" rel="noopener noreferrer" href="https://dakwah.org.my/wp-content/uploads/2020/07/The-New-Muslim-Guide-English.pdf">Fahd Salem Bahammam · The New Muslim Guide ↗</a><small  data-ar="كتاب · برّ الوالدين ص ٢١٩ والأخلاق ص ٢٢٦.">PDF · Read about parents on page 219 and character on page 226.</small>
+</div><div class="gm-source"><a dir="ltr" target="_blank" rel="noopener noreferrer" href="https://newmuslimguide.com/en">The New Muslim Guide online ↗</a><small  data-ar="اقرأ عن الأحكام الخمسة وكيفية السؤال عن الحكم الشرعي.">Browse the five categories of actions and how to ask about Islamic rulings.</small>
+</div><div class="gm-source"><a dir="ltr" target="_blank" rel="noopener noreferrer" href="https://muslimconverts.com/new-muslim/new-muslim-guide/">Muslim Converts · New Muslim Guide ↗</a><small  data-ar="الدروس من ٢ إلى ٩ عن أولويات التعلّم والصلاة والطعام ورمضان.">Lessons 2–9 cover learning priorities, prayer, food and Ramadan.</small>
+</div><div class="gm-source"><a dir="ltr" target="_blank" rel="noopener noreferrer" href="https://al-ahad.org/wp-content/uploads/2025/08/A-Comprehensive-Guide-for-the-New-Muslim.pdf">Anwar Wright · A Comprehensive Guide for the New Muslim ↗</a><small  data-ar="كتاب · الفصول ٧ و٢١ و٣٤ و٣٧ عن الإيمان والاستعداد للصلاة والتوبة والمصطلحات.">PDF · Chapters 7, 21, 34 and 37 cover belief, preparing for prayer, repentance and terminology.</small>
+</div></section>
+</dialog>
 <dialog id="commentary" class="study"><button class="close" data-ar="إغلاق ×">Close ×</button>
 <h2 data-ar="التفسير">Tafseer</h2><select id="edition" aria-label="Tafseer language"><option value="en-tafisr-ibn-kathir">English · Ibn Kathir (abridged)</option><option value="ar-tafsir-muyassar">العربية · التفسير الميسر</option></select>
 <div id="comment-body"></div><a href="https://github.com/spa5k/tafsir_api" target="_blank" rel="noopener">Tafsir API ↗</a></dialog>

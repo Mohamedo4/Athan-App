@@ -1,0 +1,16 @@
+#intro{--gm-accent:#096354;scroll-padding-top:5rem}
+#intro .gm-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;margin-block:1.3rem .6rem}
+#intro .gm-menu button{padding:.6rem .25rem;font-size:.93rem;font-weight:650;line-height:1.3}
+#intro .gm-menu [aria-pressed=true]{background:var(--gm-accent);border-color:var(--gm-accent);color:white}
+#intro .gm-tip{border-inline-start:3px solid #cca14d;padding:.95rem 1rem;background:var(--paper);border-radius:.4rem}
+#intro .gm-pane button{margin-inline-end:.35rem;margin-bottom:.4rem}
+#intro details[open]>summary{color:var(--gm-accent)}
+.dark #intro details[open]>summary{color:#8ae2c3}
+#intro dt{font-weight:700;margin-top:1rem}
+#intro dd{margin:0;color:var(--soft)}
+#intro .gm-source{padding-block:.85rem;border-bottom:1px solid var(--line)}
+#intro .gm-source small{display:block;margin-top:.25rem}
+#intro .gm-source a{font-weight:650}
+#intro .close{box-shadow:0 1px 8px #152c2615}
+#intro ol,#intro ul{padding-inline-start:1.4rem}
+@media(max-width:600px){#intro .gm-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
