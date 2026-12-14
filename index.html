@@ -143,6 +143,8 @@ nav{position:relative;font-size:.86rem}
 <script defer src="./hub/community.js"></script>
 <script defer src="./hub/tools.js"></script>
 <script defer src="./hub/portal.js"></script>
+<link rel="stylesheet" href="./hub/day.css">
+<script defer src="./hub/day.js"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>
@@ -183,16 +185,26 @@ nav{position:relative;font-size:.86rem}
 </div></div><figure class="hall"><img src="./images/minbar.webp" alt="Prayer hall at the Islamic Center of Lumberton" width="1125" height="860"><div class="photo-controls"><button id="photo" data-ar="الصورة التالية ←">Next photo →</button><button id="cycle" aria-pressed="false" data-ar="عرض الشرائح">Slideshow</button></div></figure></div></section>
 
 <div id="notices" class="wrap" hidden></div>
-<section id="prayers" class="content"><div class="wrap split">
+<section id="prayers" class="content">
+<div class="tv-only tv-top">
+<div class="identity"><img src="./icon.svg" alt=""><span data-ar="المركز الإسلامي في لومبرتون">Islamic Center of Lumberton</span></div>
+<span class="bism" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+<time id="wall-time" dir="ltr"></time></div>
+<div class="tv-only" id="cue"></div>
+<div class="tv-only" id="stage"><div id="call" lang="ar" dir="rtl"></div><div id="caption"></div></div><div class="wrap split">
 <div>
 <h2 data-ar="أوقات الصلاة">Prayer times</h2>
-<p id="dates"></p>
+<p id="dates"></p><div id="season" hidden></div>
 <section class="card" id="clock-panel">
 <div id="dial"><div>
 <h3 id="event-name">Prayer countdown</h3>
 <strong dir="ltr" id="remaining" role="timer">—</strong>
 </div></div>
 <button id="tv" class="directions" data-ar="عرض شاشة المسجد">Masjid display</button>
+<details id="screen-options"><summary data-ar="إعدادات الشاشة">Display settings</summary>
+<label><span data-ar="مدة تعتيم الشاشة بعد الإقامة بالدقائق">Minutes to dim after iqamah</span><select id="quiet"><option>0</option><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></label>
+<p data-ar="مدة تقديرية للصلاة. يوم الجمعة تُستخدم شاشة الخطبة بدلًا من تنبيهات الظهر.">Choose an estimated prayer length. The Friday display replaces Dhuhr prompts during Jumu’ah.</p>
+<a href="?display=1" data-ar="رابط الشاشة المباشر">Open dedicated TV link</a></details>
 <details id="preferences"><summary data-ar="الصوت والإشعارات">Audio &amp; notifications</summary>
 <fieldset id="prayer-options"><legend data-ar="اختر الصلوات للتنبيهات">Choose prayers for alerts</legend></fieldset>
 <div class="actions">
@@ -225,7 +237,11 @@ nav{position:relative;font-size:.86rem}
 <iframe title="Official daily prayer and iqamah times for Lumberton"
 src="https://timing.athanplus.com/masjid/widgets/embed?theme=1&amp;masjid_id=x8K958Kp"></iframe>
 </div></div></div>
-<div class="wrap"><details id="monthly"><summary data-ar="عرض التقويم الشهري">View monthly prayer calendar</summary>
+<div class="tv-only tv-foot"><div><b data-ar="خطبة الجمعة">Friday khutbah</b> · 1:00 PM<div id="tv-note"></div></div>
+<div class="scan"><span data-ar="امسح لعرض المواقيت">Scan for prayer times</span><img src="./hub/visit.svg" alt="QR"></div></div>
+<div class="wrap schedule-options"><div class="actions"><button id="share-day" class="directions" data-ar="مشاركة المواقيت">Share times</button><a id="wa-day" target="_blank" rel="noopener" hidden>WhatsApp ↗</a>
+<a id="csv" hidden download data-ar="تحميل جدول الشهر">Download month · CSV</a>
+<button class="directions" data-popup="fast" data-ar="رمضان">Ramadan</button></div><div role="status" id="share-result"></div><details id="monthly"><summary data-ar="عرض التقويم الشهري">View monthly prayer calendar</summary>
 <iframe class="month" title="Official monthly prayer calendar for Lumberton" loading="lazy"
 src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x8K958Kp"></iframe>
 </details></div></section>
@@ -234,12 +250,19 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <div class="bar"><h2 data-ar="في المركز هذا الأسبوع">At the center</h2><button class="directions" data-popup="calendar" data-ar="التقويم الهجري">Islamic calendar</button></div>
 <div id="events" class="cards"></div>
 </div></section>
+<section id="daily" class="content"><div class="wrap"><small data-ar="آية اليوم">Verse of the day</small>
+<p dir="rtl" lang="ar" id="arabic-verse"></p><p id="meaning" lang="en" dir="ltr"></p>
+<div class="actions"><span id="reference"></span><button class="directions" id="hear" data-ar="استمع للآية">Listen to verse</button></div><audio id="verse-sound" controls hidden preload="none"></audio></div></section>
 <section class="content" id="tools"><div class="wrap">
 <h2 data-ar="أدوات يومية">Daily tools</h2>
 <div class="tool-grid">
 <div class="reflection"><small data-ar="من معاني الحديث">Daily hadith · Reflection</small><p id="hadith"></p><a id="source" target="_blank" rel="noopener"></a></div>
 <div class="tool-list">
 <button data-popup="reader" data-ar="قراءة القرآن والاستماع">Quran reader</button>
+<button data-popup="dhikr" data-ar="أذكار الصباح والمساء">Morning &amp; evening Adhkar</button>
+<button data-popup="names" data-ar="أسماء الله الحسنى">99 Names of Allah</button>
+<button data-popup="intro" data-ar="دليل المسلم الجديد">New Muslim guide</button>
+<button data-popup="access" data-ar="تثبيت الموقع وحجم النص">Install &amp; text size</button>
 <button data-popup="beads" data-ar="عداد التسبيح">Tasbeeh</button>
 <button data-popup="compass" data-ar="اتجاه القبلة">Find Qibla</button>
 <button data-popup="zakat" data-ar="تقدير الزكاة">Zakat estimate</button>
@@ -273,6 +296,7 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <p id="status" role="status">For registration assistance, call the center.</p>
 <a href="tel:+19108023212" dir="ltr">(910) 802-3212</a>
 </form></div></section>
+<section class="content" id="support"><div class="wrap bar"><div><h2 data-ar="ساهم في دعم المسجد">Support the masjid</h2><p data-ar="تبرع لخدمة المصلين ومجتمع لومبرتون.">Help care for our prayer space and serve the Lumberton community.</p></div><button class="cta" data-popup="donation" data-ar="تبرع للمسجد">Donate to the masjid</button></div></section>
 <section class="wrap" id="contact" aria-labelledby="contact-title"><h2 id="contact-title" data-ar="تواصل معنا">Contact us</h2><div class="contact-grid">
 <a href="tel:+19108023212"><svg aria-hidden="true" viewBox="0 0 24 24" style="--badge:#126353" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M7 3H4Q2 3 3 8Q5 19 17 21Q21 22 21 19V16L16 14L14 16Q9 14 8 10L10 8Z"/></svg><span><strong data-ar="الهاتف">Phone</strong><bdi dir="ltr">(910) 802-3212</bdi></span></a>
 <a href="https://wa.me/19108023212" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" style="--badge:#12764a" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 16A9 9 0 1 1 8 20L2 22Z M8 8Q8 14 16 16L17 14L14 13L13 14M8 8L10 7L11 10L10 11"/></svg><span><strong data-ar="واتساب">WhatsApp</strong><bdi dir="ltr">(910) 802-3212</bdi></span></a>
@@ -353,7 +377,8 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 </div>
 <audio controls id="recital" preload="none"></audio>
 <small>Al Quran Cloud · Muhammad Asad · EveryAyah</small>
-<div id="audio-status" role="status"></div>
+<div id="reader-status" role="status"></div>
+<div id="marks" class="actions"><button id="bookmark" data-ar="حفظ الآية">Save verse</button><button id="resume" hidden></button></div>
 <div id="verses" tabindex="0"></div>
 </dialog>
 <dialog id="beads"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="التسبيح">Tasbeeh</h2>
@@ -370,6 +395,25 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <label><span data-ar="صافي المال الزكوي">Eligible wealth ($)</span><input type="number" step="0.01" min="0" id="wealth"></label>
 <h3 id="estimate" role="status"></h3>
 <a href="https://www.islamic-relief.org.uk/giving/islamic-giving/zakat/zakat-facts/" data-ar="شروط الزكاة" target="_blank" rel="noopener">Check eligibility and the 2.5% rate ↗</a></dialog>
+<dialog id="access"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="حجم النص">Text size</h2>
+<select id="size" aria-label="Text size"><option value="100">100%</option><option value="115">115%</option><option value="130">130%</option></select>
+<h3 data-ar="أضف الموقع للشاشة الرئيسية">Add to Home Screen</h3>
+<p data-ar="آيفون: افتح الموقع في سفاري واختر مشاركة ثم إضافة إلى الشاشة الرئيسية.">iPhone · Open in Safari, tap Share, then Add to Home Screen.</p>
+<p data-ar="أندرويد: من قائمة كروم اختر إضافة إلى الشاشة الرئيسية أو تثبيت.">Android · Open Chrome’s menu, select Add to Home screen, then Install or Create shortcut.</p>
+<button id="install" hidden data-ar="تثبيت">Install app</button></dialog>
+<dialog id="dhikr"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="الأذكار">Adhkar</h2>
+<div class="actions"><button id="am" data-ar="الصباح">Morning</button><button id="pm" data-ar="المساء">Evening</button></div>
+<div id="phrases"></div><p><a href="https://sunnah.com/abudawud:5082">Abu Dawud 5082</a> · <a href="https://sunnah.com/muslim:2692">Muslim 2692</a></p></dialog>
+<dialog id="names"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="أسماء الله الحسنى">99 Names of Allah</h2>
+<input type="search" id="search-names" placeholder="Search · بحث" aria-label="Search names"><div id="all-names"></div><small>AlAdhan · <a href="https://quran.com/7/180">Quran 7:180</a></small></dialog>
+<dialog id="fast"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="رمضان">Ramadan</h2><div id="fast-times"></div>
+<p data-ar="ينتهي السحور عند الفجر ويبدأ الإفطار عند المغرب. التراويح بعد صلاة العشاء. يرجى تأكيد الموعد وبداية الشهر مع المركز.">Finish suhoor by Fajr. Break the fast at Maghrib. Taraweeh follows Isha. Confirm the local dates and Taraweeh schedule with the center.</p>
+<a href="tel:+19108023212" dir="ltr">(910) 802-3212</a></dialog>
+<dialog id="intro"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="مرحبًا بكم في المسجد">Your first visit</h2>
+<p data-ar="يمكنك زيارتنا دون موعد. اسأل عن الشيخ وقت المغرب أو العشاء. اخلع حذاءك قبل دخول المصلى.">Come as you are. Leave your shoes outside the prayer hall. Ask for the Sheikh around Maghrib or Isha if you’d like someone to show you how to pray.</p>
+<h3 data-ar="الوضوء">Wudu</h3><p data-ar="انوِ الطهارة، واغسل يديك وتمضمض واستنشق، واغسل وجهك وذراعيك إلى المرفقين، وامسح رأسك وأذنيك، واغسل قدميك إلى الكعبين.">Intend to purify yourself. Wash your hands, rinse your mouth and nose, wash your face and arms through the elbows, wipe your head and ears, then wash both feet through the ankles.</p><a href="https://quran.com/5/6">Quran 5:6</a>
+<h3 data-ar="الصلاة">Joining the prayer</h3><p data-ar="استقبل القبلة وقف في الصف. اتبع الإمام في التكبير والقيام والركوع والسجود والجلوس والتسليم. اسألنا عن الفاتحة وعدد الركعات.">Face the Qibla and join a row. Follow the imam through the opening takbir, standing, bowing, prostrations, sitting and closing greetings. Ask us to practice a prayer unit and Surah Al-Fatihah together.</p>
+<a href="#contact" data-ar="تواصل معنا">Contact us →</a></dialog>
 <dialog id="calendar"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="التقويم الهجري">Islamic calendar</h2><p data-ar="تواريخ تقديرية قد تختلف حسب رؤية الهلال محليًا.">Estimated dates. Local moon sightings may differ.</p><div id="holidays"></div></dialog>
 <dialog id="ask"><button class="close" data-ar="إغلاق ×">Close ×</button><h2 data-ar="اسأل الشيخ">Ask the Sheikh</h2>
 <p data-ar="تفضل بزيارة المركز في أي وقت. غالبًا ما يكون الشيخ موجودًا وقت المغرب والعشاء.">Drop in anytime. The Sheikh is usually here around Maghrib and Isha.</p>
@@ -380,7 +424,7 @@ src="https://timing.athanplus.com/masjid/widgets/monthly?theme=1&amp;masjid_id=x
 <p role="status" id="portal-status"></p></dialog>
 
 <a class="whatsapp" href="https://wa.me/19108023212" target="_blank" rel="noopener">WhatsApp ↗</a>
-<footer><div class="wrap bar"><button class="directions" data-popup="accounts" data-ar="الآباء والإدارة">Parents &amp; staff</button><span data-ar="المركز الإسلامي في لومبرتون">Islamic Center of Lumberton</span>
+<footer><div class="wrap bar"><button class="directions" data-popup="access" data-ar="تثبيت الموقع وحجم النص">Install app · Text size</button><button class="directions" data-popup="accounts" data-ar="الآباء والإدارة">Parents &amp; staff</button><span data-ar="المركز الإسلامي في لومبرتون">Islamic Center of Lumberton</span>
 <a href="https://www.facebook.com/IslamicCenterofLumberton" data-ar="المركز على فيسبوك">Find us on Facebook</a></div></footer>
 
 <script>

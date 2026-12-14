@@ -209,9 +209,9 @@
       player.src=current[track].audio;
       return;
     }
-    id('audio-status').textContent=t('Audio unavailable. Try another reciter or tap the verse to retry.','تعذر تشغيل الصوت. اختر قارئًا آخر أو اضغط على الآية للمحاولة مجددًا.');
+    id('reader-status').textContent=t('Audio unavailable. Try another reciter or tap the verse to retry.','تعذر تشغيل الصوت. اختر قارئًا آخر أو اضغط على الآية للمحاولة مجددًا.');
   };
-  player.onloadstart=()=>{id('audio-status').textContent='';};
+  player.onloadstart=()=>{id('reader-status').textContent='';};
   async function load(){
     releaseAudio();current=null;
     const request=++generation;
@@ -235,9 +235,11 @@
         const row=node('section');
         const button=node('button','▶ '+(i+1));
         button.onclick=()=>play(i);
+        const flag=node('button','☆ '+t('Save','حفظ'));
+        flag.onclick=()=>{save('mark',n+':'+(i+1));showMark();};
         const text=node('p',verse.text);text.dir='rtl';text.lang='ar';
         const english=node('p',translation.ayahs[i].text);english.dir='ltr';english.lang='en';
-        row.append(button,text,english);
+        row.append(button,flag,text,english);
         verses.append(row);
       });
       track=0;player.src=source(0);verses.scrollTop=0;
@@ -264,5 +266,25 @@
   id('reader').onclose=()=>{player.pause();clearAhead();};
   document.querySelector('[data-popup="reader"]').addEventListener('click',()=>{if(!current)load();});
   select.onchange=load;
+  const saved=id('resume');
+  function showMark(){
+    const value=read('mark');
+    saved.hidden=!value;
+    if(value)saved.textContent=t('Resume ','متابعة ')+value;
+  }
+  showMark();
+  id('bookmark').onclick=()=>{
+    if(current){save('mark',select.value+':'+(track+1));showMark();}
+  };
+  window.openChapter=async(n,verse=1)=>{
+    if(!id('reader').open)id('reader').showModal();
+    if(!chapters){save('chapter',n);await load();}
+    if(!chapters)return;
+    if(+select.value!==n||!current){select.value=n;await load();}
+    if(!current||+select.value!==n||!current[verse-1])return;
+    releaseAudio();player.pause();track=verse-1;player.src=source(track);markVerse();
+  };
+  saved.onclick=()=>window.openChapter(...read('mark').split(':').map(Number));
+  new MutationObserver(showMark).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   new MutationObserver(()=>{reflect();holidays();titles();bearing();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

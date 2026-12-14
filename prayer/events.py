@@ -1,5 +1,8 @@
 """Read the center's dated daily widget and produce UTC instants for each prayer."""
+import calendar
+import csv
 import json
+from datetime import date
 import re
 from datetime import datetime, timedelta
 from html.parser import HTMLParser
@@ -69,7 +72,33 @@ def load():
         return parse(response.read().decode())
 
 
+def export_month(html,dest):
+    month=re.search(r'action=next&date=(\d{4}-\d\d)-01',html.replace('&amp;','&')).group(1)
+    year,m=map(int,month.split('-'))
+    rows=[]
+    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>',html.split('id="iqamah-table"')[0],re.S):
+        cells=[re.sub('<[^>]+>','',c).strip() for c in re.findall(r'<td[^>]*class="regCell[^"]*"[^>]*>(.*?)</td>',tr,re.S)]
+        if len(cells)!=9:continue
+        d=date(year,m,int(cells[0]))
+        times=cells[3:]
+        if d.day!=len(rows)+1 or not all(re.fullmatch(r'\d{1,2}:[0-5]\d',x) for x in times):raise ValueError()
+        rows.append([str(d)]+[x+(' AM' if i<2 else ' PM') for i,x in enumerate(times)])
+    if len(rows)!=calendar.monthrange(year,m)[1]:raise ValueError()
+    with (dest/(month+'.csv')).open('w',newline='') as out:
+        writer=csv.writer(out)
+        writer.writerow(['Lumberton ET','Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'])
+        writer.writerows(rows)
+    (dest/'month.json').write_text(json.dumps(dict(month=month)))
+
 if __name__ == '__main__':
     import sys
     from pathlib import Path
     Path(sys.argv[1]).write_text(json.dumps(load()))
+
+    dest = Path(sys.argv[1]).parent.parent / 'hub'
+    if dest.is_dir():
+        try:
+            with urlopen(URL.replace('/embed?', '/monthly?'), timeout=15) as response:
+                export_month(response.read().decode(), dest)
+        except (OSError, ValueError, AttributeError):
+            print('Monthly export unavailable. Keeping the official calendar.')

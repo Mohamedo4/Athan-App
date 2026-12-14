@@ -101,6 +101,9 @@ const hub = (() => {
       const row=node('tr');
       if(next && (start===next||end===next)) row.className='upcoming';
       row.append(node('th',ar()?names[start.prayer]:start.prayer),node('td',time(at(start))),node('td',end?time(at(end)):'—'));
+      row.dataset.prayer=start.prayer;
+      row.dataset.until=(end||start).time;
+      row.dataset.start=start.time;
       id('rows').append(row);
     }
   }
@@ -119,6 +122,7 @@ const hub = (() => {
     tv.textContent=on?t('Exit display','خروج'):t('Masjid display','عرض شاشة المسجد');
     tv.setAttribute('aria-pressed',String(on));
     choose(0);
+    window.dispatchEvent(new CustomEvent("display-mode",{detail:on}));
     if(on) {
       window.scrollTo(0,0);
       document.documentElement.requestFullscreen?.().catch(()=>{});
