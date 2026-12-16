@@ -29209,6 +29209,8 @@ Error generating stack: ` +
         .replace(" · ET", " · بتوقيت لومبرتون");
     }
     function uiEl(tag, props, ...children) {
+ children=children.map(x=>x==='Memorization'?(rtlMode?'الحفظ والمراجعة':'Hifz & Revision'):x);
+
       if (rtlMode) {
         if (props)
           for (const key of ["aria-label", "alt", "placeholder"])
@@ -29251,7 +29253,7 @@ Error generating stack: ` +
           "Learn the basics step by step",
           "تعلّم الأساسيات خطوة بخطوة",
         ],
-        ["Memorization", "Practice one ayah at a time", "تدرّب على حفظ الآيات"],
+        ["Memorization", "Learn, recite and review", "احفظ وسمّع وراجع"],
       ],
       Community: [
         [
@@ -30317,7 +30319,15 @@ Number(keys[j].slice(-2)),el('small',null,rV(data[0].time*1000,{weekday:'short'}
  },[ar]);
  return uiEl('div',{ref,className:'notices'});
 }
-function toolPage(name,ar,dark,back){
+let hifzJump=null,readerJump=null;
+function Hifz9({ar}){
+ const host=u.useRef(null);
+ u.useLayoutEffect(()=>{const jump=hifzJump;hifzJump=null;return window.mountHifz(host.current,ar,jump)},[ar]);
+ return uiEl('div',{className:'hz',ref:host});
+}
+function toolPage(name,ar,dark,back,go){
+ if(name==='Memorization')return uiEl(Hifz9,{ar});
+
  const sections={'School registration':'school','Contact':'contact','Events':'community'};
  const dialogs={Quran:'reader',Qibla:'compass','Morning & evening Adhkar':'dhikr','99 Names of Allah':'names','New Muslim guide':'intro','Ask the Sheikh':'ask','Parent portal':'accounts','Zakat estimate':'zakat'};
  if(name==='Reminders')return uiEl(ReminderPanel,{ar});
@@ -30335,11 +30345,17 @@ function toolPage(name,ar,dark,back){
  if(dialogs[name]){
  const modal=doc.getElementById(id);
  if(id==='reader'){
-  const root=document.querySelector('.root');
+  doc.defaultView.practiceAyah=(n,a)=>{
+ if(!frame.isConnected)return;
+ hifzJump=readerJump=[n,a];go('Memorization');
+ };
+ const root=document.querySelector('.root');
   const size=root?.style.getPropertyValue('--readingPx')||'32px';
   style.textContent+='#verses [lang=ar]{font-size:'+size+'!important;line-height:'+getComputedStyle(document.documentElement).getPropertyValue('--readingLead')+'!important}';
  }
- doc.querySelector('[data-popup="'+id+'"]').click();
+ if(id==='reader'&&readerJump&&doc.defaultView.openChapter){
+ const saved=readerJump;readerJump=null;doc.defaultView.openChapter(...saved);
+ }else doc.querySelector('[data-popup="'+id+'"]').click();
  modal.addEventListener('close',()=>{if(frame.isConnected&&!doc.querySelector('dialog[open]'))back()});
  }else{
  const section=doc.getElementById(id);
@@ -31487,30 +31503,6 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
             ),
             yc.filter((Q) => Q !== "Sunrise").map(sV),
           ),
-          Memorization: uiEl(
-            u.default.Fragment,
-            null,
-            uiEl("h2", null, "Al-Fatihah"),
-            uiEl("p", null, D, " of 7 verses marked for this practice session"),
-            uiEl("progress", { max: 7, value: D }),
-            uiEl(
-              "div",
-              { className: "flex gap-3" },
-              uiEl(
-                "button",
-                { className: "action", onClick: () => z(Math.min(7, D + 1)) },
-                uiEl(Pu, null),
-                "Mark one",
-              ),
-              uiEl("button", { onClick: () => z(0) }, "Reset"),
-            ),
-            uiEl(
-              "button",
-              { className: "item", onClick: () => ra("Quran") },
-              "Open reader \xB7 ",
-              V.mark ? "Bookmark at verse " + V.mark : "Start practicing",
-            ),
-          ),
           Quiz: uiEl(
             u.default.Fragment,
             null,
@@ -31671,8 +31663,8 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
                   animate: { opacity: 1, x: 0 },
                   transition: { duration: 0.23, ease: "easeOut" },
                 },
-                pageIntro(Ta),
-                toolPage(Ta,rtlMode,a,xa) ?? i3[Ta],
+                Ta==="Memorization"?null:pageIntro(Ta),
+                toolPage(Ta,rtlMode,a,xa,ra) ?? i3[Ta],
               ),
           Vt &&
             uiEl(

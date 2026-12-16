@@ -1,0 +1,105 @@
+// Al Quran Cloud quran-tajweed annotations, adapted for light and dark themes.
+window.hifzRules = {
+  h: [
+    "Joining hamza",
+    "همزة الوصل",
+    "Sound it when starting here. Omit it when connecting from the word before.",
+    "تُنطق عند الابتداء وتسقط عند الوصل.",
+  ],
+  s: [
+    "Silent letter",
+    "حرف لا يُنطق",
+    "Follow the recitation and skip the silent written letter.",
+    "اتبع التلاوة ولا تنطق الحرف الزائد رسمًا.",
+  ],
+  l: [
+    "Sun letter",
+    "اللام الشمسية",
+    "Blend the lam of the article into the next letter.",
+    "أدغم لام التعريف في الحرف الشمسي بعدها.",
+  ],
+  n: [
+    "Natural madd",
+    "المد الطبيعي",
+    "Lengthen the vowel for two counts.",
+    "مدّ الصوت حركتين.",
+  ],
+  p: [
+    "Variable madd",
+    "المد الجائز",
+    "Listen to the reciter’s length, especially when stopping. Follow one consistent reading.",
+    "استمع إلى مقدار المد خصوصًا عند الوقف والتزم وجه القراءة.",
+  ],
+  m: [
+    "Fixed madd",
+    "المد اللازم",
+    "Hold the long vowel for six counts before a fixed sukun.",
+    "مدّ ست حركات قبل السكون الأصلي.",
+  ],
+  o: [
+    "Connected madd",
+    "المد الواجب المتصل",
+    "Listen for a long vowel followed by hamza in the same word. Match the model recitation.",
+    "لاحظ حرف المد وبعده همزة في الكلمة نفسها واتبع القارئ.",
+  ],
+  q: [
+    "Qalqalah",
+    "القلقلة",
+    "Give a resting ق ط ب ج د a clear release without adding a vowel.",
+    "أظهر نبرة حرف قطب جد الساكن دون إضافة حركة.",
+  ],
+  c: [
+    "Labial concealment",
+    "الإخفاء الشفوي",
+    "When a resting mim meets ba, conceal the mim with nasal resonance.",
+    "أخفِ الميم الساكنة عند الباء مع الغنة.",
+  ],
+  f: [
+    "Concealment",
+    "الإخفاء الحقيقي",
+    "Soften the sound of nun or tanwin with ghunnah while preparing for the next letter.",
+    "أخفِ النون الساكنة أو التنوين مع الغنة وتهيأ للحرف التالي.",
+  ],
+  w: [
+    "Mim merging",
+    "الإدغام الشفوي",
+    "Join a resting mim to the next mim with ghunnah.",
+    "أدغم الميم الساكنة في الميم التالية بغنة.",
+  ],
+  i: [
+    "Iqlab",
+    "الإقلاب",
+    "Before ba, change the sound of resting nun or tanwin to a concealed mim with ghunnah.",
+    "اقلب النون الساكنة أو التنوين قبل الباء ميمًا مخفاة بغنة.",
+  ],
+  a: [
+    "Merging with ghunnah",
+    "إدغام بغنة",
+    "Merge into the following letter with nasal resonance.",
+    "أدغم في الحرف التالي مع الغنة.",
+  ],
+  u: [
+    "Merging without ghunnah",
+    "إدغام بغير غنة",
+    "Merge nun or tanwin into lam or ra without holding a nasal sound.",
+    "أدغم النون الساكنة أو التنوين في اللام أو الراء دون غنة.",
+  ],
+  d: [
+    "Shared articulation",
+    "إدغام المتجانسين",
+    "Listen to the merging of two letters that share an articulation point.",
+    "استمع لإدغام حرفين اتحدا مخرجًا واختلفا صفة.",
+  ],
+  b: [
+    "Close articulation",
+    "إدغام المتقاربين",
+    "Notice how the first letter blends into a nearby sound.",
+    "لاحظ اندماج الحرف الأول في حرف قريب منه.",
+  ],
+  g: [
+    "Ghunnah",
+    "الغنة",
+    "Hold the nasal sound of a doubled nun or mim for two counts.",
+    "غُنّ النون أو الميم المشددة حركتين.",
+  ],
+};
