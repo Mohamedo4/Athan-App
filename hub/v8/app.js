@@ -30349,6 +30349,15 @@ function toolPage(name,ar,dark,back,go){
  const style=doc.createElement('style');
  style.textContent='html,body{background:transparent!important;margin:0!important;scroll-behavior:auto!important}body>*:not(main,dialog,script),main>*:not(#'+id+'){display:none!important}main{display:block!important}#'+id+'{margin:0 auto!important;padding:1rem!important;width:100%!important;max-width:none!important;box-sizing:border-box}dialog#'+id+'{height:100%;max-height:100%;border:0;box-shadow:none;inset:0}dialog#'+id+'::backdrop{background:transparent}';
  doc.head.append(style);
+if(id==="community") doc.addEventListener("click",event=>{
+const link=event.target.closest("a[href]");
+const hash=link?.getAttribute("href");
+if(hash!=="#school" && hash!=="#recreation") return;
+event.preventDefault();
+event.stopPropagation();
+go(hash==="#school"?"Weekend school":"Recreation Center");
+},true);
+
  if(dialogs[name]){
  const modal=doc.getElementById(id);
  if(id==='reader'){
@@ -30685,7 +30694,7 @@ function k7() {
           [
             ["Friday khutbah", "Every Friday \xB7 1:00 PM", "Events"],
             ["Weekend school", "Saturday & Sunday", "Weekend school"],
-            ["Recreation Center", "Between Maghrib and Isha", "Events"],
+            ["Recreation Center", "Between Maghrib and Isha", "Recreation Center"],
           ].map(([Q, N, P], Ma) =>
             uiEl(
               "button",
@@ -31199,7 +31208,12 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
               ),
             ),
           ),
-          Events: uiEl(
+          
+"Recreation Center":uiEl("article",null,
+uiEl("h2",null,"Between Maghrib and Isha"),
+uiEl("p",null,"Children are welcome to play between Maghrib and Isha. No appointment or registration is needed."),
+Oa(["Prayer times","Contact"])),
+Events: uiEl(
             "div",
             { className: "list" },
             [
