@@ -1,0 +1,87 @@
+.iclT10 {
+  --edge: #89ac9c70;
+  line-height: 1.65;
+  max-width: 68ch;
+  margin: 12px auto;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.iclT10 :is(.langT10, .navT10, .stepT10, .creditT10) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 12px 0;
+}
+.iclT10 .langT10 {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 16px;
+  background: #83af941a;
+  border: 1px solid var(--edge);
+}
+.iclT10 :is(button, select),
+#commentary .iclT10 :is(button, select) {
+  padding: 0.48rem 0.92rem;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  color: inherit;
+  background: transparent;
+  font: 600 0.97rem/1.5 system-ui;
+  cursor: pointer;
+  min-height: 43px;
+}
+.iclT10 button[aria-pressed="true"],
+#commentary .iclT10 button[aria-pressed="true"] {
+  background: #10644c;
+  color: white;
+}
+.iclT10 button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.iclT10 .creditT10 {
+  border-block-end: 1px solid var(--edge);
+  padding-block-end: 0.7rem;
+}
+.iclT10 .creditT10 a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: inherit;
+  font-size: 0.93rem;
+}
+.iclT10 .titleT10 {
+  font: 700 0.95rem/1.6 system-ui;
+  margin-top: 0.9rem;
+}
+.iclT10 .entryT10 p {
+  margin: 0.7em 0;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+.iclT10[lang="ar"] .entryT10 p,
+.iclT10 .quoteT10 {
+  font:
+    1.45rem/2 Amiri,
+    "Geeza Pro",
+    serif;
+}
+.iclT10 .quoteT10 {
+  text-align: center;
+  background: #84b59a12;
+  padding: 0.6em;
+  border-radius: 12px;
+}
+.iclT10 [hidden] {
+  display: none !important;
+}
+#taf9:has(.iclT10) {
+  max-height: none;
+  overflow: visible;
+  white-space: normal;
+}
+.iclT10 .navT10:empty {
+  display: none;
+}

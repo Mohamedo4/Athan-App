@@ -896,40 +896,12 @@
           b.disabled = false;
         }
       }
-      async function taf() {
-        const box = $("#taf9"),
-          ticket = ++tafReq;
-        if (box.childNodes.length) {
-          box.replaceChildren();
-          return;
-        }
-        const [n, a] = refs[current];
-        box.textContent = t("Loading tafsir…", "جارٍ تحميل التفسير…");
-        const path =
-          (ar ? "ar-tafsir-muyassar" : "en-tafisr-ibn-kathir") +
-          "/" +
-          n +
-          ".json";
-        for (const base of [
-          "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/",
-          "https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/",
-        ]) {
-          try {
-            const rows = await get(base + path),
-              row = rows.find((x) => +x.ayah === a && +x.surah === n);
-            if (dead || ticket !== tafReq) return;
-            if (row?.text) {
-              box.textContent =
-                t("Ibn Kathir · ", "التفسير الميسر · ") + row.text;
-              return;
-            }
-          } catch {}
-        }
-        if (ticket === tafReq)
-          box.textContent = t(
-            "Commentary unavailable. Tap twice to retry.",
-            "التفسير غير متاح. اضغط مرتين لإعادة المحاولة.",
-          );
+      function taf(){
+        const box = $("#taf9");
+        if(box.childNodes.length){box.replaceChildren();return}
+        const [n,a]=refs[current];
+        window.iclTafsir(box,n,a);
+        box.scrollIntoView({block:'nearest'});
       }
       function tick() {
         let left = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
