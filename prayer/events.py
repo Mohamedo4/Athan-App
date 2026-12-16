@@ -93,7 +93,13 @@ def export_month(html,dest):
 if __name__ == '__main__':
     import sys
     from pathlib import Path
-    Path(sys.argv[1]).write_text(json.dumps(load()))
+    try:
+        current = load()
+    except (OSError, ValueError) as error:
+        print('Daily widget unavailable. Using saved timetable.',error)
+        import runpy
+        current=runpy.run_path('calendar_build.py')['offline_week']()
+    Path(sys.argv[1]).write_text(json.dumps(current))
 
     dest = Path(sys.argv[1]).parent.parent / 'hub'
     if dest.is_dir():
@@ -102,3 +108,8 @@ if __name__ == '__main__':
                 export_month(response.read().decode(), dest)
         except (OSError, ValueError, AttributeError):
             print('Monthly export unavailable. Keeping the official calendar.')
+
+# Add the multi-month calendar to the existing GitHub Pages build only.
+if __name__ == '__main__' and Path(sys.argv[1]).parent.parent.name == '_site':
+    import runpy
+    runpy.run_path('calendar_build.py')['build'](Path(sys.argv[1]).parent.parent)
