@@ -57,60 +57,11 @@ async function start(p){
 }
 for(const k of ['am','pm'])id(k).onclick=()=>start(k);
 document.querySelector('[data-popup="dhikr"]').addEventListener('click',()=>start(+dateText(new Date(),{hour:'numeric',hourCycle:'h23',numberingSystem:'latn'})<15?'am':'pm'));
-let last,request=0;
-const modal=id('commentary'),edition=id('edition'),body=id('comment-body');
-window.tafseer=async(n,v,verses)=>{
- const version=++request;
- if(!modal.open){
-  edition.value=read('tafsir-lang')||(ar()?'ar-tafsir-muyassar':'en-tafisr-ibn-kathir');
-  modal.showModal();
- }
- const slug=edition.value,lang=slug.slice(0,2);
- const path=slug+'/'+n+'.json';
- edition.onchange=()=>{save('tafsir-lang',edition.value);window.tafseer(n,v,verses)};
+const modal=id('commentary'),body=id('comment-body');
+window.tafseer=(n,v,verses)=>{
+ if(!modal.open)modal.showModal();
  modal.scrollTop=0;
- body.textContent=t('Loading commentary…','جارٍ تحميل التفسير…');
- try{
-  let data=last?.path===path?last.data:null;
-  if(!data){
-   for(const base of ['https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/','https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/']){
-    try{
-     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
-     try{
-      const response=await fetch(base+path,{signal:controller.signal});
-      if(!response.ok)continue;
-      const rows=await response.json();
-      if(Array.isArray(rows)&&rows.some(r=>+r.surah===n&&r.text)){data=rows;break}
-     }finally{clearTimeout(timer)}
-    }catch{}
-   }
-  }
-  if(version!==request)return;
-  if(!data)throw Error();
-  last={path,data};
-  const lookup=new Map(data.filter(r=>+r.surah===n).map(r=>[+r.ayah,r.text?.trim()]));
-  if(v&&!lookup.get(v))throw Error();
-  body.replaceChildren(node('h3',t('Surah ','سورة ')+n+(v?' · '+t('Ayah ','آية ')+v:'')));
-  if(v){
-    const quote=node('p',verses[v-1].text);quote.lang='ar';quote.dir='rtl';body.append(quote);
-  }
-  for(let a=1;a<=verses.length;a++){
-   const text=lookup.get(a);
-   let end=a;while(end<verses.length&&lookup.get(end+1)===text)end++;
-   if(!v||v>=a&&v<=end){
-    const box=node('details'),summary=node('summary',t('Commentary on ','تفسير ')+n+':'+a+(end>a?'–'+end:''));
-    const explanation=node('div',text||t('No commentary available for this passage.','لا يتوفر تفسير لهذا المقطع.'));
-    explanation.dir=lang==='ar'?'rtl':'ltr';explanation.lang=lang;
-    box.append(summary,explanation);box.open=!!v||a===1;body.append(box);
-   }
-   a=end;
-  }
- }catch{
-  if(request!==version)return;
-  const retry=node('button',t('Retry','أعد المحاولة'));retry.onclick=()=>window.tafseer(n,v,verses);
-  const link=node('a','Quran.com ↗');link.href='https://quran.com/'+n+':'+(v||1)+'/tafsirs';link.target='_blank';link.rel='noopener';
-  body.replaceChildren(t('Tafseer unavailable. ','تعذّر تحميل التفسير. '),retry,' ',link);
- }
+ window.iclTafsir(body,Number(n),Number(v),verses);
 };
-modal.addEventListener('close',()=>request++);
+modal.addEventListener('close',()=>body.replaceChildren());
 })();
