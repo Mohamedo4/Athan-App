@@ -244,7 +244,13 @@
         const english=node('p',translation.ayahs[i].text);english.dir='ltr';english.lang='en';
         const info=node('button',t('Tafseer','تفسير'));
         info.onclick=()=>window.tafseer(n,i+1,original.ayahs);
-        row.append(button,flag,info,text,english);
+        row.append(button,flag,info);
+        if(typeof window.practiceAyah==='function'){
+          const practice=node('button',t('Memorize','احفظ'));
+          practice.onclick=()=>{player.pause();window.practiceAyah(n,i+1)};
+          row.append(practice);
+        }
+        row.append(text,english);
         verses.append(row);
       });
       track=0;player.src=source(0);verses.scrollTop=0;
