@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Center insights · Owner</title>
+<style>body{background:#f4f5ee;color:#143d36;font:17px/1.6 system-ui;margin:6vh auto;padding:1em;max-width:36em}main{background:white;border-radius:24px;padding:2em}input,button{display:block;box-sizing:border-box;width:100%;padding:.8em;border:1px solid #abcac0;border-radius:10px;font:inherit;margin:.6em 0}button{background:#064d40;color:white;cursor:pointer}table{width:100%;text-align:start}th,td{padding:.5em;border-bottom:1px solid #d8e7de;text-align:start}</style>
+<main><small>ISLAMIC CENTER OF LUMBERTON</small><h1>Owner sign-in</h1>
+<form><label>Email<input type="email" required autocomplete="username"></label><label>Password<input type="password" required autocomplete="current-password"></label><button>Sign in</button></form><p role="status"></p><section hidden><table><thead><tr><th>Lumberton date</th><th>Page views</th></tr></thead><tbody></tbody></table><button>Sign out</button></section></main>
+<script>
+const q=s=>document.querySelector(s);
+q('form').onsubmit=async e=>{
+ e.preventDefault();const f=e.target; q('p').textContent='Checking access…';
+ try{
+ const {url,key}=await (await fetch('../config.json',{cache:'no-store'})).json();
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!key.startsWith('sb_publishable_'))throw Error();
+ const post=(path,body,token)=>fetch(url+path,{method:'POST',headers:{apikey:key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),cache:'no-store'});
+ const auth=await post('/auth/v1/token?grant_type=password',{email:f.elements[0].value,password:f.elements[1].value});
+ f.reset();if(!auth.ok)throw Error();
+ const {access_token}=await auth.json();
+ let response;
+ try{response=await post('/rest/v1/rpc/icl_report',{},access_token)}finally{await post('/auth/v1/logout?scope=local',{},access_token)}
+ if(!response.ok)throw Error();const rows=await response.json();
+ q('h1').textContent='Last 30 days';q('p').textContent=rows.reduce((n,r)=>n+Number(r.total),0)+' page views · Includes repeat visits';
+ q('form').hidden=true;q('section').hidden=false;
+ for(const r of rows){const tr=q('tbody').insertRow();tr.insertCell().textContent=r.day;tr.insertCell().textContent=r.total}
+ }catch{q('p').textContent='Access unavailable. Check owner sign-in and Supabase setup.'}
+}
+q('section button').onclick=()=>location.reload();
+addEventListener('pagehide',()=>{q('section').hidden=true;q('tbody').replaceChildren();q('p').textContent=''});
+</script></html>
