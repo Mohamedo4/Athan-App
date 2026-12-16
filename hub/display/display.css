@@ -1,0 +1,40 @@
+.root button.tvLaunch{display:block;margin:12px auto;padding:.65em 1.35em;border:1px solid currentColor;border-radius:40px;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.root button.tvLaunch:hover{color:white;background:#07584c}
+html.tvActive{overflow:hidden}
+#masjidTV{--ink:#064b40;--bg:#faf8ef;--paper:#fffefa;--accent:#94611b;--line:#d9dfd5;position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100vh;height:100dvh;padding:0;margin:0;border:0;background:var(--bg);color:var(--ink);font:500 2.2vmin/1.2 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;overflow:auto;overscroll-behavior:contain}
+#masjidTV::backdrop{background:black}
+#masjidTV.nightTV{--ink:#f2f6ed;--bg:#052621;--paper:#103930;--accent:#f2cb82;--line:#30554d;color-scheme:dark}
+#masjidTV.quiet{filter:brightness(.32)}
+#masjidTV .tvShell{box-sizing:border-box;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:1.3vh;padding:2.4vh 4vw;min-height:100%}
+#masjidTV .tvTop,#masjidTV .tvBottom,#masjidTV .tvPanel{display:flex;align-items:center;justify-content:space-between;gap:1vw}
+#tvName{font:600 4.6vmin/1.15 Georgia,serif}
+#tvDate{margin-top:.5vh;color:var(--accent)}
+#tvClock{font-size:6.6vmin;white-space:nowrap}
+#masjidTV .tvPanel{background:repeating-linear-gradient(45deg,#ffffff08 0 1px,transparent 1px 3vmin),linear-gradient(110deg,#074f43,#053830);color:#fff8e5;padding:1.9vh 3vw;border-radius:2vmin;border-bottom:.45vh solid #dca954}
+#tvNext{font-size:3.3vmin;color:#ffda96}
+#tvCount{font-size:8.5vmin;line-height:1.13;font-weight:700}
+#tvCue{font:normal 4.3vmin/1.3 Georgia,serif;max-width:56%;text-align:end}
+#tvRows{display:grid;grid-template-rows:repeat(5,1fr);gap:.7vh}
+#masjidTV .tvLabels,#tvRows>div{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:.7vh 3vw;text-align:center}
+#masjidTV .tvLabels{color:var(--accent);font-size:2.6vmin;font-weight:bold}
+#tvRows>div{font-size:4.8vmin;background:var(--paper);border-radius:1.4vmin;box-shadow:inset 0 0 0 1px var(--line)}
+#masjidTV .tvLabels span:first-child,#tvRows strong{text-align:start}
+#tvRows .tvUpcoming{background:#086051;color:white;box-shadow:inset 0 0 0 .32vmin #dbb06b}
+#tvRows .tvUpcoming strong{color:#ffdc9d}
+#masjidTV .tvBottom{font-size:max(13px,1.95vmin);flex-wrap:wrap}
+#tvRise{margin-inline-end:auto;font-weight:bold}
+#masjidTV :is(button,select){font:inherit;cursor:pointer;background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:3em;padding:.55em 1em}
+#masjidTV button:hover{border-color:var(--accent)}
+@media(max-aspect-ratio:1/1){
+#masjidTV{font-size:3.5vw}
+#masjidTV .tvTop,#masjidTV .tvPanel{flex-direction:column;text-align:center}
+#tvName{font-size:6vw}
+#tvClock{font-size:8vw}
+#tvNext,#tvCue{max-width:100%;font-size:5vw;text-align:center}
+#tvCount{font-size:11vw}
+#masjidTV .tvLabels{font-size:4vw}
+#masjidTV .tvBottom{gap:8px;justify-content:center}
+#masjidTV :is(button,select){padding:.7em}
+#tvRows>div{font-size:4.6vw}
+}
+#tvRows [data-row] b{font-size:inherit;line-height:inherit}

@@ -28948,6 +28948,7 @@ Error generating stack: ` +
         Iqamah: "\u0627\u0644\u0625\u0642\u0627\u0645\u0629",
         "End of Fajr":
           "\u0646\u0647\u0627\u064a\u0629 \u0648\u0642\u062a \u0627\u0644\u0641\u062c\u0631",
+        "Masjid display":"شاشة المسجد",
         "Prayer reminders":
           "\u062a\u0646\u0628\u064a\u0647\u0627\u062a \u0627\u0644\u0635\u0644\u0627\u0629",
         "At the masjid": "\u0641\u064a \u0627\u0644\u0645\u0633\u062c\u062f",
@@ -29228,6 +29229,7 @@ Error generating stack: ` +
           "عرض الشهر وطباعته وتنزيله",
           "Events",
         ],
+        ["Masjid display","Full-screen prayer board","شاشة مواقيت الصلاة","Prayer times"],
         ["Reminders", "Choose which prayers to follow", "اختر تنبيهات الصلاة"],
         ["Qibla", "Find the direction of Makkah", "تحديد اتجاه مكة"],
       ],
@@ -29357,6 +29359,7 @@ Error generating stack: ` +
       }, [active]);
       function launch(name) {
         close();
+        if(name==="Masjid display")return window.iclDisplay();
         if (name === "Monthly timetable") {
           monthly(true);
           go("Prayer times");
@@ -30597,6 +30600,7 @@ function k7() {
           };
         }, [fa, t]));
       function ra(Q) {
+        if(Q==="Masjid display")return window.iclDisplay();
         let N = Q === "Prayer times";
         if (Q === Ta || (N && Ta === "Home")) {
           N
@@ -30933,6 +30937,7 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
                 "Prayer reminders",
               ),
             ),
+            uiEl("button",{className:"tvLaunch",onClick:()=>window.iclDisplay()},rtlMode?"شاشة المسجد":"Masjid display"),
             u.useMemo(()=>monthView(c,h,monthOpen,setMonthOpen,t),[c,monthOpen,t,arabicLang]),
           ),
           uiEl(
@@ -30960,7 +30965,7 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
             "footer",
             { className: "shell" },
             uiEl("button", { onClick: () => ra("Contact") }, "Contact us"),
-            uiEl("span", null, uiEl("a",{href:"center.html?display=1",target:"_blank",rel:"noopener"},rtlMode?"شاشة المسجد":"Masjid display")),
+            uiEl("span", null, uiEl("button",{className:"tvLaunch",onClick:()=>window.iclDisplay()},rtlMode?"شاشة المسجد":"Masjid display")),
             uiEl(
               "button",
               { onClick: () => ra("Menu") },

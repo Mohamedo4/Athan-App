@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
 <script>
+if(self===top && new URLSearchParams(location.search).get('display')==='1'){
+ document.documentElement.style.visibility='hidden';
+ location.replace(new URL('./?display=1',location.href));
+}
+</script>
+<script>
 if(window.self!==window.top && new URLSearchParams(location.search).has('tool')){
  document.documentElement.setAttribute('data-embedded','pending');
  document.addEventListener('DOMContentLoaded',()=>{
