@@ -11,7 +11,7 @@ export default {
     };
     const path = new URL(request.url).pathname;
     const match =
-      /^\/tafsirs\/(817|16)\/by_ayah\/([1-9]\d{0,2}):([1-9]\d{0,2})$/.exec(
+      /^\/tafsirs\/(817|16|91|169)\/by_ayah\/([1-9]\d{0,2}):([1-9]\d{0,2})$/.exec(
         path,
       );
     if (

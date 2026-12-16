@@ -85,3 +85,52 @@
 .iclT10 .navT10:empty {
   display: none;
 }
+.iclT10 .tabs11,
+.iclT10 .tools11 {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block: 0.65rem;
+}
+.iclT10 .tabs11 button {
+  flex: auto;
+}
+.iclT10 .book11 {
+  padding: 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  margin-block: 1rem;
+}
+.iclT10 .book11 a {
+  display: inline-block;
+  padding: 0.5em 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-inline-end: 1rem;
+}
+.iclT10 .book11 small {
+  display: block;
+  font-size: 0.91rem;
+  line-height: 1.6;
+}
+.iclT10 .short11 {
+  padding-inline-start: 1em;
+  border-inline-start: 3px solid #bf984b;
+  line-height: 1.7;
+  margin-block: 1em;
+}
+.iclT10 .short11 p {
+  margin-block: 0.55em;
+  white-space: pre-line;
+}
+.iclT10 .entryT10 {
+  overflow-wrap: anywhere;
+}
+.iclT10 .short11 details {
+  font-size: 0.96rem;
+}
+.iclT10 .bodyT10 .quoteT10 {
+  font-size: 1.5rem;
+  line-height: 2;
+}

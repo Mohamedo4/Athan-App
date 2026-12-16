@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+if(window.self!==window.top && new URLSearchParams(location.search).has('tool')){
+ document.documentElement.setAttribute('data-embedded','pending');
+ document.addEventListener('DOMContentLoaded',()=>{
+  const frame=window.frameElement;
+  if(frame)frame.dispatchEvent(new Event('icl-ready'))
+ },{once:true})
+}
+</script>
+<style>html[data-embedded=pending]{opacity:0!important}html[data-embedded] .hero,html[data-embedded] header,html[data-embedded] footer{display:none!important}</style>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Official prayer timetable, visitor information and weekend school registration for the Islamic Center of Lumberton, North Carolina.">
@@ -151,10 +162,10 @@ if(!new URLSearchParams(location.search).has('tool')){
 <link rel="stylesheet" href="./hub/day.css">
 <script defer src="./hub/day.js"></script>
 <link rel="stylesheet" href="./hub/study.css">
-<script defer src="./hub/study.js"></script>
+<script defer src="./hub/study.js?v=11"></script>
 <link rel="stylesheet" href="./hub/guide.css">
 <script defer src="./hub/guide.js"></script>
-<link rel="stylesheet" href="hub/tafsir/panel.css"><script src="hub/tafsir/panel.js"></script>
+<link rel="stylesheet" href="hub/tafsir/panel.css?v=11"><script src="hub/tafsir/panel.js?v=11"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>

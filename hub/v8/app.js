@@ -30325,7 +30325,14 @@ function Hifz9({ar}){
  u.useLayoutEffect(()=>{const jump=hifzJump;hifzJump=null;return window.mountHifz(host.current,ar,jump)},[ar]);
  return uiEl('div',{className:'hz',ref:host});
 }
+function Tasbih11({ar}){
+ const ref=u.useRef(null);
+ u.useLayoutEffect(()=>window.mountTasbih(ref.current,ar),[ar]);
+ return uiEl('div',{className:'t11',ref});
+}
 function toolPage(name,ar,dark,back,go){
+ if(name==='Tasbeeh')return uiEl(Tasbih11,{ar});
+
  if(name==='Memorization')return uiEl(Hifz9,{ar});
 
  const sections={'School registration':'school','Contact':'contact','Events':'community'};
@@ -30334,9 +30341,9 @@ function toolPage(name,ar,dark,back,go){
  if(name==='Suggestions')return uiEl('a',{className:'item',href:'mailto:islamiclumberton@gmail.com?subject=Community%20suggestion'},ar?'إرسال اقتراح بالبريد الإلكتروني':'Email a suggestion to the center');
  if(name==='Profile')return uiEl('p',null,ar?'تُحفظ تفضيلات هذا الجهاز محليًا.':'Your reading and language preferences are saved on this device.');
  const id=sections[name]||dialogs[name];if(!id)return null;
- return uiEl('iframe',{key:id+ar,title:trL(name),className:'iclTool',src:'center.html?tool='+id,allow:'geolocation; accelerometer; gyroscope; magnetometer',onLoad:e=>{
+ const showTool=e=>{
  const frame=e.currentTarget,doc=frame.contentDocument;
- if(!doc?.getElementById(id))return;
+ if(!doc?.getElementById(id)||doc.documentElement.dataset.embedded==='ready')return;
  if(ar!== (doc.documentElement.lang==='ar'))doc.getElementById('lang').click();
  doc.documentElement.classList.toggle('dark',dark);
  const style=doc.createElement('style');
@@ -30360,6 +30367,15 @@ function toolPage(name,ar,dark,back,go){
  }else{
  const section=doc.getElementById(id);
  new ResizeObserver(()=>{if(frame.isConnected)frame.style.height=Math.max(360,section.scrollHeight+40)+'px'}).observe(section);
+ }
+
+ doc.documentElement.dataset.embedded='ready';
+ frame.dataset.ready='true';
+ };
+ return uiEl('iframe',{key:id+ar,title:trL(name),className:'iclTool',src:'center.html?v=11&tool='+id,allow:'geolocation; accelerometer; gyroscope; magnetometer',onLoad:showTool,ref:frame=>{
+ if(frame && !frame._iclReady){
+  frame._iclReady=true;
+  frame.addEventListener('icl-ready',showTool)
  }
  }});
 }
@@ -31303,18 +31319,6 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
               ),
             ),
           ),
-          Tasbeeh: uiEl(
-            "article",
-            { className: "text-center" },
-            uiEl("p", null, "Tap once for each remembrance."),
-            uiEl(
-              "button",
-              { className: "counter", onClick: () => Za(sa + 1) },
-              sa,
-            ),
-            uiEl("p", null, Math.floor(sa / 33), " sets of 33 completed"),
-            uiEl("button", { onClick: () => Za(0) }, "Reset"),
-          ),
           "New Muslim guide": uiEl(
             u.default.Fragment,
             null,
@@ -31663,7 +31667,7 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
                   animate: { opacity: 1, x: 0 },
                   transition: { duration: 0.23, ease: "easeOut" },
                 },
-                Ta==="Memorization"?null:pageIntro(Ta),
+                ["Memorization","Tasbeeh"].includes(Ta)?null:pageIntro(Ta),
                 toolPage(Ta,rtlMode,a,xa,ra) ?? i3[Ta],
               ),
           Vt &&

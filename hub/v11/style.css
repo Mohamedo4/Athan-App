@@ -1,0 +1,231 @@
+.iclTool:not([data-ready]) {
+  visibility: hidden !important;
+}
+.t11 {
+  max-width: 540px;
+  margin: 0 auto 6rem;
+  color: inherit;
+  text-align: center;
+  --gold: #f7d793;
+  --edge: #6897874d;
+}
+.t11 * {
+  box-sizing: border-box;
+}
+.t11 [hidden] {
+  display: none !important;
+}
+.t11 .t11bar,
+.t11 .t11tabs,
+.t11 .t11controls,
+.t11 .t11options,
+.t11 #t11goals,
+.t11 #t11stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.t11 .t11bar {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.t11 .t11bar h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+.t11 button,
+.t11 select,
+.t11 input {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--edge);
+  padding: 10px 14px;
+  min-height: 42px;
+  cursor: pointer;
+  background: transparent;
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: inherit;
+}
+.t11 button:focus-visible,
+.t11 select:focus-visible {
+  outline: 3px solid #e9b152;
+  outline-offset: 3px;
+}
+.t11 .t11card {
+  padding: 22px 16px 18px;
+  background: radial-gradient(
+    ellipse at 50% 39%,
+    #236550 0%,
+    #0c453b 60%,
+    #08382f
+  );
+  border-radius: 30px;
+  color: #fffef3;
+  box-shadow: 0 14px 32px #1543371f;
+  --edge: #c2e7cc55;
+}
+.t11 .t11tabs button {
+  flex: 1;
+  max-width: 190px;
+}
+.t11 [aria-pressed="true"] {
+  background: var(--gold);
+  color: #193d34;
+  border-color: var(--gold);
+}
+.t11 .t11phrase {
+  font:
+    2.1rem/1.6 Amiri,
+    serif;
+}
+.t11 #t11choice,
+.t11 #t11steps {
+  margin: 14px auto 2px;
+  color: var(--gold);
+  padding: 6px 14px;
+  border: 0;
+  min-height: 38px;
+  max-width: 100%;
+  font-size: 1rem;
+}
+.t11 #t11choice option {
+  color: #143f33;
+  background: #fff;
+}
+.t11 #t11gloss,
+.t11 #t11note,
+.t11 #t11source {
+  font-size: 0.89rem;
+  color: #d8f1e8;
+}
+.t11 #t11dial {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  inline-size: min(250px, 67vw, 35vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(#ffffff09 45%, #062c2845 67%, #ffffff15 68%);
+  margin: 10px auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.t11 #t11dial:active {
+  transform: scale(0.98);
+}
+.t11 #t11dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: none;
+  stroke-width: 5;
+  pointer-events: none;
+}
+.t11 #t11dial strong {
+  font:
+    500 clamp(2rem, 8vh, 4.8rem)/1.1 Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+.t11 #t11dial small {
+  margin-top: 12px;
+  color: var(--gold);
+  font-size: 0.86rem;
+}
+.t11 #t11goals,
+.t11 .t11controls,
+.t11 #t11form,
+.t11 #t11confirm {
+  margin-block: 12px;
+}
+.t11 #t11goals button {
+  padding: 8px 11px;
+}
+.t11 #t11form input {
+  width: 7rem;
+}
+.t11 .t11options button {
+  font-size: 0.85rem;
+  border: none;
+}
+.t11 button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.t11 #t11stats {
+  margin-top: 16px;
+}
+.t11 #t11stats div {
+  flex: 1;
+  padding: 14px 4px;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  font-size: 0.87rem;
+}
+.t11 #t11stats b {
+  display: block;
+  font-size: 1.45rem;
+}
+.t11 #t11save {
+  font-size: 0.81rem;
+  opacity: 0.78;
+}
+body.t11locked {
+  overflow: hidden;
+}
+.t11.t11focus {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  overflow: auto;
+  margin: 0;
+  max-width: none;
+  background: #093b33;
+  color: white;
+  padding: max(20px, env(safe-area-inset-top)) 12px;
+}
+.t11focus .t11card,
+.t11focus .t11bar {
+  max-width: 520px;
+  margin: auto;
+  background: none;
+  box-shadow: none;
+}
+.t11focus .t11card {
+  padding-top: 7vh;
+}
+.t11focus #t11stats,
+.t11focus #t11save,
+.t11focus #t11goals,
+.t11focus .t11tabs,
+.t11focus .t11options {
+  display: none;
+}
+@media (max-width: 480px) {
+  .t11 .t11card {
+    padding: 14px 10px;
+  }
+  .t11 #t11goals {
+    gap: 5px;
+  }
+  .t11 #t11goals button {
+    padding: 8px;
+    font-size: 0.84rem;
+  }
+  .t11 .t11bar h1 {
+    font-size: 1.4rem;
+  }
+  .t11 #t11choice {
+    margin-top: 6px;
+  }
+}
