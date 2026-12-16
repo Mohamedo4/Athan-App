@@ -1,0 +1,385 @@
+.hz {
+  --ink: #133f36;
+  --line: #cadfd6;
+  --sheet: #fffefa;
+  --tint: #e8f4ec;
+  --accent: #116451;
+  color: var(--ink);
+  line-height: 1.5;
+  font: inherit;
+  max-width: 1080px;
+  margin: auto;
+  padding: 10px 0 5rem;
+}
+.night .hz {
+  --ink: #edfff6;
+  --sheet: #122f2b;
+  --line: #365b54;
+  --tint: #20453c;
+  --accent: #91e2ba;
+  color-scheme: dark;
+}
+.hz * {
+  box-sizing: border-box;
+}
+.hz section,
+.hz details {
+  padding: clamp(13px, 2vw, 25px);
+  border-radius: 20px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  margin: 12px 0;
+}
+.hz .row9,
+.hz .bar9 {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.hz .bar9 {
+  justify-content: space-between;
+}
+.hz :is(button, input, select) {
+  font: inherit;
+  font-size: 0.92rem;
+  min-height: 43px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 9px 13px;
+  max-width: 100%;
+  color: inherit;
+}
+.hz button,
+.hz summary,
+.hz select {
+  cursor: pointer;
+  font-weight: 600;
+}
+.hz button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.hz button:is(:hover, :focus-visible):enabled,
+.hz button.on9 {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.hz button.primary9,
+.hz button.primary9:hover {
+  background: var(--accent);
+  color: var(--sheet);
+}
+.hz :focus-visible {
+  outline: 3px solid #cd9b49;
+  outline-offset: 2px;
+}
+.hz label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.86rem;
+  min-width: 0;
+  flex: 1 1 120px;
+}
+.hz input[type="number"] {
+  width: 100%;
+}
+.hz .stats9 {
+  background: linear-gradient(125deg, #0c433c, #116352);
+  color: #fff;
+  border: 0;
+}
+.hz h2,
+.hz h3,
+.hz p {
+  margin: 0.45em 0;
+  color: inherit;
+}
+.hz h2 {
+  font:
+    600 clamp(22px, 3vw, 32px)/1.35 Georgia,
+    serif;
+}
+.hz .grid9 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+.hz .stat9 {
+  border-inline-start: 2px solid #ecc583;
+  padding-inline-start: 12px;
+}
+.hz .stat9 b {
+  display: block;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.hz .stats9 button {
+  color: #0d4337;
+  background: #f5e3b6;
+}
+.hz .stats9 button:hover {
+  background: white;
+}
+.hz .chart9 {
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  height: 80px;
+}
+.hz .chart9 span {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+}
+.hz .chart9 i {
+  display: block;
+  background: var(--accent);
+  margin: 4px;
+  border-radius: 6px;
+}
+.hz .text9 {
+  font:
+    var(--readingPx, 32px)/2.15 Amiri,
+    serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  padding: 0.6em 0;
+  direction: rtl;
+}
+.hz .ayah9 {
+  display: block;
+  border-radius: 14px;
+  padding: 0.3em;
+  color: inherit;
+  cursor: pointer;
+  scroll-margin: 25vh;
+}
+.hz .page9 .ayah9 {
+  display: inline;
+  padding: 0;
+}
+.hz .ayah9[aria-current="true"] {
+  background: var(--tint);
+  box-shadow: 0 2px #c69e50;
+}
+.hz .num9 {
+  font-size: 0.64em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.hz .blur9 {
+  filter: blur(9px);
+  user-select: none;
+}
+.hz .gone9 {
+  display: inline-block;
+  background: var(--line);
+  border-radius: 5px;
+  height: 0.4em;
+  min-width: 1em;
+  vertical-align: middle;
+}
+.hz .bas9 {
+  display: block;
+  font-size: 0.79em;
+  color: var(--accent);
+}
+.hz .sound9 {
+  position: sticky;
+  bottom: 5.5rem;
+  z-index: 3;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 5px 18px #062e2714;
+  padding: 8px;
+  justify-content: center;
+}
+.hz audio {
+  display: block;
+  max-width: 100%;
+}
+.hz [hidden] {
+  display: none !important;
+}
+.hz.focus9 {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  z-index: 2147483000;
+  overflow: auto;
+  background: var(--sheet);
+  padding: max(14px, env(safe-area-inset-top))
+    max(14px, calc((100vw - 960px) / 2)) 7rem;
+  overscroll-behavior: contain;
+}
+.hz.focus9 .sound9 {
+  bottom: 10px;
+}
+.hz.focus9 .hide9 {
+  display: none;
+}
+.hz .plan9 {
+  max-height: 210px;
+  overflow: auto;
+}
+.hz .plan9 label,
+.hz .switch9 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hz input[type="checkbox"] {
+  min-height: auto;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.hz .rule9 {
+  display: inline-block;
+  border-radius: 50%;
+  width: 0.8em;
+  height: 0.8em;
+  margin-inline-end: 6px;
+}
+.hz .note9 {
+  font-size: 0.88rem;
+  opacity: 0.9;
+  line-height: 1.65;
+}
+.hz .msg9:not(:empty) {
+  background: var(--tint);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+}
+.hz .small9 {
+  font-size: 0.84rem;
+  min-height: 36px;
+  padding: 6px 10px;
+}
+.hz .chart9 i {
+  height: var(--h);
+}
+@media (max-width: 560px) {
+  .hz .sound9 {
+    gap: 5px;
+  }
+  .hz .sound9 button {
+    flex: 1;
+    padding: 9px 5px;
+  }
+  .hz .text9 {
+    font-size: min(8vw, var(--readingPx, 32px));
+  }
+  .hz .row9 > button {
+    flex-grow: 1;
+  }
+}
+body.iclFocus {
+  overflow: hidden;
+}
+.iclFocus .root > header,
+.iclFocus .root > nav,
+.iclFocus .root > .dock {
+  display: none !important;
+}
+.iclFocus .hz .sound9 {
+  bottom: 10px;
+}
+.hz #work9 {
+  scroll-margin: 100px;
+}
+.hz #cloud9 {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-block: 12px;
+}
+.hz #cloud9 p {
+  width: 100%;
+}
+.hz .text9 .ayah9 {
+  line-height: 2.1;
+}
+.hz #taf9 {
+  white-space: pre-line;
+  line-height: 1.8;
+  max-height: 48vh;
+  overflow: auto;
+}
+.hz #choose9 {
+  scroll-margin-top: 100px;
+}
+.hz .sound9 {
+  position: static;
+}
+.hz .row9 label {
+  grid-template-columns: minmax(0, 1fr);
+}
+.hz .row9 label :is(input:not([type="checkbox"]), select),
+.hz #search9 {
+  min-width: 0;
+  width: 100%;
+}
+.hz.focus9 {
+  width: 100%;
+  box-sizing: border-box;
+}
+.hz.focus9 #work9 {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.hz #ref9 {
+  font-variant-numeric: tabular-nums;
+}
+.hz .text9 .num9 {
+  font-family: Amiri, serif;
+}
+.hz .msg9 {
+  scroll-margin: 100px;
+}
+.hz .text9 .bas9 {
+  line-height: 1.85;
+  margin-bottom: 0.4em;
+}
+.hz [data-act="focus"] {
+  margin-inline-end: auto;
+}
+.hz [data-act="rate0"] {
+  border-bottom: 3px solid #be5b51;
+}
+.hz [data-act="rate1"] {
+  border-bottom: 3px solid #cd9137;
+}
+.hz [data-act="rate2"] {
+  border-bottom: 3px solid #83ae87;
+}
+.hz .row9 select {
+  font-size: 16px;
+}
+@media (max-width: 560px) {
+  .hz .stats9 h2 {
+    font-size: 1.1rem;
+  }
+  .hz .stat9 {
+    font-size: 0.85rem;
+  }
+  .hz .stats9 .stat9:last-child {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hz .stats9 .stat9:last-child b {
+    font-size: 1rem;
+  }
+  .hz .stats9 button {
+    font-size: 0.8rem;
+  }
+}
