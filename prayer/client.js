@@ -46,7 +46,7 @@
   }
   banner.querySelector('button').onclick=()=>banner.hidden=true;
   async function displayNotice(title,tag,test=false){
-    if(!document.hidden)showBanner(title);
+    if(!document.hidden||test)showBanner(title);
     const text=msg('Islamic Center of Lumberton','المركز الإسلامي في لومبرتون');
     if(window.Notification?.permission==='granted'){
       const opts={body:text,tag,icon:new URL('./prayer/touch-icon.png',document.baseURI).href};
@@ -54,25 +54,108 @@
         if(navigator.serviceWorker){
           const reg=await navigator.serviceWorker.register('./prayer/alerts/worker.js',{scope:'./prayer/alerts/'});
           if(!reg.active)await new Promise((resolve,reject)=>{
-            const worker=reg.installing||reg.waiting;
+            const worker=reg.installing||reg.waiting||reg.active;
+            if(worker?.state==='activated')return resolve();
             if(!worker)return reject();
             const timer=setTimeout(reject,5000);
             worker.addEventListener('statechange',()=>{if(worker.state==='activated'){clearTimeout(timer);resolve()}});
           });
           await reg.showNotification(title,opts);
         }else new Notification(title,opts);
-        if(test)status(msg('Test requested on this device. Check your notifications.','تحقق من إشعارات هذا الجهاز.'));
+        if(test)status(title+msg(' · Requested on this device.',' · طُلب التنبيه على هذا الجهاز.'));
         return;
       }catch{}
+    }
+    if(test&&window.Notification?.permission==='granted'){
+      status(msg('Browser alert unavailable. Check notification settings or try again.','تعذّر عرض إشعار المتصفح. تحقق من الإعدادات.'));return;
     }
     status(msg('In-page alerts only. Allow notifications in your browser or Home Screen app.','تنبيه داخل الصفحة فقط. اسمح بالإشعارات في المتصفح أو تطبيق الشاشة الرئيسية.'));
   }
   async function permit(){
     try{if(window.Notification?.permission==='default')await Notification.requestPermission()}catch{}
   }
+  let serial=0, session=null, expiry
+  const panel=el('linked-tests')
+  const remoteStatus=(en,arabic)=>{if(panel)el('remote-status').textContent=msg(en,arabic)}
+  const device=()=>subscribed()?push?.User.PushSubscription.id||'':''
+  const explain=(code)=>{
+    switch(code){
+      case 'ready':return remoteStatus('Test alert now includes your registered devices for 15 minutes.','يشمل الاختبار أجهزتك المسجلة لمدة ١٥ دقيقة.')
+      case 'accepted':return remoteStatus('OneSignal accepted the remote test. Check your other devices.','قبلت الخدمة طلب الاختبار. تحقق من أجهزتك الأخرى.')
+      case 'partial':return remoteStatus('Some registrations may be inactive. Check OneSignal.','تحقق من الاشتراكات غير النشطة.')
+      case 'inactive':return remoteStatus('No active recipients. Recheck the saved subscription IDs.','لا توجد اشتراكات نشطة. تحقق من المعرّفات.')
+      case 'none':return remoteStatus('Only this device is registered. Add the other device’s ID.','أضف معرّف الجهاز الآخر.')
+      case 'denied':return remoteStatus('Owner sign-in required. Check your credentials and access.','تحقق من تسجيل الدخول وصلاحيات المالك.')
+      case 'setup':return remoteStatus('Owner tests need setup. See SETUP-15.md in the repository.','أكمل إعداد اختبار أجهزة المالك أولاً.')
+      default:return remoteStatus('Remote test unconfirmed. Check OneSignal and the device-test function.','تعذّر تأكيد الاختبار. تحقق من إعداد الخدمة.')
+    }
+  }
+  async function sendTest(s,data){
+    const r=await fetch(s.url+'/functions/v1/device-test',{method:'POST',redirect:'error',cache:'no-store',
+      headers:{apikey:s.key,Authorization:'Bearer '+s.token,'Content-Type':'application/json'},
+      body:JSON.stringify(data),signal:AbortSignal.timeout(12000)})
+    const result=await r.json()
+    return result.code||(r.status===401?'denied':'setup')
+  }
+  function forget(){
+    clearTimeout(expiry)
+    const old=session
+    session=null
+    el('device-login').hidden=false;el('device-logout').hidden=true
+    remoteStatus('Tests now run on this device only.','الاختبار على هذا الجهاز فقط.')
+    if(old)fetch(old.url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:old.key,Authorization:'Bearer '+old.token},keepalive:true,redirect:'error'}).catch(()=>{})
+  }
+  if(panel){
+    el('copy-device').onclick=async()=>{
+      const id=device(), out=el('device-feedback')
+      if(!id){out.textContent=msg('Enable background notifications first. Wait a few seconds, then retry.','فعّل إشعارات الخلفية أولاً ثم حاول مجددًا.');return}
+      try{await navigator.clipboard.writeText(id);out.textContent=msg('Device ID copied.','تم نسخ المعرّف.')}
+      catch{out.textContent=id}
+      setTimeout(()=>out.textContent='',30000)
+    }
+    el('device-logout').onclick=forget
+    addEventListener('pagehide',()=>{if(session)forget()})
+    el('device-login').onsubmit=async e=>{
+      e.preventDefault()
+      const f=e.target,btn=f.querySelector('button')
+      if(btn.disabled||session)return
+      btn.disabled=true
+      remoteStatus('Checking owner access…','جارٍ التحقق…')
+      try{
+        const {url,key}=await (await fetch('./hub/config.json',{cache:'no-store'})).json()
+        if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!key?.startsWith('sb_publishable_'))return explain('setup')
+        const auth=await fetch(url+'/auth/v1/token?grant_type=password',{method:'POST',redirect:'error',cache:'no-store',
+          headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email:f.elements[0].value,password:f.elements[1].value})})
+        if(!auth.ok)return explain('denied')
+        const {access_token:token}=await auth.json()
+        const candidate={url,key,token,until:Date.now()+900000}
+        const code=await sendTest(candidate,{check:true})
+        if(code==='ready'){
+          session=candidate;expiry=setTimeout(forget,900000)
+          f.hidden=true;el('device-logout').hidden=false
+        }
+        explain(code)
+      }catch{explain('setup')}finally{f.reset();btn.disabled=false}
+    }
+  }
   el('test-alert').onclick=async()=>{
-    await permit();
-    await displayNotice(msg('Test · Prayer reminder','اختبار · تذكير بالصلاة'),'icl-test',true);
+    const btn=el('test-alert')
+    if(btn.disabled)return
+    btn.disabled=true
+    try{
+      const n=++serial
+      const id=crypto.randomUUID()
+      if(session&&Date.now()>=session.until)forget()
+      const active=session
+      if(active){
+        remoteStatus('Requesting a private test…','جارٍ إرسال اختبار خاص…')
+        sendTest(active,{exclude:device(),requestId:id}).catch(()=>'unknown').then(code=>{
+          if(session===active&&serial===n){if(code==='denied')forget();explain(code)}
+        })
+      }
+      await permit()
+      await displayNotice(msg('Lumberton · Test #','لومبرتون · اختبار ')+n,'icl-test-'+id,true)
+    }finally{btn.disabled=false}
   };
   el('local-alert').onclick=async()=>{
     popup=!popup;

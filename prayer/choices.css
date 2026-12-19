@@ -8,3 +8,13 @@
 #listen-now::backdrop{background:#021e19b8}
 #listen-now button{display:block;width:100%;margin:.8rem 0;cursor:pointer;border-radius:2rem;padding:.9rem;background:#075644;color:white;font:inherit;border:none}
 #listen-now #leave-clip{background:#edf3eb;color:#07473c}
+
+#linked-tests{border:1px solid #83988977;border-radius:1rem;padding:1rem;margin-block:1rem}
+#linked-tests summary{font-weight:650;cursor:pointer}
+#linked-tests [hidden]{display:none!important}
+#linked-tests input,#linked-tests button{display:block;border:1px solid #64897a;border-radius:12px;padding:.75rem;font:inherit;margin:.5rem 0;max-width:100%;box-sizing:border-box}
+#linked-tests input{width:100%;background:transparent;color:inherit}
+#linked-tests button{background:#075747;color:white;cursor:pointer}
+#linked-tests output{overflow-wrap:anywhere;user-select:all}
+#remote-status:not(:empty){padding:.75rem;border-inline-start:3px solid #c99949}
+#preferences #test-alert:disabled{opacity:.65}

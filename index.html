@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="hub/v8/site.css">
 <link rel="stylesheet" href="hub/hifz/style.css"><link rel="stylesheet" href="hub/tafsir/panel.css?v=11"><script src="hub/tafsir/panel.js?v=11"></script>
 <link rel="stylesheet" href="hub/v11/style.css"><script src="hub/v11/tasbih.js"></script>
-<link rel="stylesheet" href="hub/display/display.css?v=13"><link rel="stylesheet" href="prayer/choices.css?v=14"></head><body>
+<link rel="stylesheet" href="hub/display/display.css?v=13"><link rel="stylesheet" href="prayer/choices.css?v=15"></head><body>
 <img class="printCopy" alt="" aria-hidden="true">
 <div id="app"><p>Loading the center timetable… <a href="center.html">Open the center site</a></p></div>
 <div hidden id="parking"><span id="event-name"></span><span id="remaining"></span>
@@ -31,6 +31,20 @@
 </div>
 <audio id="athan-player" src="./prayer/madinah.mp3" preload="none"></audio>
 <div class="actions"><button id="local-alert" class="directions"></button><button id="test-alert" class="directions" data-ar="اختبار التنبيه">Test alert</button></div>
+<details id="linked-tests">
+<summary data-ar="اختبار أجهزتي الأخرى">Test my other devices</summary>
+<p data-ar="لربط جهازك فعّل إشعارات الخلفية هنا وانسخ معرّف الاشتراك الخاص بهذا الجهاز.">Enable background notifications to get this device’s subscription ID. Keep it private.</p>
+<button type="button" id="copy-device" data-ar="نسخ معرّف هذا الجهاز">Copy this device’s ID</button>
+<output id="device-feedback" role="status" dir="auto"></output>
+<p data-ar="للمالك فقط. سجّل الدخول لإرسال اختبار إلى أجهزتك المسجلة أيضًا.">Owner only · Sign in to include your registered devices when you press Test alert.</p>
+<form id="device-login">
+<label><span data-ar="بريد المالك">Owner email</span><input type="email" required autocomplete="username"></label>
+<label><span data-ar="كلمة المرور">Password</span><input type="password" required autocomplete="current-password"></label>
+<button data-ar="تفعيل اختبار الأجهزة">Enable device tests</button>
+</form>
+<button id="device-logout" type="button" hidden data-ar="تسجيل الخروج">Sign out</button>
+</details>
+<p id="remote-status" role="status"></p>
 <p id="alert-info" role="status"></p><p id="audio-status" role="status"></p>
 <p id="push-status" role="status"></p>
 <details>
@@ -50,6 +64,6 @@
 <script src="hub/hifz/hifz.js?v=11"></script>
 <script src="hub/v8/app.js?v=13"></script>
 <script src="hub/v8/cursor.js"></script>
-<script src="prayer/client.js?v=14"></script>
+<script src="prayer/client.js?v=15"></script>
 <script src="hub/v8/count.js"></script>
 </body></html>
