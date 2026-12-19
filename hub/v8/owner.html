@@ -1,27 +1,68 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Center insights · Owner</title>
-<style>body{background:#f4f5ee;color:#143d36;font:17px/1.6 system-ui;margin:6vh auto;padding:1em;max-width:36em}main{background:white;border-radius:24px;padding:2em}input,button{display:block;box-sizing:border-box;width:100%;padding:.8em;border:1px solid #abcac0;border-radius:10px;font:inherit;margin:.6em 0}button{background:#064d40;color:white;cursor:pointer}table{width:100%;text-align:start}th,td{padding:.5em;border-bottom:1px solid #d8e7de;text-align:start}</style>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Owner · Islamic Center of Lumberton</title>
+<style>
+body{background:#f6f4ed;color:#123d35;font:16px/1.55 system-ui;margin:4vh auto;padding:1rem;max-width:42rem}
+main{background:white;border-radius:24px;padding:clamp(1rem,4vw,2.4rem);border-top:5px solid #b89652;box-shadow:0 12px 48px #0c412710}
+h1,h2{font-family:Georgia,serif;margin:.35em 0}small{letter-spacing:.08em}input,button,textarea,select{display:block;box-sizing:border-box;width:100%;padding:.75rem;border:1px solid #96b0a5;border-radius:12px;font:inherit;margin:.35rem 0 1rem;background:#fff;color:inherit}
+button{background:#075544;color:white;cursor:pointer;font-weight:600}button:disabled{opacity:.6}#logout{background:white;color:#15483b;width:auto}table{width:100%;text-align:start}th,td{padding:.55rem;border-bottom:1px solid #d8e7de;text-align:start}
+article{background:#eff6ef;padding:1rem 1.2rem;border-radius:16px;overflow-wrap:anywhere;white-space:pre-wrap}article p{margin:.25em 0}
+</style>
 <main><small>ISLAMIC CENTER OF LUMBERTON</small><h1>Owner sign-in</h1>
-<form><label>Email<input type="email" required autocomplete="username"></label><label>Password<input type="password" required autocomplete="current-password"></label><button>Sign in</button></form><p role="status"></p><section hidden><table><thead><tr><th>Lumberton date</th><th>Page views</th></tr></thead><tbody></tbody></table><button>Sign out</button></section></main>
+<form id="login"><label>Email<input type="email" required autocomplete="username"></label><label>Password<input type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
+<p id="status" role="status"></p>
+<section hidden><button id="logout">Sign out</button>
+<form id="composer">
+<label>Send to subscribers of<select id="topic"><option value="community">Masjid announcements</option><option value="school">Weekend school</option><option value="season">Ramadan &amp; Eid</option><option value="urgent">Emergency announcements</option></select></label>
+<label>Title<input type="text" id="title" maxlength="60" dir="auto" required></label>
+<label>Message<textarea id="message" rows="4" maxlength="220" dir="auto" required></textarea></label>
+<article><small>NOTIFICATION PREVIEW</small><p dir="auto"><strong id="heading"></strong></p><p id="body" dir="auto"></p></article>
+<p>Only people subscribed to this category receive this message. Delivery may be delayed. Use additional channels for emergencies.</p>
+<button id="send">Review and send</button><p role="status" id="result"></p></form>
+<details><summary>Page views · Last 30 days</summary><table><thead><tr><th>Lumberton date</th><th>Page views</th></tr></thead><tbody></tbody></table></details></section></main>
 <script>
-const q=s=>document.querySelector(s);
-q('form').onsubmit=async e=>{
- e.preventDefault();const f=e.target; q('p').textContent='Checking access…';
+const q=s=>document.querySelector(s)
+let logout=null
+q('#login').onsubmit=async e=>{
+ e.preventDefault()
+ const f=e.target; q('#status').textContent='Checking access…'; f.querySelector('button').disabled=true
  try{
- const {url,key}=await (await fetch('../config.json',{cache:'no-store'})).json();
- if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!key.startsWith('sb_publishable_'))throw Error();
- const post=(path,body,token)=>fetch(url+path,{method:'POST',headers:{apikey:key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),cache:'no-store'});
- const auth=await post('/auth/v1/token?grant_type=password',{email:f.elements[0].value,password:f.elements[1].value});
- f.reset();if(!auth.ok)throw Error();
- const {access_token}=await auth.json();
- let response;
- try{response=await post('/rest/v1/rpc/icl_report',{},access_token)}finally{await post('/auth/v1/logout?scope=local',{},access_token)}
- if(!response.ok)throw Error();const rows=await response.json();
- q('h1').textContent='Last 30 days';q('p').textContent=rows.reduce((n,r)=>n+Number(r.total),0)+' page views · Includes repeat visits';
- q('form').hidden=true;q('section').hidden=false;
+ const {url,key}=await (await fetch('../config.json',{cache:'no-store'})).json()
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!key?.startsWith('sb_publishable_'))throw Error()
+ const post=(path,body,token)=>fetch(url+path,{method:'POST',headers:{apikey:key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),cache:'no-store',redirect:'error'})
+ const auth=await post('/auth/v1/token?grant_type=password',{email:f.elements[0].value,password:f.elements[1].value})
+ f.reset();if(!auth.ok)throw Error()
+ const {access_token}=await auth.json()
+ logout=()=>post('/auth/v1/logout?scope=local',{},access_token)
+ const response=await post('/rest/v1/rpc/icl_report',{},access_token)
+ if(!response.ok)throw Error()
+ const rows=await response.json()
+ q('h1').textContent='Send an announcement';q('#status').textContent=''
+ f.hidden=true;q('section').hidden=false
  for(const r of rows){const tr=q('tbody').insertRow();tr.insertCell().textContent=r.day;tr.insertCell().textContent=r.total}
- }catch{q('p').textContent='Access unavailable. Check owner sign-in and Supabase setup.'}
+ const form=q('#composer')
+ let id=crypto.randomUUID()
+ form.oninput=()=>{id=crypto.randomUUID();q('#result').textContent='';q('#heading').textContent=q('#title').value;q('#body').textContent=q('#message').value}
+ form.onsubmit=async e=>{
+   e.preventDefault()
+   const title=q('#title').value.trim(),body=q('#message').value.trim(),topic=q('#topic')
+   if(!title||!body||q('#send').disabled)return
+   if(!confirm('Send now to '+topic.selectedOptions[0].text+' subscribers?\n\n'+title+'\n'+body))return
+   for(const field of form.elements)field.disabled=true
+   q('#result').textContent='Submitting…'
+   try{
+     const r=await post('/functions/v1/announce',{title,body,category:topic.value,id},access_token)
+     const result=await r.json()
+     q('#result').textContent=result.info||'Check Edge Function deployment and sign in again.'
+     if(r.ok){form.reset();id=crypto.randomUUID();q('#heading').textContent=q('#body').textContent=''}
+   }catch{q('#result').textContent='Delivery unconfirmed. Check OneSignal before retrying.'}
+   finally{for(const field of form.elements)field.disabled=false}
+ }
+ setTimeout(()=>q('#logout').click(),15*60*1000)
+ }catch{f.reset();if(logout)logout().catch(()=>{});q('#status').textContent='Access unavailable. Check owner sign-in and Supabase setup.'}
+ finally{f.querySelector('button').disabled=false}
 }
-q('section button').onclick=()=>location.reload();
-addEventListener('pagehide',()=>{q('section').hidden=true;q('tbody').replaceChildren();q('p').textContent=''});
+q('#logout').onclick=async()=>{q('section').hidden=true;try{await logout?.()}finally{location.reload()}}
+addEventListener('pagehide',()=>{q('section').hidden=true;q('tbody').replaceChildren();q('#composer').reset()})
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 </script></html>

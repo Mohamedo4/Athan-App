@@ -14,12 +14,24 @@
 
   const banner=el('alert-box'),info=el('alert-info');
   let popup=false,hideTimer;
-  const options={athan:true,iqamah:false};
-  try{
-    popup=localStorage.getItem('icl.popup')==='yes';
-    options.athan=localStorage.getItem('icl.athanNotice')!=='no';
-    options.iqamah=localStorage.getItem('icl.iqamahNotice')==='yes';
-  }catch{}
+  const options={};
+  for(const box of document.querySelectorAll('#kinds input')){
+    const id=box.id.slice(7);
+    options[id]=box.checked;
+    try{const v=localStorage.getItem('icl.'+id+'Notice');if(v!==null)options[id]=v==='yes'}catch{}
+  }
+  try{popup=localStorage.getItem('icl.popup')==='yes'}catch{}
+  const listen=el('listen-now');
+  if(listen && new URL(location.href).searchParams.get('listen')==='1'){
+    const u=new URL(location.href);u.searchParams.delete('listen');history.replaceState(history.state,'',u);
+    listen.showModal();
+    el('start-clip').onclick=()=>audio.paused?playClip():stopAudio();
+    audio.addEventListener('playing',()=>el('start-clip').textContent='■ Stop · إيقاف');
+    audio.addEventListener('pause',()=>el('start-clip').textContent='▶ Play Athan · تشغيل الأذان');
+    audio.addEventListener('error',()=>el('start-clip').textContent='Retry · حاول مرة أخرى');
+    el('leave-clip').onclick=()=>listen.close();
+    listen.onclose=stopAudio;
+  }
   const subscribed=()=>!!push?.User.PushSubscription.optedIn&&window.Notification?.permission==='granted';
   const status=text=>{info.textContent=text};
   function popupControls(){
@@ -106,13 +118,17 @@
     el('remaining').textContent = next ? [Math.floor(sec/3600), Math.floor(sec/60)%60, sec%60]
       .map(n=>String(n).padStart(2,'0')).join(':') : '—';
     const due = events.find(e => e.kind === 'athan' && lastTick < e.time && e.time <= now && now-e.time < 5);
+    if(options.early&&popup&&!subscribed()){
+      const soon=events.find(e=>e.kind==='athan'&&!muted.has(e.prayer)&&lastTick<e.time-600&&e.time-600<=now&&now-e.time+600<30);
+      if(soon)displayNotice(msg(soon.prayer+' in 10 minutes',names[soon.prayer]+' بعد عشر دقائق'),'early-'+soon.time);
+    }
     const alert=events.find(e=>options[e.kind]&&lastTick<e.time&&e.time<=now&&now-e.time<30&&!muted.has(e.prayer));
     if(alert&&popup&&!subscribed()){
       const title=msg(alert.prayer+(alert.kind==='athan'?' · Athan time':' · Iqamah now'),(alert.kind==='athan'?'حان وقت أذان ':'حان وقت إقامة ')+names[alert.prayer]);
       displayNotice(title,'icl-'+alert.time);
     }
     lastTick = now;
-    if (due && sound && !document.hidden && !muted.has(due.prayer)) playClip();
+    if (due && options.athan && sound && !document.hidden && !muted.has(due.prayer)) playClip();
     if(!document.hidden && Date.now()-lastFetch > 15*60*1000) refresh();
   }
   function controls() {
@@ -167,18 +183,26 @@
 
   let muted = new Set();
   try { muted = new Set(JSON.parse(localStorage.getItem('icl.muted') || '[]')); } catch {}
-  function syncChoices() {
-    if (!push?.User.PushSubscription.optedIn) return;
-    const tags=push.User.getTags()||{};
-    for(const [key,enabled] of [['mute_athan',!options.athan],['want_iqamah',options.iqamah]]){
-      if(enabled&&tags[key]!=='yes')push.User.addTag(key,'yes');
-      else if(!enabled&&tags[key])push.User.removeTag(key);
-    }
-    for (const name of Object.keys(names)) {
-      const key = 'mute_' + name;
-      if (muted.has(name)) push.User.addTag(key,'yes');
-      else if (push.User.getTags()[key]) push.User.removeTag(key);
-    }
+  // Two numeric preference tags. Index order also appears in the scheduler and owner function.
+  let pending;
+  function syncChoices(){
+    const note=el('choice-status');
+    if(!note||!push?.User.PushSubscription.optedIn)return;
+    clearTimeout(pending);
+    const user=push.User;
+    const old=['mute_athan','want_iqamah',...Object.keys(names).map(n=>'mute_'+n)].filter(k=>user.getTags()[k]!=null);
+    if(old.length)user.removeTags(old);
+    pending=setTimeout(()=>{
+      if(!subscribed())return;
+      const bits=list=>String(list.reduce((n,on,i)=>on?n+(1<<i):n,0));
+      const tags={iclPrayer:bits([...Object.keys(names).map(n=>!muted.has(n)),options.athan,options.iqamah,options.early]),
+        iclNews:bits(['friday','community','school','daily','season','urgent'].map(k=>options[k]))};
+      try{
+        const current=user.getTags();
+        if(Object.keys(tags).some(k=>current[k]!==tags[k]))user.addTags(tags);
+        note.textContent=msg('Saved on this device. Background changes may take a few minutes.','تم الحفظ على الجهاز. قد يستغرق التحديث بضع دقائق.');
+      }catch{note.textContent=msg('Could not sync. Reopen this page online.','تعذّر التحديث. أعد فتح الصفحة عند الاتصال.')}
+    },old.length?2500:250);
   }
   for (const [name,arabic] of Object.entries(names)) {
     const label = document.createElement('label');

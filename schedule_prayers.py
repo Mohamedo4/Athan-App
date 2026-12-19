@@ -1,38 +1,84 @@
-"""Queue upcoming athan and iqamah alerts using the same feed as the website."""
-import json
-import os
-import time
-import uuid
-from urllib.request import Request, urlopen
-from datetime import datetime, timezone
-from prayer.events import load
+"""Schedule Lumberton notifications. The same event keeps its ID across overlapping runs."""
+import json,os,time,uuid
+from datetime import datetime,timedelta,timezone
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError
+from prayer.events import load,NAMES,ZONE
 
-app = os.environ.get('ONESIGNAL_APP_ID', '').strip()
-secret = os.environ.get('ONESIGNAL_REST_API_KEY', '').strip()
-if not app or not secret:
-    raise SystemExit('Set ONESIGNAL_APP_ID and ONESIGNAL_REST_API_KEY to enable background alerts.')
-now = time.time()
-for event in load():
-    stamp = event['time']
-    if event['kind'] not in ('athan','iqamah') or not now + 30 < stamp <= now + 36*3600:
-        continue
-    name = event['prayer']
-    iqamah = event['kind'] == 'iqamah'
-    kind = 'Iqamah' if iqamah else 'Athan'
-    choice = dict(field='tag', key='want_iqamah', relation='=', value='yes') if iqamah else dict(field='tag', key='mute_athan', relation='not_exists')
-    key = str(uuid.uuid3(uuid.NAMESPACE_URL, f'{app}/lumberton/{name}/{stamp}'))
-    payload = dict(app_id=app, target_channel='push', filters=[dict(field='tag',key='mute_'+name,relation='not_exists'), choice],
-                   headings={'en':f'{name} · {kind}', 'ar':'حان وقت الإقامة' if iqamah else 'حان وقت الأذان'},
-                   contents={'en':f'{name} {kind} at the Islamic Center of Lumberton.',
-                             'ar':'حان وقت الصلاة في لومبرتون.'},
-                   send_after=datetime.fromtimestamp(stamp, timezone.utc).isoformat(),
-                   ttl=180, idempotency_key=key,
-                   url='https://mohamedo4.github.io/Athan-App/#prayers')
-    req = Request('https://api.onesignal.com/notifications', data=json.dumps(payload).encode(),
-                  headers={'Authorization':'Key '+secret, 'Content-Type':'application/json'})
-    with urlopen(req, timeout=20) as res:
-        result=json.load(res)
-    if not result.get('id'):
-        print(f'{name}: provider accepted no recipients; check for opted-in devices.')
+SITE='https://mohamedo4.github.io/Athan-App/'
+AR=['الفجر','الظهر','العصر','المغرب','العشاء']
+DAILY=[
+ ('Make time to read a few verses of the Quran.','خصص وقتًا لقراءة آيات من القرآن.'),
+ ('Remember Allah on your way to work or school.','اذكر الله في طريقك إلى العمل أو المدرسة.'),
+ ('Check in on a relative today.','تواصل اليوم مع أحد أقاربك.'),
+ ('Take a moment to thank Allah for a blessing.','اشكر الله اليوم على نعمة من نعمه.'),
+ ('Make dua for someone who needs it.','ادع لمن يحتاج إلى دعائك.'),
+ ('Look for an opportunity to give charity.','ابحث اليوم عن فرصة للصدقة.'),
+ ('Offer a helping hand to a neighbor.','قدّم يد العون لجارك.')]
+def tag(k,v=None):
+    return dict(field='tag',key=k,relation='not_exists' if v is None else '=',**({} if v is None else {'value':str(v)}))
+def audience(kind,name=None):
+    if name:
+        key='iclPrayer'
+        bit=1<<NAMES.index(name) | {'athan':32,'iqamah':64,'early':128}[kind]
+        total=256
     else:
-        print(f'{name}: queued or already scheduled.')
+        key='iclNews'
+        bit={'friday':1,'daily':8}[kind]
+        total=64
+    out=[]
+    if kind in ('athan','iqamah'):
+        # Continue honoring subscriptions created before preference groups existed.
+        out=[tag(key),tag('mute_'+name),tag('mute_athan') if kind=='athan' else tag('want_iqamah','yes')]
+    for v in range(total):
+        if v&bit==bit:
+            if out:out.append({'operator':'OR'})
+            out.append(tag(key,v))
+    return out
+
+def messages(events,now,app):
+    def make(stamp,kind,name,title,body):
+        ident=f'{app}/lumberton/{name or kind}/{stamp}'
+        if kind=='early':ident+='/early'
+        return dict(app_id=app,target_channel='push',filters=audience(kind,name),
+            headings=dict(zip(('en','ar'),title)),contents=dict(zip(('en','ar'),body)),
+            send_after=datetime.fromtimestamp(stamp,timezone.utc).isoformat(),
+            ttl=180 if name else 900,idempotency_key=str(uuid.uuid3(uuid.NAMESPACE_URL,ident)),
+            url=SITE+('?listen=1' if kind=='athan' else ''))
+    due=lambda ts: now+30<ts<=now+36*3600
+    for event in events:
+        name=event['prayer']
+        if name not in NAMES:continue
+        a=AR[NAMES.index(name)]
+        k=event['kind']
+        ts=event['time']
+        if k=='athan' and due(ts-600):
+            yield make(ts-600,'early',name,(name+' in 10 minutes','بقيت عشر دقائق على أذان '+a),('Islamic Center of Lumberton','المركز الإسلامي في لومبرتون'))
+        if not due(ts):continue
+        if k=='athan':
+            yield make(ts,k,name,(name+' · Athan','أذان '+a),('Open to play the four takbirs.','افتح للاستماع إلى التكبيرات الأربع.'))
+        elif k=='iqamah':
+            yield make(ts,k,name,(name+' · Iqamah','إقامة '+a),('Iqamah now at the Islamic Center of Lumberton.','حان وقت الإقامة في مسجد لومبرتون.'))
+    for i in range(3):
+        day=datetime.fromtimestamp(now,ZONE).date()+timedelta(days=i)
+        for kind,h,m in [('daily',8,0),('friday',12,30)]:
+            ts=int(datetime(day.year,day.month,day.day,h,m,tzinfo=ZONE).timestamp())
+            if not due(ts):continue
+            if kind=='daily':
+                yield make(ts,kind,None,('Daily reminder','تذكير اليوم'),DAILY[day.toordinal()%len(DAILY)])
+            elif day.weekday()==4:
+                yield make(ts,kind,None,('Jumu’ah · Lumberton','صلاة الجمعة'),('Khutbah begins at 1 PM.','تبدأ الخطبة الساعة الواحدة ظهرًا.'))
+
+def main():
+    app=os.environ['ONESIGNAL_APP_ID'].strip()
+    secret=os.environ['ONESIGNAL_REST_API_KEY'].strip()
+    if not app or not secret:raise SystemExit('Missing OneSignal configuration')
+    for msg in messages(load(),time.time(),app):
+        req=Request('https://api.onesignal.com/notifications',data=json.dumps(msg).encode(),
+            headers={'Authorization':'Key '+secret,'Content-Type':'application/json'})
+        try:
+            with urlopen(req,timeout=20) as res:result=json.load(res)
+        except HTTPError as err:
+            raise SystemExit(f'OneSignal returned HTTP {err.code}. Check credentials, plan and filters.')
+        print(msg['headings']['en'],msg['send_after'],'queued or already scheduled' if result.get('id') else 'no eligible recipients')
+if __name__=='__main__':main()

@@ -7,13 +7,22 @@
 <link rel="stylesheet" href="hub/v8/site.css">
 <link rel="stylesheet" href="hub/hifz/style.css"><link rel="stylesheet" href="hub/tafsir/panel.css?v=11"><script src="hub/tafsir/panel.js?v=11"></script>
 <link rel="stylesheet" href="hub/v11/style.css"><script src="hub/v11/tasbih.js"></script>
-<link rel="stylesheet" href="hub/display/display.css?v=13"></head><body>
+<link rel="stylesheet" href="hub/display/display.css?v=13"><link rel="stylesheet" href="prayer/choices.css?v=14"></head><body>
 <img class="printCopy" alt="" aria-hidden="true">
 <div id="app"><p>Loading the center timetable… <a href="center.html">Open the center site</a></p></div>
 <div hidden id="parking"><span id="event-name"></span><span id="remaining"></span>
 <details id="preferences"><summary data-ar="الصوت والإشعارات">Audio &amp; notifications</summary>
-<p data-ar="اختر تنبيهات الأذان أو الإقامة ثم فعّل الإشعارات على هذا الجهاز. زر الاختبار يخص جهازك فقط.">Choose Athan, Iqamah or both, then enable alerts on this device. Test alert only reaches you.</p>
-<div id="kinds"><label><input type="checkbox" id="notify-athan" checked> <span data-ar="الأذان">Athan</span></label><label><input type="checkbox" id="notify-iqamah"> <span data-ar="الإقامة">Iqamah</span></label></div>
+<p data-ar="اختر تنبيهاتك ثم فعّل إشعارات الخلفية. تُحفظ اختياراتك على هذا الجهاز.">Choose your alerts, then enable background notifications. Changes save on this device.</p>
+<div id="kinds"><strong data-ar="الصلاة · توقيت لومبرتون">Prayer · Lumberton time</strong><label><input type="checkbox" id="notify-athan" checked><span data-ar="الأذان">Athan</span></label>
+<label><input type="checkbox" id="notify-iqamah" checked><span data-ar="الإقامة">Iqamah</span></label>
+<label><input type="checkbox" id="notify-early" ><span data-ar="قبل الأذان بعشر دقائق">10 minutes before Athan</span></label>
+<label><input type="checkbox" id="notify-friday" checked><span data-ar="تذكير الجمعة · ١٢:٣٠ ظهرًا">Friday reminder · 12:30 PM</span></label>
+<strong data-ar="المجتمع">Community</strong><label><input type="checkbox" id="notify-community" checked><span data-ar="إعلانات المسجد">Masjid announcements</span></label>
+<label><input type="checkbox" id="notify-school" ><span data-ar="مدرسة نهاية الأسبوع">Weekend school</span></label>
+<label><input type="checkbox" id="notify-daily" ><span data-ar="تذكير إسلامي يومي · ٨ صباحًا">Daily Islamic reminder · 8 AM</span></label>
+<label><input type="checkbox" id="notify-season" checked><span data-ar="رمضان والعيد">Ramadan & Eid</span></label>
+<label><input type="checkbox" id="notify-urgent" checked><span data-ar="التنبيهات العاجلة">Emergency announcements</span></label>
+</div><p id="choice-status" role="status"></p>
 <fieldset id="prayer-options"><legend data-ar="اختر الصلوات للتنبيهات">Choose prayers for alerts</legend></fieldset>
 <div class="actions">
 <button class="cta" type="button" id="sound">Enable athan audio</button>
@@ -31,6 +40,7 @@
 <small><a href="https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg">Prophet’s Mosque recording by ejaz215</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · excerpt, pitch and EQ adjusted</small>
 </details></details>
 </div>
+<dialog id="listen-now"><strong>Islamic Center of Lumberton</strong><h2>حان وقت الصلاة</h2><p>Listen to the four takbirs</p><button id="start-clip">▶ Play Athan · تشغيل الأذان</button><button id="leave-clip">Close · إغلاق</button><small><a href="https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg">ejaz215</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · edited excerpt</small></dialog>
 <aside id="alert-box" hidden role="alert"><strong></strong><button aria-label="Close">×</button></aside>
 <script src="hub/v8/days.js"></script>
 <script src="hub/v8/calendar.js"></script>
@@ -40,6 +50,6 @@
 <script src="hub/hifz/hifz.js?v=11"></script>
 <script src="hub/v8/app.js?v=13"></script>
 <script src="hub/v8/cursor.js"></script>
-<script src="prayer/client.js"></script>
+<script src="prayer/client.js?v=14"></script>
 <script src="hub/v8/count.js"></script>
 </body></html>
