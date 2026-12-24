@@ -34,20 +34,27 @@ function tick(){
  put('#tvClock',clock(ms))
  const next=events.find(e=>e.time>now),last=events.filter(e=>e.time<=now).at(-1)
  const elapsed=last?now-last.time:Infinity, iq=last?.kind==='iqamah'
- const hm=wall.format(ms), jum=friday&&hm>='12:30'&&hm<'14:00'
+ const opts=window.icl22.settings.tv||{},fr=window.icl22.friday(today)
+ const minutes=x=>Number(x.slice(0,2))*60+Number(x.slice(3,5))
+ const hm=wall.format(ms),delta=minutes(hm)-minutes(fr),jum=friday&&delta>=-30&&delta<60
+ const time22=(Number(fr.slice(0,2))%12||12)+fr.slice(2)+(minutes(fr)>=720?' PM':' AM')
+ tv.classList.toggle('nightTV',opts.mode==='Night'||opts.mode!=='Light'&&night)
+ const photos=[0,1,2].map(i=>window.icl22.images[i]).filter(Boolean),pic=get('#tvPhoto22')
+ pic.hidden=opts.slides!=='On'||!photos.length||jum||elapsed<30||iq&&elapsed<(opts.quiet&&opts.quiet!=='Local control'?Number(opts.quiet):quiet)*60+180
+ if(!pic.hidden){const src=photos[Math.floor(now/Number(opts.speed||12))%photos.length];if(pic.src!==src)pic.src=src}
  const left=next?next.time-now:0
  const countdown=[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(x=>String(x).padStart(2,'0')).join(':')
  let cue=t('Please silence your phone','يرجى إغلاق صوت الهاتف')
- if(jum)cue=t('Friday khutbah · 1:00 PM','خطبة الجمعة · ١ ظهرًا')
+ if(jum)cue=t('Friday khutbah · ','خطبة الجمعة · ')+time22
  else if(elapsed<30)cue=iq?t('Straighten the rows','استووا واعتدلوا'):t('Time for '+last.prayer+' athan','حان وقت أذان '+name(last.prayer))
- else if(iq&&elapsed<quiet*60)cue=t('Prayer in progress','الصلاة قائمة')
- else if(iq&&elapsed<quiet*60+180)cue=['سُبْحَانَ اللَّهِ','الْحَمْدُ لِلَّهِ','اللَّهُ أَكْبَرُ'][Math.floor(elapsed/12)%3]
- tv.classList.toggle('quiet',!jum&&iq&&elapsed>=30&&elapsed<quiet*60)
+ else if(iq&&elapsed<(opts.quiet&&opts.quiet!=='Local control'?Number(opts.quiet):quiet)*60)cue=t('Prayer in progress','الصلاة قائمة')
+ else if(iq&&elapsed<(opts.quiet&&opts.quiet!=='Local control'?Number(opts.quiet):quiet)*60+180)cue=['سُبْحَانَ اللَّهِ','الْحَمْدُ لِلَّهِ','اللَّهُ أَكْبَرُ'][Math.floor(elapsed/12)%3]
+ tv.classList.toggle('quiet',!jum&&iq&&elapsed>=30&&elapsed<(opts.quiet&&opts.quiet!=='Local control'?Number(opts.quiet):quiet)*60)
  const bulletin=window.screen21?.(ar)
- if(bulletin&&!jum&&elapsed>=30&&(!iq||elapsed>=quiet*60+180))cue=bulletin
+ if(bulletin&&!jum&&elapsed>=30&&(!iq||elapsed>=(opts.quiet&&opts.quiet!=='Local control'?Number(opts.quiet):quiet)*60+180))cue=bulletin
  put('#tvCue',cue)
  put('#tvNext',jum?t('Jumu’ah','الجمعة'):next?(key(next.time*1000)!==today?t('Tomorrow · ','غدًا · '):'')+name(next.prayer)+' · '+(next.kind==='iqamah'?t('Iqamah in','الإقامة بعد'):t('Athan in','الأذان بعد')):t('Schedule unavailable','المواقيت غير متاحة'))
- put('#tvCount',jum?'1:00 PM':next?countdown:'—')
+ put('#tvCount',jum?time22:next?countdown:'—')
  tv.querySelectorAll('[data-row]').forEach(r=>r.classList.toggle('tvUpcoming',!jum&&r.dataset.row===next?.prayer&&key(next.time*1000)===today))
 }
 async function wake(){
@@ -59,7 +66,7 @@ function render(){
  tv.dir=ar?'rtl':'ltr';tv.lang=ar?'ar':'en'
  tv.innerHTML=`<div class="tvShell">
  <div class="tvTop"><div><div id="tvName">${t('Islamic Center of Lumberton','المركز الإسلامي في لومبرتون')}</div><div id="tvDate"></div></div><b dir="ltr" id="tvClock"></b></div>
- <div class="tvPanel"><div><div id="tvNext"></div><div id="tvCount" dir="ltr"></div></div><div id="tvCue"></div></div>
+ <div class="tvPanel"><div><div id="tvNext"></div><div id="tvCount" dir="ltr"></div></div><div><img id="tvPhoto22" hidden alt=""><div id="tvCue"></div></div></div>
  <div class="tvLabels"><span>${t('Prayer','الصلاة')}</span><span>${t('Athan','الأذان')}</span><span>${t('Iqamah','الإقامة')}</span></div>
  <div id="tvRows"></div>
  <div class="tvBottom"><span id="tvRise"></span><label>${t('Dim after iqamah (min)','تعتيم بعد الإقامة (د)')} <select>${[0,5,10,15,20].map(n=>'<option>'+n+'</option>').join('')}</select></label>

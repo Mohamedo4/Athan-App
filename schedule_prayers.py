@@ -36,7 +36,23 @@ def audience(kind,name=None):
             out.append(tag(key,v))
     return out
 
-def messages(events,now,app):
+def overrides22():
+    import re
+    try:
+        with urlopen(SITE+'hub/config.json',timeout=10) as f:
+            config=json.load(f)
+        url,key=config['url'],config['key']
+        if not re.fullmatch(r'https://[a-z0-9-]+[.]supabase[.]co',url) or not key.startswith('sb_publishable_'):
+            raise ValueError()
+        req=Request(url+'/rest/v1/rpc/icl_site22',data=b'{}',headers={'apikey':key,'Content-Type':'application/json'})
+        with urlopen(req,timeout=10) as f:
+            return json.load(f)['settings']
+    except (ValueError,KeyError,OSError,TypeError):
+        print('::warning::Could not load time changes. Using the published timetable.')
+        return {}
+
+def messages(events,now,app,settings=None):
+    settings=settings or {}
     def make(stamp,kind,name,title,body):
         ident=f'{app}/lumberton/{name or kind}/{stamp}'
         if kind=='early':ident+='/early'
@@ -52,6 +68,12 @@ def messages(events,now,app):
         a=AR[NAMES.index(name)]
         k=event['kind']
         ts=event['time']
+        if k=='iqamah':
+            local=datetime.fromtimestamp(ts,ZONE)
+            custom=settings.get('prayer-'+local.date().isoformat(),{}).get(name)
+            if custom:
+                hour,minute=map(int,custom.split(':'))
+                ts=int(local.replace(hour=hour,minute=minute).timestamp())
         if k=='athan' and due(ts-600):
             yield make(ts-600,'early',name,(name+' in 10 minutes','بقيت عشر دقائق على أذان '+a),('Islamic Center of Lumberton','المركز الإسلامي في لومبرتون'))
         if not due(ts):continue
@@ -62,18 +84,20 @@ def messages(events,now,app):
     for i in range(3):
         day=datetime.fromtimestamp(now,ZONE).date()+timedelta(days=i)
         for kind,h,m in [('daily',8,0),('friday',12,30)]:
-            ts=int(datetime(day.year,day.month,day.day,h,m,tzinfo=ZONE).timestamp())
+            if kind=='friday':
+                h,m=map(int,(settings.get('prayer-'+day.isoformat(),{}).get('Friday') or '13:00').split(':'))
+            ts=int(datetime(day.year,day.month,day.day,h,m,tzinfo=ZONE).timestamp())-(1800 if kind=='friday' else 0)
             if not due(ts):continue
             if kind=='daily':
                 yield make(ts,kind,None,('Daily reminder','تذكير اليوم'),DAILY[day.toordinal()%len(DAILY)])
             elif day.weekday()==4:
-                yield make(ts,kind,None,('Jumu’ah · Lumberton','صلاة الجمعة'),('Khutbah begins at 1 PM.','تبدأ الخطبة الساعة الواحدة ظهرًا.'))
+                yield make(ts,kind,None,('Jumu’ah · Lumberton','صلاة الجمعة'),('Khutbah begins in 30 minutes.','تبدأ الخطبة بعد ٣٠ دقيقة.'))
 
 def main():
     app=os.environ['ONESIGNAL_APP_ID'].strip()
     secret=os.environ['ONESIGNAL_REST_API_KEY'].strip()
     if not app or not secret:raise SystemExit('Missing OneSignal configuration')
-    for msg in messages(load(),time.time(),app):
+    for msg in messages(load(),time.time(),app,overrides22()):
         req=Request('https://api.onesignal.com/notifications',data=json.dumps(msg).encode(),
             headers={'Authorization':'Key '+secret,'Content-Type':'application/json'})
         try:

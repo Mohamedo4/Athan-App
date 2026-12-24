@@ -51,6 +51,16 @@ label{font-weight:600}input,select,textarea{font-weight:400;background:white;col
 article,details{background:#eef4eb;color:#103f35}
 @media(max-width:680px){.metrics,nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}nav button{padding:8px 3px;font-size:14px}.pair{display:block}section #logout{position:static;margin-bottom:12px}.metrics strong{font-size:32px}#chart{gap:2px}}
 @media(prefers-color-scheme:dark){html{background:#061e1b;color-scheme:dark}body{color:#f7f5df}.box,.metrics>div,main:has(#login:not([hidden])){background:#10342c;border-color:#295148}main>small:first-child,.entry small,.metrics strong{color:#ffda8e}.muted,.metrics span{color:#c9dacf}details,article,input,textarea,select,.soft,#logout{background:#163f36;color:#fff9ed}.soft:hover,#logout:hover{background:#246351}#chart i{background:#5bba9d}.entry{border-color:#416658}}
+@media(min-width:870px){
+main:has(section:not([hidden])){padding-inline-start:245px;position:relative}
+main nav{position:absolute;top:0;left:-245px;flex-wrap:nowrap;width:205px;flex-direction:column;align-items:stretch;gap:3px;max-height:90vh;overflow:auto}
+main nav button{text-align:start;flex:none;font-size:14px;min-height:39px}
+body{max-width:1380px}
+}
+@media(max-width:869px){nav{display:flex;flex-wrap:nowrap;overflow:auto;position:sticky;top:0;z-index:4}nav button{white-space:nowrap;flex:none}}
+#workspace22>.box{margin-top:16px}#workspace22 .entry>div{white-space:pre-wrap;overflow-wrap:anywhere}
+#msg22:not(:empty){background:#f9e7b7;color:#18392f;padding:12px;position:sticky;top:52px;z-index:2;border-radius:12px}
+#workspace22 meter{width:50%;height:24px}#workspace22 img{border-radius:14px}
 </style>
 <main><small>ISLAMIC CENTER OF LUMBERTON</small><h1>Owner sign-in</h1>
 <form id="login"><label>Email<input type="email" required autocomplete="username"></label><label>Password<input type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
@@ -59,7 +69,7 @@ article,details{background:#eef4eb;color:#103f35}
 <nav aria-label="Administration">
 <button data-to="overview">Overview</button><button data-to="posts">Posts & events</button><button data-to="push">Push notifications</button><button data-to="history">Activity</button></nav>
 <small>For your privacy, sign-in lasts 15 minutes. Save drafts before leaving.</small><div id="connection" role="status"></div>
-<div id="overview" class="pane">
+<output id="msg22" role="status"></output><div class="pane" hidden id="workspace22"></div><div id="overview" class="pane">
 <div class="metrics"></div>
 <div class="box"><div class="row"><h2>Daily page views</h2><button class="soft" id="refresh">Refresh</button></div>
 <p class="muted">Last 30 days in Lumberton · repeat visits count separately.</p><div id="chart"></div><div class="row muted"><span id="begin"></span><span>Today</span></div>
@@ -72,7 +82,7 @@ article,details{background:#eef4eb;color:#103f35}
 <label>Show on<select name="target"><option>Homepage</option><option>TV</option><option>Both</option></select></label></div>
 <p class="muted">TV shows the title and event time only. Prayer prompts take priority.</p><label>Title<input name="title" maxlength="72" required dir="auto"></label>
 <label>Details<textarea name="message" rows="3" maxlength="420" required dir="auto"></textarea></label>
-<details id="translation"><summary>Add Arabic translation</summary><label>العنوان<input name="title_ar" maxlength="72" lang="ar" dir="rtl"></label><label>التفاصيل<textarea name="message_ar" maxlength="420" lang="ar" dir="rtl"></textarea></label></details>
+<small>Use **bold** or _italics_ in homepage messages.</small><label>Homepage image<select name="photo"><option value="">No image</option><option>post1</option><option>post2</option><option>post3</option></select></label><details id="translation"><summary>Add Arabic translation</summary><label>العنوان<input name="title_ar" maxlength="72" lang="ar" dir="rtl"></label><label>التفاصيل<textarea name="message_ar" maxlength="420" lang="ar" dir="rtl"></textarea></label></details>
 <p>All times use Lumberton local time (Eastern).</p>
 <label id="eventField" hidden>Event date and time<input type="datetime-local" name="event_at"></label>
 <div class="pair"><label>Publish from<input type="datetime-local" required name="starts"></label><label>Remove at<input type="datetime-local" required name="ends"></label></div>
@@ -84,7 +94,7 @@ article,details{background:#eef4eb;color:#103f35}
 </div>
 <div id="history" class="box pane" hidden><h2>Post activity</h2><p>Latest 75 post changes. Push delivery is tracked separately in OneSignal.</p><div id="changes"></div></div>
 <div id="push" class="box pane" hidden><h2>Push notifications</h2>
-<form id="composer">
+<form id="composer"><label>Schedule in Eastern time · leave blank to send now<input type="datetime-local" id="when22"></label>
 <label>Send to subscribers of<select id="topic"><option value="community">Masjid announcements</option><option value="school">Weekend school</option><option value="season">Ramadan &amp; Eid</option><option value="urgent">Emergency announcements</option></select></label>
 <label>Title<input type="text" id="title" maxlength="60" dir="auto" required></label>
 <label>Message<textarea id="message" rows="4" maxlength="220" dir="auto" required></textarea></label>
@@ -99,7 +109,7 @@ article,details{background:#eef4eb;color:#103f35}
 <p>Both fields empty removes the selected notice. This changes the website only. Do not include private information.</p>
 <button>Review homepage update</button><output role="status"></output></form></details>
 </div></section></main>
-<script>
+<script src="days.js"></script><script>
 const q=s=>document.querySelector(s)
 let logout=null
 q('#login').onsubmit=async e=>{
@@ -111,7 +121,7 @@ q('#login').onsubmit=async e=>{
  const post=(path,body,token)=>fetch(url+path,{method:'POST',headers:{apikey:key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),cache:'no-store',redirect:'error'})
  const auth=await post('/auth/v1/token?grant_type=password',{email:f.elements[0].value,password:f.elements[1].value})
  f.reset();if(!auth.ok)throw Error()
- const {access_token}=await auth.json()
+ const {access_token,user}=await auth.json();const access_tokenUser=user?.email||'Owner'
  logout=()=>post('/auth/v1/logout?scope=local',{},access_token)
  const response=await post('/rest/v1/rpc/icl_report',{},access_token)
  if(!response.ok)throw Error()
@@ -124,7 +134,7 @@ q('#login').onsubmit=async e=>{
   const r=await post('/rest/v1/rpc/'+name,body,access_token)
   if(!r.ok){
    const code=(await r.json().catch(()=>({}))).code
-   throw Error(r.status===401?'Session expired. Sign in again.':code==='40001'||code==='23505'?'This post changed. Refresh Overview and reopen it before saving.':code==='PGRST202'||r.status===404?'Run Lumberton-Backend-21.sql in your existing Supabase project, then refresh.':r.status===403?'Owner access required.':'Check the post fields, time range and database setup.')
+   throw Error(r.status===401?'Session expired. Sign in again.':code==='40001'||code==='23505'?'This post changed. Refresh Overview and reopen it before saving.':code==='PGRST202'||r.status===404?'Run Lumberton-Backend-22.sql in your existing Supabase project, then refresh.':r.status===403?'Owner access required.':'Check the post fields, time range and database setup.')
   }
   return r.json()
  }
@@ -139,18 +149,27 @@ q('#login').onsubmit=async e=>{
  const stamp=v=>new Date(v).toLocaleString('en-US',{timeZone,dateStyle:'medium',timeStyle:'short'})
  const status=p=>p.state==='draft'?'Draft':p.state==='archived'?'Archived':Date.parse(p.ends)<=Date.now()?'Expired':Date.parse(p.starts)>Date.now()?'Scheduled':'Live'
  function tab(id){
-  visible=id
+  visible=id;q('#msg22').textContent=''
   document.querySelectorAll('.pane').forEach(e=>e.hidden=e.id!==id)
   document.querySelectorAll('[data-to]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.to===id))
   window.scrollTo(0,0)
  }
  document.querySelectorAll('[data-to]').forEach(e=>e.onclick=()=>tab(e.dataset.to))
+ const format22=(el,s)=>{
+ el.replaceChildren()
+ for(const part of String(s||'').split(/(\*\*[^*\n]+\*\*|_[^_\n]+_)/g)){
+  if(part.startsWith('**')&&part.endsWith('**')&&part.length>4||part.startsWith('_')&&part.endsWith('_')&&part.length>2){
+   const b=part[0]==='*',tag=document.createElement(b?'strong':'em')
+   tag.textContent=part.slice(b?2:1,b?-2:-1);el.append(tag)
+  }else el.append(document.createTextNode(part))
+ }
+}
  function preview(){
   const d=Object.fromEntries(new FormData(form21))
   q('#eventField').hidden=d.kind!=='Event';fields.event_at.required=d.kind==='Event'
   const box=q('#preview');box.replaceChildren()
   for(const [tag,text] of [['strong',d.title||'Post title'],['p',d.message],['p',d.kind==='Event'?d.event_at.replace('T',' '):''],['strong',d.title_ar],['p',d.message_ar]]){
-   if(text){const v=make(tag,text);v.dir='auto';box.append(v)}
+   if(text){const v=make(tag,text);v.dir='auto';if(tag==='p')format22(v,text);box.append(v)}
   }
  }
  form21.oninput=preview
@@ -160,7 +179,7 @@ q('#login').onsubmit=async e=>{
   q('#feedback').textContent=''
   q('#editing').textContent=p?'Edit post':'New post'
   fields.starts.value=local(Date.now());fields.ends.value=local(Date.now()+7*86400000)
-  if(p)for(const key of ['title','message','title_ar','message_ar','kind','target','starts','ends','event_at'])
+  if(p)for(const key of ['title','message','photo','title_ar','message_ar','kind','target','starts','ends','event_at'])
    fields[key].value=['starts','ends','event_at'].includes(key)?local(p[key]):p[key]
   q('#translation').open=!!(p?.title_ar||p?.message_ar)
   preview()
@@ -234,6 +253,153 @@ q('#login').onsubmit=async e=>{
   if(doc.ends<=doc.starts||doc.kind==='Event'&&(doc.event_at<doc.starts||doc.event_at>=doc.ends)||doc.state==='published'&&doc.ends<=local(Date.now())){q('#feedback').textContent='Choose a valid display range. The event must be within it and published posts must end in the future.';return}
   savePost(doc,doc.state==='published'?'Publish “'+doc.title+'” to '+doc.target+' from '+doc.starts.replace('T',' ')+' Eastern?':current?.state==='published'?'Return to a private draft and remove from public view?':'')
  }
+ const api22=(op,doc={})=>rpc('icl_admin22',{op,doc})
+ let records=[],photoIDs=[],opsLog=[],stats=[],loaded=false
+ const area=q('#workspace22'),notice=q('#msg22')
+ const sectionNames={analytics:'Analytics',prayer:'Prayer times',tv:'Masjid TV',school:'School',tuition:'Tuition',events:'Events & RSVPs',media:'Media library',inbox:'Inbox',reports:'Delivery reports',site:'Website settings',security:'Security'}
+ const items=b=>records.filter(r=>r.bucket===b)
+ const find22=(b,id)=>items(b).find(r=>r.id===id)?.value||{}
+ const say22=m=>notice.textContent=m
+ const run22=fn=>async e=>{const el=e?.currentTarget;if(el?.disabled)return;if(el?.tagName==='BUTTON')el.disabled=true
+ try{await fn(e)}catch(error){say22(error.message||'Please refresh and try again.')}finally{if(el)el.disabled=false}}
+ const btn=(label,fn)=>action(label,run22(fn))
+ const add=(...nodes)=>area.append(...nodes)
+ const text22=(x,c='muted')=>make('p',x,c)
+ const row22=(label,...buttons)=>{const x=make('div',null,'entry');x.append(make('div',label),...buttons);return x}
+ const print22=cache=>{records=cache.data;photoIDs=cache.photos;opsLog=cache.log;stats=cache.stats;loaded=true}
+ async function load22(){print22(await api22('read'))}
+ async function change(op,bucket,id,value){
+  await api22(op,{bucket,id,value});await load22();draw22();say22('Saved · '+new Date().toLocaleTimeString())
+ }
+ const remove22=(b,k)=>btn('Delete',()=>{if(confirm('Permanently remove this record?'+(b==='student'?' This also deletes attendance and tuition records.':'')))return change('remove',b,k)})
+ const store22=(b,k)=>v=>change('save',b,k,v)
+ const day22=()=>local(Date.now()).slice(0,10)
+ function form22(title,fields,old,submit,label='Save changes'){
+  const f=make('form',null,'box');f.append(make('h2',title))
+  for(const [key,name,type='text',optional=false] of fields){
+   const l=make('label',name),el=make(Array.isArray(type)?'select':type==='textarea'?'textarea':'input')
+   if(Array.isArray(type)){for(const opt of type)el.add(new Option(...(Array.isArray(opt)?opt:[opt,opt])))}
+   else if(type!=='textarea')el.type=type
+   el.name=key;el.required=!optional;el.maxLength=type==='textarea'?420:120
+   if(type==='number'){el.min=0;el.max=5000}
+   if(old[key]!=null)el.value=old[key]
+   l.append(el);f.append(l)
+  }
+  f.append(make('button',label))
+  f.onsubmit=run22(async e=>{e.preventDefault();const b=f.querySelector('button');if(b.disabled)return;b.disabled=true;try{await submit(Object.fromEntries(new FormData(f)))}finally{b.disabled=false}})
+  add(f);return f
+ }
+ function inbox22(bucket){
+  const list=items(bucket)
+  if(!list.length)add(text22('No entries yet.'))
+  for(const {value:v,id,updated} of list){
+   const line=row22([v.status,v.name,v.email,v.phone,v.text,stamp(updated)].filter(Boolean).join(' · '),btn(bucket==='registration'?'Enrolled':'Reviewed',()=>change('update',bucket,id,{status:bucket==='registration'?'Enrolled':'Reviewed'})),remove22(bucket,id))
+   add(line)
+  }
+ }
+ const editStudent=(data={},id=crypto.randomUUID())=>{
+  const f=form22('Student record',[['name','Student name'],['guardian','Guardian contact'],['group','Class','text',true],['state','Enrollment',['Active','Waitlist','Inactive']]],data,store22('student',id))
+  return f
+ }
+ function draw22(){
+  if(!sectionNames[visible])return
+  area.replaceChildren();add(make('h2',sectionNames[visible]))
+  if(!loaded){add(text22('Run Lumberton-Backend-22.sql and sign in again.'));return}
+  const cfg=find22('public',visible)
+  if(visible==='analytics'){
+   add(text22('Last 30 days · counted section opens by screen size. Privacy opt-outs are excluded.'))
+   for(const field of ['page','device']){
+    const sums={}
+    for(const s of stats)if(s.page!=='Push enabled')sums[s[field]]=(sums[s[field]]||0)+Number(s.total)
+    add(make('h3',field==='page'?'Section opens':'Screen size'))
+    for(const [k,v] of Object.entries(sums).sort((a,b)=>b[1]-a[1])){const meter=make('meter');meter.max=Math.max(...Object.values(sums));meter.value=v;add(row22(k+' · '+v,meter))}
+    if(!Object.keys(sums).length)add(text22('No section activity yet.'))
+   }
+  }else if(visible==='prayer'){
+   add(text22('Choose a date in the published timetable. Blank times use the official timetable. Updates apply to the website and display. Already queued push alerts will not change.'))
+   const names=['Fajr','Dhuhr','Asr','Maghrib','Isha','Friday']
+   const f=form22('Lumberton · Eastern time',[['date','Effective day','date'],...names.map(n=>[n,n==='Friday'?'Friday khutbah':n+' iqamah','time',true])],{date:day22()},v=>{
+    const day=new Date(v.date+'T12:00Z')
+    if(v.Friday&&day.getUTCDay()!==5)throw Error('Choose a Friday for khutbah.')
+    if(v.Friday&&(v.Friday<'11:00'||v.Friday>'15:30'))throw Error('Check the Friday time.')
+    if(!window.ICL_DAYS?.[v.date])throw Error('No timetable for this date.')
+    for(const [i,j] of [0,3,5,7,9].entries()){
+     const a=v[names[i]],d=window.ICL_DAYS[v.date]
+     if(a&&(a<local(d[j]*1000).slice(11)||a>=(j===9?'23:59':local(d[j+2]*1000).slice(11))))throw Error('Check '+names[i]+' against the athan and next prayer.')
+    }
+    if(confirm('Publish these time changes for '+v.date+'?'))return store22('public','prayer')(v)
+   },'Review and publish')
+   const update=()=>{const d=f.elements.date.value,v=find22('public','prayer-'+d);names.forEach(n=>f.elements[n].value=v[n]||'')}
+   f.elements.date.onchange=update;update()
+   for(const r of items('public').filter(x=>x.id.startsWith('prayer-')))add(row22(Object.entries(r.value).filter(x=>x[1]).map(x=>x.join(' ')).join(' · '),btn('Edit',()=>{f.elements.date.value=r.value.date;update();f.scrollIntoView()}),remove22('public',r.id)))
+  }else if(visible==='tv'){
+   form22('Display settings',[['mode','Color mode',['Local control','Light','Night']],['quiet','Dim minutes after iqamah',['Local control','0','5','10','15','20']],['speed','Announcement rotation in seconds',['12','20','30','45']],['slides','Photo in announcement area',['Off','On']]],cfg,store22('public','tv'))
+   add(text22('Prayer prompts take priority. Photos use the three public homepage slots. Online screens check settings about once a minute.'),btn('Create a TV post',()=>{edit();tab('posts');fields.target.value='TV'}))
+  }else if(visible==='school'||visible==='tuition'){
+   if(visible==='school'){
+    add(make('h3','Registration requests'),text22('Review each household and add a separate student record for each child. Marking a request enrolled only updates its status.'))
+    inbox22('registration');editStudent()
+    for(const r of items('student'))add(row22([r.value.name,r.value.group,r.value.guardian,r.value.state].join(' · '),btn('Edit',()=>editStudent(r.value,r.id).scrollIntoView()),remove22('student',r.id)))
+   }
+   const tuition=visible==='tuition',bucket=tuition?'tuition':'attendance',students=items('student').map(r=>[r.value.name+' · '+r.value.guardian,r.id])
+   if(!students.length){add(text22('Add a student in School before recording attendance or tuition.'));return}
+   const statuses=tuition?['Due','Paid','Partial','Waived']:['Present','Absent','Excused']
+   const f=form22(tuition?'Monthly ledger':'Attendance',[['student','Student',students],['date',tuition?'Month':'Attendance date',tuition?'month':'date'],['status','Status',statuses],...(tuition?[['paid','Dollars received','number'],['method','Method',['None','Cash','Donation page']]]:[])],{date:day22().slice(0,tuition?7:10),paid:'0'},v=>{
+    const k=v.student+'/'+v.date
+    if(find22(bucket,k).status&&!confirm('Replace the existing record for this period?'))return
+    return store22(bucket,k)(v)
+   },'Record status')
+   if(tuition)add(text22('Manual tracking only. Verify receipts separately. Never enter card or bank details.'))
+   for(const r of items(bucket)){const v=r.value;add(row22([find22('student',v.student).name,v.date,v.status,tuition?'$'+v.paid+' · '+v.method:''].join(' · '),btn('Edit',()=>{for(const k in v)if(f.elements[k])f.elements[k].value=v[k];f.scrollIntoView()}),remove22(bucket,r.id)))}
+  }else if(visible==='inbox'){
+   for(const b of ['question','suggestion','contact']){add(make('h3',b==='question'?'Questions for the Sheikh':b==='suggestion'?'Suggestions':'General inquiries'));inbox22(b)}
+  }else if(visible==='events'){
+   add(btn('Create event',()=>{edit();tab('posts');fields.kind.value='Event';preview()}),text22('Publish an event on the homepage, then enable reservations. One seat per email. Set 0 to close.'))
+   for(const p of posts.filter(x=>x.kind==='Event'))form22(p.title,[['limit','Seat limit','number']],find22('capacity',p.id),store22('capacity',p.id))
+   add(make('h3','RSVPs'));inbox22('rsvp')
+  }else if(visible==='media'){
+   add(text22('Only upload approved public photos. Replacing or removing a slot changes every post using it. Images are resized and saved as JPEG.'))
+   for(const slot of ['0','1','2','post1','post2','post3']){
+    const box=make('div',null,'box'),file=make('input'),img=make('img')
+    file.type='file';file.accept='image/jpeg,image/png,image/webp';img.alt='';img.width=230
+    box.append(make('h3',slot.startsWith('post')?'Post image '+slot.slice(-1):'Homepage '+(Number(slot)+1)),img,file)
+    if(photoIDs.includes(slot)){rpc('icl_photo22',{slot}).then(v=>{if(!file.files.length)img.src=v}).catch(()=>{});box.append(remove22('photo',slot))}
+    file.onchange=run22(async()=>{
+     const f=file.files[0];if(!f)return
+     if(f.size>10000000||!['image/jpeg','image/png','image/webp'].includes(f.type))throw Error('Choose a JPEG, PNG or WebP under 10 MB.')
+     const b=await createImageBitmap(f),canvas=document.createElement('canvas'),ratio=Math.min(1,1440/b.width,1200/b.height)
+     canvas.width=Math.max(1,b.width*ratio);canvas.height=Math.max(1,b.height*ratio);canvas.getContext('2d').drawImage(b,0,0,canvas.width,canvas.height);b.close()
+     const jpeg=canvas.toDataURL('image/jpeg',.76);if(jpeg.length>430000)throw Error('Choose a smaller image.')
+     img.src=jpeg
+     if(confirm('Publish this image to the selected slot?'))await change('save','photo',slot,{jpeg})
+     else draw22()
+    })
+    add(box)
+   }
+  }else if(visible==='site'){
+   form22('Public website',[['phone','Office phone','tel',true],['email','Office email','email',true],['intro','Welcome line','textarea',true],['arabic','Arabic welcome line','textarea',true],['accent','Color palette',['Emerald','Teal','Olive']],['school','New registration destination',[['Formspree (existing)','off'],['Private dashboard','on']]],['inbox','Public contact form',['Off','On']]],cfg,v=>{
+    if(v.phone&&!/^[0-9 +().-]{7,26}$/.test(v.phone))throw Error('Check phone number.')
+    if(confirm('Publish these settings? New registration requests go only to the chosen destination.'))return store22('public','site')(v)
+   })
+  }else if(visible==='reports'){
+   add(text22('Browsers observed with push enabled today · '+stats.filter(x=>x.page==='Push enabled'&&x.day===day22()).reduce((a,b)=>a+Number(b.total),0)+'. An estimate from participating browsers, not the full OneSignal audience.'))
+   for(const p of items('push'))add(row22(p.value.title+' · '+p.value.when,btn('Check delivery',async()=>{
+    const res=await post('/functions/v1/announce22',{report:p.id},access_token),data=await res.json()
+    say22(data.info||'Check the function deployment.')
+   })))
+   add(text22('Only messages accepted through the upgraded sender are listed. Check OneSignal for earlier campaigns.'))
+  }else{
+   add(text22('Signed in as '+access_tokenUser+'. Owner permissions are checked in Supabase. This dashboard signs out after 15 minutes.'),btn('Sign out',()=>q('#logout').click()),make('h3','Owner sessions and changes'))
+   for(const l of opsLog)add(text22(stamp(l.stamp)+' · '+l.action))
+  }
+ }
+ for(const [name,label] of Object.entries(sectionNames)){
+  const b=make('button',label);b.dataset.to=name
+  b.onclick=run22(async()=>{tab(name);area.hidden=false;say22('Loading…');area.replaceChildren();await load22();say22('');draw22()})
+  q('nav').append(b)
+ }
+
+ api22('login').catch(()=>say22('Dashboard setup incomplete. Check Lumberton-Backend-22.sql.'))
  edit();tab('overview');render();refresh()
  const board=q('#board16')
  board.onsubmit=async ev=>{
@@ -255,13 +421,17 @@ q('#login').onsubmit=async e=>{
    e.preventDefault()
    const title=q('#title').value.trim(),body=q('#message').value.trim(),topic=q('#topic')
    if(!title||!body||q('#send').disabled)return
-   if(!confirm('Send now to '+topic.selectedOptions[0].text+' subscribers?\n\n'+title+'\n'+body))return
+   const when=q('#when22').value;if(!confirm((when?'Schedule for '+when.replace('T',' ')+' Eastern for ':'Send now to ')+topic.selectedOptions[0].text+' subscribers?\n\n'+title+'\n'+body))return
    for(const field of form.elements)field.disabled=true
    q('#result').textContent='Submitting…'
    try{
-     const r=await post('/functions/v1/announce',{title,body,category:topic.value,id},access_token)
+     const send_after=when?await api22('convert',{time:when}):null
+     if(when&&local(send_after)!==when){q('#result').textContent='Choose another time. Check daylight saving time.';return}
+     let r=await post('/functions/v1/announce22',{title,body,category:topic.value,id,send_after},access_token)
+     if(!when&&r.status===404&&(await r.clone().json().catch(()=>({}))).code==='NOT_FOUND')r=await post('/functions/v1/announce',{title,body,category:topic.value,id},access_token)
      const result=await r.json()
      q('#result').textContent=result.info||'Check Edge Function deployment and sign in again.'
+     if(r.ok&&result.id){try{await api22('save',{bucket:'push',id:result.id,value:{title,when:when||local(Date.now())}})}catch{q('#result').textContent+=' History unavailable. Do not resend.'}}
      if(r.ok){form.reset();id=crypto.randomUUID();q('#heading').textContent=q('#body').textContent=''}
    }catch{q('#result').textContent='Delivery unconfirmed. Check OneSignal before retrying.'}
    finally{for(const field of form.elements)field.disabled=false}
@@ -271,6 +441,6 @@ q('#login').onsubmit=async e=>{
  finally{f.querySelector('button').disabled=false}
 }
 q('#logout').onclick=async()=>{q('section').hidden=true;try{await logout?.()}finally{location.reload()}}
-addEventListener('pagehide',()=>{q('section').hidden=true;q('tbody').replaceChildren();q('#composer').reset()})
+addEventListener('pagehide',()=>{q('section').hidden=true;q('#workspace22').replaceChildren();q('tbody').replaceChildren();q('#composer').reset()})
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 </script></html>

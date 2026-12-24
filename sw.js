@@ -19,8 +19,8 @@ self.addEventListener('notificationclick', (event) => {
 });
 
 // Only public, versioned reader dependencies. No form data, private sessions or live times.
-const cache16='lumberton-reader-21'
-const resources16=["index.html", "hub/surahs.json", "hub/reader16/quran.txt", "hub/reader16/layout.json", "hub/reader16/font.ttf", "hub/reader16/sch.ttf", "hub/v8/assets/amiri.woff2", "hub/v8/assets/inter.woff2", "hub/v8/assets/playfair.woff2", "hub/v8/site.css", "hub/hifz/style.css", "hub/tafsir/panel.css?v=11", "hub/tafsir/panel.js?v=11", "hub/v11/style.css", "hub/v11/tasbih.js", "hub/display/display.css?v=13", "prayer/choices.css?v=15", "hub/reader16/reader.css?v=20", "hub/v8/days.js", "hub/v8/calendar.js?v=16", "hub/display/display.js?v=21", "hub/hifz/rules.js", "hub/hifz/account.js", "hub/hifz/hifz.js?v=11", "hub/reader16/board.js?v=21", "hub/reader16/reader.js?v=21", "hub/v8/app.js?v=20", "hub/v8/cursor.js", "prayer/client.js?v=15", "hub/v8/count.js"].map(p=>new URL(p,self.registration.scope).href)
+const cache16='lumberton-reader-22'
+const resources16=["index.html","hub/v8/ops22.js", "hub/surahs.json", "hub/reader16/quran.txt", "hub/reader16/layout.json", "hub/reader16/font.ttf", "hub/reader16/sch.ttf", "hub/v8/assets/amiri.woff2", "hub/v8/assets/inter.woff2", "hub/v8/assets/playfair.woff2", "hub/v8/site.css", "hub/hifz/style.css", "hub/tafsir/panel.css?v=11", "hub/tafsir/panel.js?v=11", "hub/v11/style.css", "hub/v11/tasbih.js", "hub/display/display.css?v=13", "prayer/choices.css?v=15", "hub/reader16/reader.css?v=22", "hub/v8/days.js", "hub/v8/calendar.js?v=16", "hub/display/display.js?v=22", "hub/hifz/rules.js", "hub/hifz/account.js", "hub/hifz/hifz.js?v=11", "hub/reader16/board.js?v=22", "hub/reader16/reader.js?v=22", "hub/v8/app.js?v=22", "hub/v8/cursor.js", "prayer/client.js?v=22", "hub/v8/count.js"].map(p=>new URL(p,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cache16)
  try{await c.addAll(resources16.map(u=>new Request(u,{cache:'reload'})))}catch(error){await caches.delete(cache16);throw error}

@@ -1,3 +1,4 @@
+var originals22=[];
 (() => {
   const el = id => document.getElementById(id);
   const ar = () => document.documentElement.lang === 'ar';
@@ -37,7 +38,7 @@
   function popupControls(){
     el('local-alert').textContent=popup?msg('Page alerts on · Turn off','إيقاف تنبيهات الصفحة'):msg('Enable page alerts','تفعيل تنبيهات الصفحة');
     el('local-alert').setAttribute('aria-pressed',String(popup));
-    el('local-alert').hidden=subscribed();
+    el('local-alert').hidden=subscribed();if(subscribed())window.icl22?.hit('Push enabled');
   }
   function showBanner(title){
     banner.querySelector('strong').textContent=title;
@@ -191,6 +192,7 @@
 
   function tick() {
     const now = Date.now()/1000;
+    if(originals22.length&&window.icl22)events=originals22.map(e=>({...e,time:window.icl22.slot(e)}))
     const next = events.find(e => e.time > now && e.kind !== 'sunrise');
     window.dispatchEvent(new CustomEvent('icl-clock',{detail:{events,now,next}}));
     el('event-name').textContent = next
@@ -240,7 +242,7 @@
     loading=true;lastFetch=Date.now();
     try {
       const res=await fetch('./prayer/times.json',{cache:'no-store'});
-      if(res.ok) {const data=await res.json();if(Array.isArray(data))events=data;}
+      if(res.ok) {const data=await res.json();if(Array.isArray(data))events=originals22=data;}
     } catch {} finally {loading=false;}
     tick();
   }

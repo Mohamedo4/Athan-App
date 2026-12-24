@@ -161,8 +161,12 @@ const hub = (() => {
     const base = new Date(day(now)+'T12:00:00Z');
     base.setUTCDate(base.getUTCDate()+(5-base.getUTCDay()+7)%7);
     const noonHour = Number(dateText(base,{hour:'numeric',hourCycle:'h23',numberingSystem:'latn'}));
-    base.setUTCHours(12+13-noonHour);
-    if(base<=now) base.setUTCDate(base.getUTCDate()+7);
+    const setTime=()=>{
+     const [hh,mm]=(window.icl22?.friday(day(base))||'13:00').split(':').map(Number)
+     base.setUTCHours(12+hh-Number(dateText(base,{hour:'numeric',hourCycle:'h23',numberingSystem:'latn'})),mm)
+    }
+    setTime()
+    if(base<=now){base.setUTCDate(base.getUTCDate()+7);base.setUTCHours(12,0);setTime()}
     return base;
   }
   const stamp = d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');

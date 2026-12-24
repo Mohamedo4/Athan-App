@@ -162,7 +162,7 @@ if(!new URLSearchParams(location.search).has('tool')){
 }
 </script>
 <link rel="stylesheet" href="./hub/style.css">
-<script defer src="./hub/community.js?v=16"></script>
+<script defer src="./hub/community.js?v=22"></script>
 <script defer src="./hub/tools.js"></script>
 <script defer src="./hub/portal.js"></script>
 <link rel="stylesheet" href="./hub/day.css">
@@ -593,7 +593,7 @@ const theme = document.querySelector('#theme');
 const form = document.querySelector('#registration');
 const fields = form.querySelector('fieldset');
 const formId = form.dataset.formId;
-const enabled = /^[a-zA-Z0-9]{6,32}$/.test(formId);
+let enabled = /^[a-zA-Z0-9]{6,32}$/.test(formId);
 const labels = Array.from(document.querySelectorAll('[data-ar]'), el => [el, el.textContent]);
 const messages = {
   closed: ['To register, call the center at the number below.', 'للتسجيل، اتصل بالمركز على الرقم أدناه.'],
@@ -606,7 +606,24 @@ let state = enabled ? 'ready' : 'closed';
 function showStatus() {
   document.querySelector('#status').textContent = messages[state][root.lang === 'ar' ? 1 : 0];
 }
-fields.disabled = !enabled;
+let private22=false
+fields.disabled=true;enabled=false;state='closed'
+try{if(parent!==self)window.icl22=parent.icl22}catch{}
+async function init22(){
+ try{
+ if(!window.icl22){
+  const {url,key}=await (await fetch('hub/config.json')).json()
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!key.startsWith('sb_publishable_'))throw Error()
+  window.icl22={call:async (name,doc)=>{const res=await fetch(url+'/rest/v1/rpc/icl_'+name+'22',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(doc)});if(!res.ok)throw Error();return res.text()}}
+ }
+ const data=await window.icl22.call('site',{})
+ private22=(typeof data==='string'?JSON.parse(data):data).settings.site?.school==='on'
+ if(private22)messages.ready=['Sent privately to the center owner for enrollment review.','سيُرسل طلب التسجيل إلى مسؤول المركز للمراجعة.']
+ enabled=private22||/^[a-zA-Z0-9]{6,32}$/.test(formId)
+ state=enabled?'ready':'closed';fields.disabled=!enabled;showStatus()
+ }catch{showStatus()}
+}
+init22()
 lang.hidden = theme.hidden = false;
 showStatus();
 lang.addEventListener('click', () => {
@@ -629,7 +646,7 @@ form.addEventListener('submit', async event => {
   state = 'sending';
   showStatus();
   try {
-    const response = await fetch('https://formspree.io/f/' + formId, {
+    const response = private22?await window.icl22.call('submit',{category:'registration',doc:{name:body.get('guardian'),email:body.get('email'),text:body.get('students'),phone:body.get('phone')}}).then(()=>({ok:true})):await fetch('https://formspree.io/f/' + formId, {
       method: 'POST', headers: { Accept: 'application/json' }, body
     });
     if (!response.ok) throw new Error('Submission failed');

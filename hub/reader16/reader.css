@@ -388,3 +388,13 @@ html .root header.nav20,html[dir=rtl] .root header.nav20{box-sizing:border-box;l
 html[dir=rtl]{scrollbar-gutter:auto}
 html[dir=rtl] .root header.nav20{padding-left:18px!important;padding-right:10px!important}
 }
+.public22{display:grid;gap:12px;padding:16px;margin:12px 0;background:var(--card);color:var(--ink);border-radius:16px}
+.public22 :is(input,textarea,select){display:block;width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--wash);color:var(--ink)}
+.public22 button{justify-self:start}.public22 textarea{min-height:120px}
+.notice19 details,.in22{padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-block:12px}
+.notice19 summary,.in22 summary{cursor:pointer;font-weight:600}
+.notice19 img{display:block;width:min(100%,640px);max-height:420px;object-fit:contain;border-radius:16px;margin-block:12px}
+.root[data-color=Teal] :is(.tile.active,.resume19,.academy20,.actions20 button:first-child){background:#00586a;color:white}
+.root[data-color=Olive] :is(.tile.active,.resume19,.academy20,.actions20 button:first-child){background:#495a2a;color:white}
+#tvPhoto22{max-height:12vmin;max-width:20vw;object-fit:contain;border-radius:1vmin}
+#tvCue{overflow-wrap:anywhere}

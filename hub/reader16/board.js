@@ -22,7 +22,7 @@ window.screen21=ar=>{
  }
  const visible=screen21.filter(p=>Date.parse(p.ends)>now)
  if(!visible.length)return ''
- const item=visible[Math.floor(now/12000)%visible.length]
+ const item=visible[Math.floor(now/(Number(window.icl22.settings.tv?.speed||12)*1000))%visible.length]
  return event21(item,ar)+(ar&&item.title_ar||item.title)
 }
 
@@ -45,14 +45,25 @@ window.notice16=(parent,ar,season=false)=>{
  let dead=false
  const update=async()=>{
   const [data,live]=await Promise.all([rows(),season?[]:feed21('Homepage')])
-  if(dead)return
+  await window.icl22.ready
+  if(dead||parent.querySelector('details[open]'))return
   parent.replaceChildren()
   for(const p of live){
    const row=document.createElement('article'),title=document.createElement('strong'),text=document.createElement('div')
    row.className='iclNotice';title.dir=text.dir='auto'
    title.textContent=event21(p,ar)+(ar&&p.title_ar||p.title)
-   text.textContent=ar&&p.message_ar||p.message;text.style.whiteSpace='pre-line'
-   row.append(title,text);parent.append(row)
+   window.icl22.rich(text,ar&&p.message_ar||p.message);text.style.whiteSpace='pre-line'
+   row.append(title,text)
+   if(p.photo&&window.icl22.images[p.photo]){
+    const photo=new Image();photo.alt='';photo.src=window.icl22.images[p.photo];row.append(photo)
+   }
+   const event=window.icl22.limits.find(x=>x.id===p.id)
+   if(event){
+    const d=document.createElement('details'),label=document.createElement('summary')
+    label.textContent=(ar?'المقاعد المتاحة · ':'RSVP · seats left ')+event.left
+    d.append(label);if(event.left>0)d.append(window.icl22.form('rsvp',ar,p.id));row.append(d)
+   }
+   parent.append(row)
   }
   for(const [topic,en,arabic] of [['general','Announcement','إعلان'],['taraweeh','Taraweeh','التراويح'],['eid','Eid','العيد']]){
    if(season&&topic==='general')continue

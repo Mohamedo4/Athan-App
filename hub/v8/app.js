@@ -30386,7 +30386,7 @@ function Footer19({ar,go}){
  const [offer,setOffer]=u.useState(window.install19)
  u.useEffect(()=>{const update=()=>setOffer(window.install19);window.addEventListener('installready19',update);return()=>window.removeEventListener('installready19',update)},[])
  return E('footer',{className:'shell footer19'},
- E('div',null,E('strong',null,tr('Islamic Center of Lumberton','المركز الإسلامي في لومبرتون')),E('a',{href:'https://maps.google.com/?q=104+S+Chestnut+St+Lumberton+NC',target:'_blank',rel:'noopener'},'104 South Chestnut Street, Lumberton, NC'),E('a',{href:'tel:+19108023212',dir:'ltr'},'(910) 802-3212'),E('a',{href:'mailto:islamiclumberton@gmail.com'},'islamiclumberton@gmail.com')),
+ E('div',null,E('strong',null,tr('Islamic Center of Lumberton','المركز الإسلامي في لومبرتون')),E('a',{href:'https://maps.google.com/?q=104+S+Chestnut+St+Lumberton+NC',target:'_blank',rel:'noopener'},'104 South Chestnut Street, Lumberton, NC'),E('a',{href:('tel:'+(window.icl22.settings.site?.phone||`+19108023212`)),dir:'ltr'},(''+(window.icl22.settings.site?.phone||`(910) 802-3212`))),E('a',{href:('mailto:'+(window.icl22.settings.site?.email||`islamiclumberton@gmail.com`))},(''+(window.icl22.settings.site?.email||`islamiclumberton@gmail.com`)))),
  E('div',null,E('strong',null,tr('Visit & connect','تواصل معنا')),
  ...[['Contact','Contact us','اتصل بنا'],['School registration','Weekend school','مدرسة نهاية الأسبوع'],['Ask the Sheikh','Ask the Sheikh','اسأل الشيخ']].map(([k,en,arabic])=>E('button',{key:k,onClick:()=>go(k)},tr(en,arabic)))),
  E('div',null,E('strong',null,tr('Quick links','روابط سريعة')),
@@ -30425,7 +30425,17 @@ function Board16({ar}){
  u.useEffect(()=>window.notice16(host.current,ar),[ar])
  return uiEl('div',{ref:host})
 }
+function Box22({ar,category='contact'}){
+ const ref=u.useRef(null)
+ u.useLayoutEffect(()=>{
+ const d=document.createElement('details'),label=document.createElement('summary')
+ label.textContent=ar?'تواصل مع المركز':'Contact the center';d.className='in22';d.open=category!=='contact'
+ d.append(label,window.icl22.form(category,ar));ref.current.replaceChildren(d)
+ },[ar,category])
+ return uiEl('div',{ref,className:'shell'})
+}
 function toolPage(name,ar,dark,back,go){
+ if(window.icl22.settings.site?.inbox==='On'&&['Suggestions','Ask the Sheikh'].includes(name))return uiEl(Box22,{ar,category:name==='Suggestions'?'suggestion':'question'})
  if(name==='Quran')return uiEl(Quran16,{ar,dark,go})
  if(name==='Tasbeeh')return uiEl(Tasbih11,{ar});
 
@@ -30477,7 +30487,7 @@ go(hash==="#school"?"Weekend school":"Recreation Center");
  doc.documentElement.dataset.embedded='ready';
  frame.dataset.ready='true';
  };
- return uiEl('iframe',{key:id+ar,title:trL(name),className:'iclTool',src:'center.html?v=20&tool='+id,allow:'geolocation; accelerometer; gyroscope; magnetometer',onLoad:showTool,ref:frame=>{
+ return uiEl('iframe',{key:id+ar,title:trL(name),className:'iclTool',src:'center.html?v=22&tool='+id,allow:'geolocation; accelerometer; gyroscope; magnetometer',onLoad:showTool,ref:frame=>{
  if(frame?.contentDocument?.documentElement?.dataset.embedded==='ready')frame.contentDocument.documentElement.classList.toggle('dark',dark);if(frame && !frame._iclReady){
   frame._iclReady=true;
   frame.addEventListener('icl-ready',showTool)
@@ -30496,7 +30506,7 @@ function Info20({ar,go,time,count}){
  return el('div',{className:'info20'},el('div',{className:'shell'},
   el('a',{href:'https://maps.google.com/?q=104+S+Chestnut+St+Lumberton+NC',target:'_blank',rel:'noopener'},tr('Lumberton, NC','لومبرتون')),
   el('span',null,date),time.time>0&&el('button',{onClick:()=>go('Prayer times')},ar?trL(time.prayer)+' · '+trL(time.kind):time.prayer+' '+time.kind,el('b',{dir:'ltr'},count)),
-  el('a',{href:'tel:+19108023212',dir:'ltr'},'(910) 802-3212'),
+  el('a',{href:('tel:'+(window.icl22.settings.site?.phone||`+19108023212`)),dir:'ltr'},(''+(window.icl22.settings.site?.phone||`(910) 802-3212`))),
   el('a',{href:'https://www.facebook.com/IslamicCenterofLumberton',target:'_blank',rel:'noopener'},'Facebook'),
   el('a',{href:'https://wa.me/19108023212',target:'_blank',rel:'noopener'},'WhatsApp')))
 }
@@ -30522,12 +30532,12 @@ function Hero20({ar,go,A,i,n,r,t,sky}){
  },[src,n,t])
  return el('section',{ref:wrap,className:'hero mast20 '+(n&&!t?'moving20':''),style:sky},
   el('div',{className:'arch visual20','aria-hidden':true},
-   el('div',{className:'window'},oV.map((src,j)=>el('img',{key:src,src,alt:'',className:j===A?'show':'',fetchPriority:j===A?'high':'low'}))),
+   el('div',{className:'window'},oV.map((src,j)=>el('img',{key:src,src:window.icl22.images[j]||src,alt:'',className:j===A?'show':'',fetchPriority:j===A?'high':'low'}))),
    src&&!t&&el('video',{ref:clip,src,muted:true,playsInline:true,loop:true,preload:'none',onPlaying:()=>setPlaying(true),onError:()=>{setSrc('');setPlaying(false)},style:{opacity:playing?1:0}})),
   el('div',{className:'welcome20'},
    el('div',{className:'script20',dir:'rtl',lang:'ar'},'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'),
    el('h1',null,tr('Islamic Center','المركز الإسلامي'),el('em',null,tr('of Lumberton','في لومبرتون'))),
-   el('p',null,tr('A place to pray, learn and gather in Lumberton, North Carolina.','مكان للصلاة والتعلّم واللقاء في لومبرتون، كارولاينا الشمالية.')),
+   el('p',null,(ar?window.icl22.settings.site?.arabic:window.icl22.settings.site?.intro)||tr('A place to pray, learn and gather in Lumberton, North Carolina.','مكان للصلاة والتعلّم واللقاء في لومبرتون، كارولاينا الشمالية.')),
    el('div',{className:'actions20'},el('button',{onClick:()=>go('Prayer times')},tr('Prayer times','مواقيت الصلاة')),el('button',{onClick:()=>document.getElementById('explore20').scrollIntoView({behavior:t?'instant':'smooth'})},tr('Explore the center','اكتشف المركز')))),
   el('div',{className:'slideshow'},!playing&&oV.map((src,j)=>el('button',{key:j,'aria-label':tr('Photo ','صورة ')+(j+1),'aria-pressed':j===A,onClick:()=>{r(false);i(j)}})),
    !t&&el('button',{'aria-label':n?tr('Pause slideshow','إيقاف الصور'):tr('Play slideshow','تشغيل الصور'),onClick:()=>r(!n)},n?'Ⅱ':'▶')),
@@ -30563,6 +30573,8 @@ function Center20({ar,go}){
 }
 
 function k7() {
+      const [update22,tick22]=u.useState(0);
+      u.useEffect(()=>{const fn=()=>tick22(x=>x+1);window.addEventListener('icl-settings22',fn);return()=>window.removeEventListener('icl-settings22',fn)},[]);
  const [scrolled20,setScroll20]=u.useState(false)
  u.useLayoutEffect(()=>{const f=()=>setScroll20(scrollY>34);f();window.addEventListener('scroll',f,{passive:true});return()=>window.removeEventListener('scroll',f)},[])
  
@@ -30775,7 +30787,9 @@ function k7() {
           };
         }, [fa, t]));
       window.goto19=ra;
+      u.useEffect(()=>{window.icl22.hit(Ta==='Home'?'Home':/school/i.test(Ta)?'School':/Quran|Mushaf|Memoriz/i.test(Ta)?'Quran':/prayer|timetable/i.test(Ta)?'Prayers':/Community|events|services/i.test(Ta)?'Community':/Tools|Qibla|Tasbih|Adhkar/i.test(Ta)?'Tools':'Other')},[fa.id]);
       function ra(Q) {
+        if(Q==="Prayer times"&&Ta==="Home")window.icl22.hit("Prayers");
         if(Q==="Masjid display")return window.iclDisplay();
         if(['Education','Services'].includes(Q)){
          if(Ta!=='Home')ra('Home')
@@ -30877,7 +30891,7 @@ function k7() {
           "div",
           { className: "ann" },
           [
-            ["Friday khutbah", "Every Friday \xB7 1:00 PM", "Events"],
+            ["Friday khutbah", (rtlMode?'الجمعة · ':'Friday · ')+window.icl22.nextFriday(), "Events"],
             ["Weekend school", "Saturday & Sunday", "Weekend school"],
             ["Recreation Center", "Between Maghrib and Isha", "Recreation Center"],
           ].map(([Q, N, P], Ma) =>
@@ -30999,7 +31013,7 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
               ),
             ),
             uiEl("button",{className:"tvLaunch",onClick:()=>window.iclDisplay()},rtlMode?"شاشة المسجد":"Masjid display"),
-            u.useMemo(()=>monthView(c,h,monthOpen,setMonthOpen,t,twelve,setTwelve),[c,monthOpen,t,arabicLang,twelve]),
+            u.useMemo(()=>monthView(c,h,monthOpen,setMonthOpen,t,twelve,setTwelve),[c,monthOpen,t,arabicLang,twelve,update22]),
           ),
           uiEl('div',{className:'shell notice19'},uiEl(Board16,{ar:rtlMode})),
           uiEl(Resume19,{ar:rtlMode,go:ra}),
@@ -31026,7 +31040,7 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
             uiEl('div',{className:'iclQuick'},uiEl('a',{href:'https://givebutter.com/NfHi5l',rel:'noopener',target:'_blank'},rtlMode?'تبرع للمسجد':'Donate to the masjid'),uiEl('button',{onClick:()=>ra('Services')},rtlMode?'خدمات المركز':'Center services')),
           ),
           uiEl(Center20,{ar:rtlMode,go:ra}),
-          uiEl(Footer19,{ar:rtlMode,go:ra}),
+          window.icl22.settings.site?.inbox==='On'&&uiEl(Box22,{ar:rtlMode}),uiEl(Footer19,{ar:rtlMode,go:ra}),
         ),
         NA =
           k &&
@@ -31278,7 +31292,7 @@ Events: uiEl(
             [
               [
                 "Friday khutbah",
-                "Every Friday at 1:00 PM",
+                (rtlMode?'الجمعة · ':'Friday · ')+window.icl22.nextFriday(),
                 "Join the congregation for the sermon and Jumuah prayer.",
               ],
               [
@@ -31624,15 +31638,15 @@ Events: uiEl(
             uiEl("p", null, "104 South Chestnut Street, Lumberton, NC"),
             uiEl(
               "a",
-              { className: "item", href: "tel:+19108023212" },
+              { className: "item", href: ('tel:'+(window.icl22.settings.site?.phone||`+19108023212`)) },
               uiEl(K6, null),
-              "(910) 802-3212",
+              (''+(window.icl22.settings.site?.phone||`(910) 802-3212`)),
             ),
             uiEl(
               "a",
-              { className: "item", href: "mailto:islamiclumberton@gmail.com" },
+              { className: "item", href: ('mailto:'+(window.icl22.settings.site?.email||`islamiclumberton@gmail.com`)) },
               uiEl(ep, null),
-              "islamiclumberton@gmail.com",
+              (''+(window.icl22.settings.site?.email||`islamiclumberton@gmail.com`)),
             ),
           ),
         };
@@ -31642,7 +31656,7 @@ Events: uiEl(
         uiEl(
           "div",
           {
-            style: { "--zoom": tt, "--readingPx": V.size + "px" },
+            'data-color':window.icl22.settings.site?.accent,style: { "--zoom": tt, "--readingPx": V.size + "px" },
             className:
               "root " +
               (a ? "night " : "") +
