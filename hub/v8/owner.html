@@ -17,18 +17,73 @@ button:hover{background:#033e33}
 input:focus,textarea:focus,select:focus{outline:3px solid #e1b669}
 details{padding:14px 18px;background:#edf3e9;border-radius:16px;margin-block:16px}summary{cursor:pointer;font-weight:600}
 @media(prefers-color-scheme:dark){html{background:#061b18;color-scheme:dark}body,main{color:#fff9eb}main,input,textarea,select{background:#102f28}main>small:first-child{color:#f5ce82}article,details{background:#184439}}
+[hidden]{display:none!important}
+html{background:#f4f5ee;min-height:100%;color-scheme:light}
+body{max-width:1100px;margin:0 auto;background:none;color:#143b32;padding:clamp(12px,3vw,36px);font:15px/1.55 system-ui}
+main{color:inherit;background:none;border:0;padding:0;box-shadow:none}
+main:has(#login:not([hidden])){max-width:460px;padding:32px;margin:9vh auto;background:#fff;border:1px solid #d7e4db;border-top:5px solid #bb9143;box-shadow:0 14px 42px #173e3110}
+main>small:first-child{color:#856323;font-weight:700}
+h1{margin:.1em 0 .6em}h2{font-size:26px;font-weight:500;margin:0 0 10px}
+section{position:relative}
+section #logout{position:absolute;right:0;top:-83px}
+nav,.row,.entry{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{padding:8px;background:#073e35;border-radius:19px}
+nav button,.row button,.entry button,#logout{width:auto;min-height:40px;padding:9px 16px;margin:0;border-radius:12px}
+nav button{border:none;background:transparent;color:white;flex:1}
+nav button[aria-pressed=true]{background:#ffe0a0;color:#103b30}
+#connection{padding:16px 5px;font-weight:600;font-size:14px}
+.pair,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.metrics>div,.box{border:1px solid #dce3d9;background:#fffefa;border-radius:18px;padding:clamp(14px,2vw,24px);box-shadow:0 4px 15px #09362a04}
+.metrics strong{display:block;font:40px/1.35 Georgia;color:#075443}
+.box{margin-bottom:16px}.metrics{margin-bottom:16px}
+.row{justify-content:space-between}.muted,.metrics span{color:#536c62}
+.entry{border-top:1px solid #dee6dc;padding:16px 0;overflow-wrap:anywhere}
+.entry>div{flex:1;min-width:150px}.entry strong,.entry span,#preview strong{display:block}
+.entry small{color:#946119}.entry strong{font-size:18px}
+.soft,#logout{background:#edf3ec;color:#164637;border:1px solid #a8c4b5}
+.soft:hover,#logout:hover{background:#d3e7d9}
+#chart{display:flex;gap:5px;align-items:end;height:134px;border-bottom:1px solid #a7c3b4;background:repeating-linear-gradient(0deg,#1647370a 0 1px,transparent 1px 25%)}
+#chart i{flex:1;background:#167562;border-radius:5px 5px 0 0}
+#chart i:last-child{background:#b58733}
+#preview,output{overflow-wrap:anywhere}output{font-weight:650}
+label{font-weight:600}input,select,textarea{font-weight:400;background:white;color:#143b32;min-width:0;max-width:100%}
+article,details{background:#eef4eb;color:#103f35}
+@media(max-width:680px){.metrics,nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}nav button{padding:8px 3px;font-size:14px}.pair{display:block}section #logout{position:static;margin-bottom:12px}.metrics strong{font-size:32px}#chart{gap:2px}}
+@media(prefers-color-scheme:dark){html{background:#061e1b;color-scheme:dark}body{color:#f7f5df}.box,.metrics>div,main:has(#login:not([hidden])){background:#10342c;border-color:#295148}main>small:first-child,.entry small,.metrics strong{color:#ffda8e}.muted,.metrics span{color:#c9dacf}details,article,input,textarea,select,.soft,#logout{background:#163f36;color:#fff9ed}.soft:hover,#logout:hover{background:#246351}#chart i{background:#5bba9d}.entry{border-color:#416658}}
 </style>
 <main><small>ISLAMIC CENTER OF LUMBERTON</small><h1>Owner sign-in</h1>
 <form id="login"><label>Email<input type="email" required autocomplete="username"></label><label>Password<input type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
 <p id="status" role="status"></p>
 <section hidden><button id="logout">Sign out</button>
-<details><summary>Public homepage notices</summary>
-<form id="board16"><label>Replace notice<select name="kind"><option value="general">Announcement</option><option value="taraweeh">Taraweeh</option><option value="eid">Eid</option></select></label>
-<label>English<textarea name="english" maxlength="360"></textarea></label>
-<label>Arabic<textarea lang="ar" dir="rtl" name="arabic" maxlength="360"></textarea></label>
-<label>Last visible day in Lumberton<input name="until_day" required type="date"></label>
-<p>Both fields empty removes the selected notice. This changes the website only. Do not include private information.</p>
-<button>Review homepage update</button><output role="status"></output></form></details>
+<nav aria-label="Administration">
+<button data-to="overview">Overview</button><button data-to="posts">Posts & events</button><button data-to="push">Push notifications</button><button data-to="history">Activity</button></nav>
+<small>For your privacy, sign-in lasts 15 minutes. Save drafts before leaving.</small><div id="connection" role="status"></div>
+<div id="overview" class="pane">
+<div class="metrics"></div>
+<div class="box"><div class="row"><h2>Daily page views</h2><button class="soft" id="refresh">Refresh</button></div>
+<p class="muted">Last 30 days in Lumberton · repeat visits count separately.</p><div id="chart"></div><div class="row muted"><span id="begin"></span><span>Today</span></div>
+<details><summary>View daily totals</summary><table><thead><tr><th>Date</th><th>Page views</th></tr></thead><tbody></tbody></table></details></div>
+<div class="box"><div class="row"><h2>Publishing schedule</h2><button id="new">New post</button></div><div id="schedule"></div></div></div>
+<div id="posts" class="pane" hidden>
+<div class="box"><div class="row"><h2 id="editing">New post</h2><button class="soft" id="clear">Start over</button></div>
+<form id="editor">
+<div class="pair"><label>Category<select name="kind"><option>Notice</option><option>Event</option><option>School</option><option>Ramadan &amp; Eid</option></select></label>
+<label>Show on<select name="target"><option>Homepage</option><option>TV</option><option>Both</option></select></label></div>
+<p class="muted">TV shows the title and event time only. Prayer prompts take priority.</p><label>Title<input name="title" maxlength="72" required dir="auto"></label>
+<label>Details<textarea name="message" rows="3" maxlength="420" required dir="auto"></textarea></label>
+<details id="translation"><summary>Add Arabic translation</summary><label>العنوان<input name="title_ar" maxlength="72" lang="ar" dir="rtl"></label><label>التفاصيل<textarea name="message_ar" maxlength="420" lang="ar" dir="rtl"></textarea></label></details>
+<p>All times use Lumberton local time (Eastern).</p>
+<label id="eventField" hidden>Event date and time<input type="datetime-local" name="event_at"></label>
+<div class="pair"><label>Publish from<input type="datetime-local" required name="starts"></label><label>Remove at<input type="datetime-local" required name="ends"></label></div>
+<article><small>PUBLIC PREVIEW</small><div id="preview" dir="auto"></div></article>
+<p class="muted">Publish only information intended for everyone. Phone alerts are sent separately.</p>
+<div class="pair"><button class="soft" value="draft">Save private draft</button><button value="published">Review & publish</button></div>
+</form><output id="feedback" role="status"></output></div>
+<div class="box"><h2>All posts</h2><select aria-label="Filter posts" id="filter"><option>All</option><option>Live</option><option>Scheduled</option><option>Draft</option><option>Expired</option><option>Archived</option></select><div id="list"></div></div>
+</div>
+<div id="history" class="box pane" hidden><h2>Post activity</h2><p>Latest 75 post changes. Push delivery is tracked separately in OneSignal.</p><div id="changes"></div></div>
+<div id="push" class="box pane" hidden><h2>Push notifications</h2>
 <form id="composer">
 <label>Send to subscribers of<select id="topic"><option value="community">Masjid announcements</option><option value="school">Weekend school</option><option value="season">Ramadan &amp; Eid</option><option value="urgent">Emergency announcements</option></select></label>
 <label>Title<input type="text" id="title" maxlength="60" dir="auto" required></label>
@@ -36,7 +91,14 @@ details{padding:14px 18px;background:#edf3e9;border-radius:16px;margin-block:16p
 <article><small>NOTIFICATION PREVIEW</small><p dir="auto"><strong id="heading"></strong></p><p id="body" dir="auto"></p></article>
 <p>Only people subscribed to this category receive this message. Delivery may be delayed. Use additional channels for emergencies.</p>
 <button id="send">Review and send</button><p role="status" id="result"></p></form>
-<details><summary>Page views · Last 30 days</summary><table><thead><tr><th>Lumberton date</th><th>Page views</th></tr></thead><tbody></tbody></table></details></section></main>
+<details><summary>Legacy homepage notices · separate from new posts</summary>
+<form id="board16"><label>Replace notice<select name="kind"><option value="general">Announcement</option><option value="taraweeh">Taraweeh</option><option value="eid">Eid</option></select></label>
+<label>English<textarea name="english" maxlength="360"></textarea></label>
+<label>Arabic<textarea lang="ar" dir="rtl" name="arabic" maxlength="360"></textarea></label>
+<label>Last visible day in Lumberton<input name="until_day" required type="date"></label>
+<p>Both fields empty removes the selected notice. This changes the website only. Do not include private information.</p>
+<button>Review homepage update</button><output role="status"></output></form></details>
+</div></section></main>
 <script>
 const q=s=>document.querySelector(s)
 let logout=null
@@ -53,10 +115,126 @@ q('#login').onsubmit=async e=>{
  logout=()=>post('/auth/v1/logout?scope=local',{},access_token)
  const response=await post('/rest/v1/rpc/icl_report',{},access_token)
  if(!response.ok)throw Error()
- const rows=await response.json()
- q('h1').textContent='Send an announcement';q('#status').textContent=''
+ let rows=await response.json()
+ q('h1').textContent='Center dashboard';q('#status').textContent=''
  f.hidden=true;q('section').hidden=false
- for(const r of rows){const tr=q('tbody').insertRow();tr.insertCell().textContent=r.day;tr.insertCell().textContent=r.total}
+ const form21=q('#editor'),fields=form21.elements
+ let posts=[],editID=null,rev=0,ready=false,busy=false,visible='overview'
+ const rpc=async(name,body={})=>{
+  const r=await post('/rest/v1/rpc/'+name,body,access_token)
+  if(!r.ok){
+   const code=(await r.json().catch(()=>({}))).code
+   throw Error(r.status===401?'Session expired. Sign in again.':code==='40001'||code==='23505'?'This post changed. Refresh Overview and reopen it before saving.':code==='PGRST202'||r.status===404?'Run Lumberton-Backend-21.sql in your existing Supabase project, then refresh.':r.status===403?'Owner access required.':'Check the post fields, time range and database setup.')
+  }
+  return r.json()
+ }
+ const make=(tag,value,cls)=>{const e=document.createElement(tag);e.textContent=value??'';if(cls)e.className=cls;return e}
+ const timeZone='America/New_York'
+ function local(v){
+  if(!v)return ''
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(v))
+  const p=Object.fromEntries(parts.map(x=>[x.type,x.value]))
+  return p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute
+ }
+ const stamp=v=>new Date(v).toLocaleString('en-US',{timeZone,dateStyle:'medium',timeStyle:'short'})
+ const status=p=>p.state==='draft'?'Draft':p.state==='archived'?'Archived':Date.parse(p.ends)<=Date.now()?'Expired':Date.parse(p.starts)>Date.now()?'Scheduled':'Live'
+ function tab(id){
+  visible=id
+  document.querySelectorAll('.pane').forEach(e=>e.hidden=e.id!==id)
+  document.querySelectorAll('[data-to]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.to===id))
+  window.scrollTo(0,0)
+ }
+ document.querySelectorAll('[data-to]').forEach(e=>e.onclick=()=>tab(e.dataset.to))
+ function preview(){
+  const d=Object.fromEntries(new FormData(form21))
+  q('#eventField').hidden=d.kind!=='Event';fields.event_at.required=d.kind==='Event'
+  const box=q('#preview');box.replaceChildren()
+  for(const [tag,text] of [['strong',d.title||'Post title'],['p',d.message],['p',d.kind==='Event'?d.event_at.replace('T',' '):''],['strong',d.title_ar],['p',d.message_ar]]){
+   if(text){const v=make(tag,text);v.dir='auto';box.append(v)}
+  }
+ }
+ form21.oninput=preview
+ function edit(p){
+  form21.reset()
+  editID=p?.id||crypto.randomUUID();rev=p?.revision||0
+  q('#feedback').textContent=''
+  q('#editing').textContent=p?'Edit post':'New post'
+  fields.starts.value=local(Date.now());fields.ends.value=local(Date.now()+7*86400000)
+  if(p)for(const key of ['title','message','title_ar','message_ar','kind','target','starts','ends','event_at'])
+   fields[key].value=['starts','ends','event_at'].includes(key)?local(p[key]):p[key]
+  q('#translation').open=!!(p?.title_ar||p?.message_ar)
+  preview()
+ }
+ q('#clear').onclick=q('#new').onclick=()=>{if(!busy){edit();tab('posts')}}
+ const action=(label,handler)=>{const b=make('button',label,'soft');b.onclick=handler;return b}
+ function render(){
+  const today=local(Date.now()).slice(0,10),daily=[]
+  for(let j=29;j>=0;j--){
+   const date=new Date(Date.parse(today+'T12:00:00Z')-j*86400000).toISOString().slice(0,10)
+   daily.push({date,value:Number(rows.find(r=>r.day===date)?.total||0)})
+  }
+  const metrics=q('.metrics');metrics.replaceChildren()
+  for(const [name,value] of [['Views today',daily.at(-1).value],['30-day views',daily.reduce((s,v)=>s+v.value,0)],['Live posts',ready?posts.filter(p=>status(p)==='Live').length:'—'],['Scheduled',ready?posts.filter(p=>status(p)==='Scheduled').length:'—']]){
+   const cell=make('div');cell.append(make('span',name),make('strong',value));metrics.append(cell)
+  }
+  q('tbody').replaceChildren();q('#chart').replaceChildren();q('#begin').textContent=daily[0].date
+  const max=Math.max(1,...daily.map(x=>x.value))
+  for(const {date,value} of daily){
+   const bar=make('i');bar.style.height=Math.max(2,value/max*100)+'%';bar.title=date+' · '+value+' views';q('#chart').append(bar)
+   const tr=q('tbody').insertRow(0);tr.insertCell().textContent=date;tr.insertCell().textContent=value
+  }
+  for(const id of ['list','schedule']){
+   const box=q('#'+id);box.replaceChildren()
+   const matches=posts.filter(p=>id==='schedule'?['Live','Scheduled'].includes(status(p)):q('#filter').value==='All'||status(p)===q('#filter').value)
+   if(id==='schedule')matches.sort((a,b)=>Date.parse(a.starts)-Date.parse(b.starts))
+   for(const p of matches){
+    const line=make('div',null,'entry'),left=make('div')
+    left.append(make('small',status(p)+' · '+p.target),make('strong',p.title),make('span',stamp(p.starts)+' – '+stamp(p.ends),'muted'))
+    line.append(left,action('Edit',()=>{if(!busy){edit(p);tab('posts')}}))
+    if(id==='list'&&status(p)!=='Archived')line.append(action('Archive',()=>savePost({id:p.id,revision:p.revision,state:'archived'},'Archive “'+p.title+'” and remove it from public view?')))
+    box.append(line)
+   }
+   if(!matches.length)box.append(make('p',ready?'No posts in this view.':'Connect the publishing database to manage posts.','muted'))
+  }
+ }
+ async function refresh(){
+  try{
+   const data=await rpc('icl_console21')
+   posts=data.posts;ready=true
+   q('#changes').replaceChildren(...data.history.map(h=>make('p',stamp(h.at_time)+' · '+h.action+' · '+h.title)))
+   if(!data.history.length)q('#changes').textContent='No changes yet.'
+   q('#connection').textContent='Owner verified · Publishing connected'
+  }catch(e){ready=false;q('#connection').textContent='Publishing unavailable. '+e.message}
+  render()
+ }
+ q('#filter').onchange=render
+ q('#refresh').onclick=async()=>{try{rows=await rpc('icl_report');await refresh()}catch(e){q('#connection').textContent=e.message}}
+ async function savePost(doc,question){
+  if(busy)return
+  if(!ready){await refresh();if(!ready)return}
+  if(question&&!confirm(question))return
+  busy=true
+  for(const el of form21.elements)el.disabled=true
+  const feedback=q('#feedback')
+  feedback.textContent='Saving…'
+  try{
+   const revision=await rpc('icl_save21',{doc})
+   if(doc.id===editID)rev=revision
+   await refresh()
+   if(doc.state==='archived'&&doc.id===editID)edit()
+   feedback.textContent=doc.state==='archived'?'Archived.':doc.state==='draft'?'Saved privately.':'Publishing saved. Public screens refresh within a minute when online.'
+   if(doc.state!=='archived')q('#editing').textContent='Edit post'
+  }catch(e){feedback.textContent=e.message+' Check Overview before retrying.'}
+  finally{busy=false;for(const el of form21.elements)el.disabled=false}
+ }
+ form21.onsubmit=e=>{
+  e.preventDefault()
+  const doc={...Object.fromEntries(new FormData(form21)),id:editID,revision:rev,state:e.submitter?.value||'draft'}
+  const current=posts.find(p=>p.id===doc.id)
+  if(doc.ends<=doc.starts||doc.kind==='Event'&&(doc.event_at<doc.starts||doc.event_at>=doc.ends)||doc.state==='published'&&doc.ends<=local(Date.now())){q('#feedback').textContent='Choose a valid display range. The event must be within it and published posts must end in the future.';return}
+  savePost(doc,doc.state==='published'?'Publish “'+doc.title+'” to '+doc.target+' from '+doc.starts.replace('T',' ')+' Eastern?':current?.state==='published'?'Return to a private draft and remove from public view?':'')
+ }
+ edit();tab('overview');render();refresh()
  const board=q('#board16')
  board.onsubmit=async ev=>{
   ev.preventDefault()

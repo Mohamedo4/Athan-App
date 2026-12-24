@@ -43,6 +43,8 @@ function tick(){
  else if(iq&&elapsed<quiet*60)cue=t('Prayer in progress','الصلاة قائمة')
  else if(iq&&elapsed<quiet*60+180)cue=['سُبْحَانَ اللَّهِ','الْحَمْدُ لِلَّهِ','اللَّهُ أَكْبَرُ'][Math.floor(elapsed/12)%3]
  tv.classList.toggle('quiet',!jum&&iq&&elapsed>=30&&elapsed<quiet*60)
+ const bulletin=window.screen21?.(ar)
+ if(bulletin&&!jum&&elapsed>=30&&(!iq||elapsed>=quiet*60+180))cue=bulletin
  put('#tvCue',cue)
  put('#tvNext',jum?t('Jumu’ah','الجمعة'):next?(key(next.time*1000)!==today?t('Tomorrow · ','غدًا · '):'')+name(next.prayer)+' · '+(next.kind==='iqamah'?t('Iqamah in','الإقامة بعد'):t('Athan in','الأذان بعد')):t('Schedule unavailable','المواقيت غير متاحة'))
  put('#tvCount',jum?'1:00 PM':next?countdown:'—')
