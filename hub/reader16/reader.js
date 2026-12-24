@@ -66,7 +66,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
  const t=(en,arabic)=>ar?arabic:en
  let cleanup=()=>{},dead=false,version=0,active,scrollTimer,marks=get('marks',[]),last=get('last',0),completed=get('done',[])
  let size=get('size',30),space=get('space',2),theme=get('theme',dark?'night':'paper'),translated=get('en',false),taj=get('taj',false),speaker=get('speaker',0)
- const audio=node('audio'),ahead=node('audio'),body=node('div',undefined,'rBody'),message=node('p','','rStatus')
+ let audio=node('audio'),ahead=node('audio'),body=node('div',undefined,'rBody'),message=node('p','','rStatus')
  audio.controls=true;audio.preload='none';ahead.preload='auto';message.setAttribute('role','status')
  const say=v=>message.textContent=v
  host.dataset.script=get('script','new')
@@ -78,9 +78,9 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
  credit.prepend(offline,' · ')
  host.replaceChildren(message,body,credit)
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=17',{scope:'./',updateViaCache:'none'}).then(async reg=>{
+  navigator.serviceWorker.register('./sw.js?v=19',{scope:'./',updateViaCache:'none'}).then(async reg=>{
    await navigator.serviceWorker.ready
-   const ok=await caches.has('lumberton-reader-17')
+   const ok=await caches.has('lumberton-reader-19')
    offline.textContent=ok?t('Arabic text saved offline','النص العربي محفوظ دون اتصال'):t('Online text','النص متاح عبر الإنترنت')
   }).catch(()=>offline.textContent=t('Offline save unavailable','تعذّر الحفظ'))
  }else offline.textContent=t('Internet required','يلزم الاتصال')
@@ -101,15 +101,52 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
  }catch{}
  const title=t('The Quran','القرآن الكريم')
  const bookTitle=t('Mushaf','المصحف'),readTitle=t('Reading','القراءة'),planTitle=t('Ramadan plan','خطة رمضان')
+ let panelOpen=false,loopVerse=false
+ const pad18=k=>String(k).padStart(3,'0')
+ const verseURL=i=>'https://everyayah.com/data/'+voice[speaker][0]+'/'+pad18(all[i].n)+pad18(all[i].a)+'.mp3'
  let mode='choice',pos=last,zoom=1
  const reset=()=>{cleanup();host.dataset.theme=theme;cleanup=()=>{};version++;clearTimeout(scrollTimer);stop();say('');body.replaceChildren()}
  const focus=()=>{body.tabIndex=-1;body.focus({preventScroll:true});if(host.getBoundingClientRect().top<0)host.scrollIntoView({block:'start',behavior:'instant'})}
+ function minimize19(){
+  const i=active??pos
+  const track=audio
+  if(!track.src)track.src=verseURL(i)
+  track.onpause=track.onplay=track.onended=track.onplaying=track.onerror=null
+  audio=node('audio')
+  const mini=node('aside',undefined,'mini19'),resume=button('',()=>{window.resume19=true;window.goto19('Quran')}),play=button('',()=>{if(track.paused)start();else track.pause()}),close=button('×',()=>release(true))
+  mini.dir=ar?'rtl':'ltr';mini.setAttribute('aria-label',t('Quran audio','تلاوة القرآن'))
+  let index=i
+  function refresh(){
+   resume.textContent=label(index)
+   resume.title=t('Return to Mushaf','العودة للمصحف')
+   play.textContent=track.paused?'▶':'Ⅱ'
+   play.setAttribute('aria-label',track.paused?t('Play','تشغيل'):t('Pause','إيقاف مؤقت'))
+  }
+  function release(stopNow){
+   track.onplay=track.onpause=track.onended=track.onerror=null
+   if(stopNow){track.pause();track.removeAttribute('src');track.load()}
+   mini.remove();window.mini19=null
+   return {track,index}
+  }
+  function fail(){refresh();resume.textContent=t('Audio unavailable · Open Quran','تعذّر التشغيل · افتح القرآن')}
+  function start(){track.play().catch(fail)}
+  track.onplay=track.onpause=refresh;track.onerror=fail
+  track.onended=()=>{
+   if(!loopVerse&&all[index+1]?.n!==all[index].n){refresh();return}
+   if(!loopVerse)index++
+   remember(index);track.src=verseURL(index);refresh();start()
+  }
+  window.mini19=release;refresh();mini.append(play,resume,close)
+  close.setAttribute('aria-label',t('Stop recitation','إيقاف التلاوة'))
+  document.body.append(mini);remember(index);go('Home')
+ }
+
  function choice(){
-  reset();mode='choice'
+  reset();panelOpen=false;loopVerse=false;mode='choice'
   const intro=node('div',undefined,'rIntro')
   intro.append(node('div','۞','rSeal'),node('h2',title),node('p',t('Choose how you’d like to read.','اختر طريقة القراءة.')))
   const pair=node('div',undefined,'rPair')
-  for(const [key,text,sub,glyph] of [['read',readTitle,t('Adjust text, listen and explore tafsir','خصّص الخط واستمع واقرأ التفسير'),'آ'],['page',bookTitle,t('604 pages · swipe or turn the page','٦٠٤ صفحات · اسحب لتقليب الصفحات'),'۝']]){
+  for(const [key,text,sub,glyph] of [['read',readTitle,t('Adjust text, listen and explore tafsir','خصّص الخط واستمع واقرأ التفسير'),'آ'],['page',bookTitle,t('604 pages · read and listen','٦٠٤ صفحات · قراءة واستماع'),'۝']]){
    const b=button('',()=>open(key,pos),'rCard')
    b.append(node('span',glyph),node('strong',text),node('small',sub))
    pair.append(b)
@@ -147,9 +184,13 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   body.append(grid,button(t('Reset progress','تصفير التقدم'),()=>{if(confirm(t('Clear this plan?','مسح الخطة؟'))){completed=[];plan()}}),node('p',t('Taraweeh follows Isha. For confirmed local Taraweeh and Eid times, check with the office.','التراويح بعد العشاء. تواصل مع الإدارة لتأكيد مواعيد التراويح والعيد.')),button(t('Contact the center','اتصل بالمركز'),()=>go('Contact')))
   focus()
  }
- function open(key,i){
+ function open(key,i,autoPlay=false){
   if(!all[i])return
   reset();mode=key;pos=i;remember(i)
+  if(window.mini19)window.mini19(true)
+  if(window.transfer19){
+   audio=window.transfer19;window.transfer19=null;active=i;panelOpen=true
+  }
   const v=all[i],bar=node('div',undefined,'rBar'),nav=node('div',undefined,'rBar')
   const back=button(t('‹ Modes','الأنماط ›'),choice)
   const paper=pick(t('Appearance','المظهر'),[['paper',t('Light','نهاري')],['warm',t('Sepia','ورقي')],['night',t('Night','ليلي')]],theme,x=>{host.dataset.theme=x;if(key==='page')save('bookTheme',x);else{theme=x;save('theme',x)}})
@@ -158,11 +199,11 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   const sura=pick(t('Surah','السورة'),starts.map((x,j)=>[x,(j+1)+' · '+name(j+1)]),starts[v.n-1],x=>open(key,+x))
   const juz=jumpList(t('Juz','الجزء'),jz,jz[v.j-1]),page=jumpList(t('Page','صفحة'),pt,pt[v.p-1])
   nav.append(sura,juz,page);body.append(bar,nav)
-  if(key==='page'){host.dataset.theme=get('bookTheme','night');paper.value=host.dataset.theme;mushaf(v);return}
+  if(key==='page'){host.dataset.theme=get('bookTheme','night');paper.value=host.dataset.theme;mushaf(v,autoPlay);return}
   else read(v,(a)=>{page.value=pt[a.p-1];juz.value=jz[a.j-1]})
   focus()
  }
- function mushaf(v){
+ function mushaf(v,autoPlay){
   const token=version,modal=node('dialog',undefined,'desk17'),head=node('div',undefined,'top17'),foot=node('div',undefined,'bottom17')
   modal.setAttribute('aria-label',bookTitle)
   const stage=node('div',undefined,'stage17'),spread=node('div',undefined,'spread17'),meta=node('div',undefined,'meta17')
@@ -178,7 +219,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   const pages=button(dual?t('Single page','صفحة واحدة'):t('Two pages','صفحتان'),()=>{save('pair',!dual);zoom=1;open('page',pos)})
   pages.hidden=!wide.matches
   const style=fontPick(()=>requestAnimationFrame(fit))
-  const ayah=pick(t('Ayah','الآية'),[],pos,x=>open('page',+x))
+  const ayah=pick(t('Ayah','الآية'),[],pos,x=>advance(+x,panelOpen&&!audio.paused))
   const group=node('div',undefined,'jump17'),actions=node('div',undefined,'opts17')
   group.append(sura,ayah,juz,page);actions.append(pages,style,paper)
   back.textContent=t('‹ Exit','خروج ›')
@@ -191,11 +232,89 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   count.dir='ltr'
   const turn=node('div',undefined,'turn17');turn.dir='ltr';turn.append(next,count,prev)
   const scale=node('div',undefined,'scale17');scale.append(down,up)
-  foot.append(turn,flag,saved,reading,scale)
+  const strip=node('div',undefined,'strip18'),controls=node('div',undefined,'controls18')
+  const listen=button(t('Listen','استماع'),()=>{if(!panelOpen){panelOpen=true;showPlayer();playHere(pos)}else{clearVoice();panelOpen=false;showPlayer()}},'listen18')
+  const reciter=pick(t('Reciter','القارئ'),voice.map(([code,en,arabic],j)=>[j,ar?arabic:en]),speaker,x=>{
+   const resume=!audio.paused
+   clearVoice();speaker=+x;save('speaker',speaker)
+   if(resume)playHere(pos)
+  })
+  const togglePlay=button('',()=>{if(audio.paused)playHere(pos);else audio.pause()},'play18')
+  const before=button('‹',()=>advance(pos-1,!audio.paused)),after=button('›',()=>advance(pos+1,!audio.paused))
+  tip(before,t('Previous ayah','الآية السابقة'));tip(after,t('Next ayah','الآية التالية'))
+  const repeat=button('↻',()=>{loopVerse=!loopVerse;syncPlayer()},'repeat18')
+  tip(repeat,t('Repeat this ayah','تكرار الآية'))
+  const transport=node('div',undefined,'transport18');transport.dir='ltr'
+  transport.append(before,togglePlay,after)
+  const now=node('span','','now18'),note=node('span','','note18')
+  note.setAttribute('role','status')
+  controls.append(reciter,transport,repeat,now,note)
+  strip.append(meta,controls)
+  let ticket=0
+  function syncPlayer(){
+   const paused=audio.paused
+   togglePlay.textContent=paused?'▶':'Ⅱ'
+   tip(togglePlay,paused?t('Play','تشغيل'):t('Pause','إيقاف مؤقت'))
+   repeat.setAttribute('aria-pressed',String(loopVerse))
+   before.disabled=pos<=0;after.disabled=pos>=all.length-1
+   const a=all[pos]
+   now.textContent=a.n+':'+a.a;now.dir='ltr'
+   spread.classList.toggle('reciting18',!paused)
+  }
+  function showPlayer(){
+   listen.textContent=panelOpen?t('× Close audio','× إغلاق الصوت'):t('▶ Listen','▶ استماع')
+   listen.setAttribute('aria-expanded',String(panelOpen))
+   meta.hidden=panelOpen;controls.hidden=!panelOpen
+   syncPlayer()
+  }
+  function clearVoice(){ticket++;stop();note.textContent='';syncPlayer()}
+  function failure(){
+   if(!dead&&version===token&&audio.hasAttribute('src')){
+    note.textContent=t('Could not play. Check internet or try another reciter.','تعذّر التشغيل. تحقق من الاتصال أو غيّر القارئ.')
+    syncPlayer()
+   }
+  }
+  function playHere(i){
+   const request=++ticket
+   note.textContent=''
+   select(i)
+   if(active!==i||audio.error||audio.ended){active=i;audio.src=verseURL(i)}
+   audio.play().catch(e=>{
+    if(request!==ticket||dead||version!==token||e.name==='AbortError')return
+    if(e.name==='NotAllowedError'){note.textContent=t('Press Play to continue.','اضغط تشغيل للمتابعة.');syncPlayer()}
+    else failure()
+   })
+   syncPlayer()
+  }
+  function advance(i,play){
+   if(!all[i])return
+   const p=all[i].p
+   if(p<first||p>lastPage){zoom=1;open('page',i,play);return}
+   if(play)playHere(i)
+   else{clearVoice();select(i);syncPlayer()}
+  }
+  audio.onplay=audio.onpause=()=>{if(version===token)syncPlayer()}
+  audio.onplaying=()=>{
+   if(version!==token||active==null)return
+   note.textContent='';syncPlayer()
+   if(all[active+1]?.n===all[active].n)ahead.src=verseURL(active+1)
+  }
+  audio.onerror=failure
+  audio.onended=()=>{
+   if(dead||version!==token||active==null)return
+   if(loopVerse)playHere(active)
+   else if(all[active+1]?.n===all[active].n)advance(active+1,true)
+   else{syncPlayer();note.textContent=t('End of surah','نهاية السورة')}
+  }
+  showPlayer()
+  const mini=button(t('Minimize','تصغير'),minimize19,'min19')
+  controls.append(mini)
+  foot.append(turn,listen,flag,saved,reading,scale)
+
   const guide=node('span',t('Tap a verse number to bookmark it','اضغط رقم الآية لحفظها'))
   const source=node('a','Tanzil');source.href='https://tanzil.net/';source.target='_blank';source.rel='noopener'
   meta.append(info,status,guide,source)
-  stage.append(spread);modal.append(head,stage,meta,foot)
+  stage.append(spread);modal.append(head,stage,strip,foot)
   body.replaceChildren(modal);modal.showModal()
   const rows=[],bits=[],markers=[]
   function select(i,highlight=true){
@@ -215,10 +334,10 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   }
   function toggle(i){
    marks=marks.includes(i)?marks.filter(x=>x!==i):[i,...marks]
-   const ok=put('marks',marks);select(i)
+   const ok=put('marks',marks);if(!panelOpen||audio.paused){if(panelOpen&&pos!==i)clearVoice();select(i);syncPlayer()}else select(pos)
    status.textContent=!ok?t('Session only','لهذه الجلسة فقط'):marks.includes(i)?t('Bookmark saved','تم الحفظ'):t('Bookmark removed','تم الحذف')
-   guide.hidden=true;clearTimeout(timer)
-   timer=setTimeout(()=>{status.textContent='';guide.hidden=false},2000)
+   if(panelOpen)note.textContent=status.textContent;guide.hidden=true;clearTimeout(timer)
+   timer=setTimeout(()=>{if(note.textContent===status.textContent)note.textContent='';status.textContent='';guide.hidden=false},2000)
   }
   let timer
   for(let p=first;p<=lastPage;p++){
@@ -236,7 +355,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
        if(ink.childNodes.length)ink.append(' ')
        part=end?button(num(all[i].a),()=>toggle(i),'num17'):node('span','','words17')
        if(end){tip(part,t('Toggle bookmark ','حفظ أو حذف ')+label(i));markers.push(part)}
-       else part.onclick=()=>select(i)
+       else part.onclick=()=>panelOpen?advance(i,!audio.paused):select(i)
        part.dataset.i=i;bits.push(part);ink.append(part)
       }
       if(!end)part.textContent+=(part.textContent?' ':'')+word
@@ -266,7 +385,9 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   stage.addEventListener('touchend',e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;start=null;if(Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(dy))arrows(dx>0?1:-1)},{passive:true})
   modal.onkeydown=e=>{e.stopPropagation();if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();arrows(e.key==='ArrowLeft'?1:-1)}}
   modal.oncancel=e=>{e.preventDefault();choice()}
-  cleanup=()=>{clearTimeout(timer);resize.disconnect();wide.removeEventListener('change',change);modal.close()}
+  if(panelOpen)select(v.i)
+  if(autoPlay)playHere(v.i)
+  cleanup=()=>{audio.onpause=audio.onplay=audio.onerror=audio.onplaying=audio.onended=null;clearTimeout(timer);resize.disconnect();wide.removeEventListener('change',change);modal.close()}
  }
  function read(v,updateNav){
   const n=v.n,list=by[n],token=version,rows=[],scroll=node('div',undefined,'rScroll')
@@ -291,9 +412,9 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   function tafsir(a){audio.pause();dlg.showModal();window.iclTafsir(panel,n,a,list)}
   const follow=node('input');follow.type='checkbox';follow.checked=true
   const lbl=node('label');lbl.append(follow,' '+t('Follow recitation','متابعة التلاوة'))
-  body.append(options,playbar,audio,lbl,info,scroll,dlg)
+  body.append(options,playbar,audio,button(t('Minimize player','تصغير المشغّل'),minimize19,'min19'),lbl,info,scroll,dlg)
   scroll.tabIndex=0;scroll.setAttribute('aria-label',name(n))
-  const pad=x=>('00'+x).slice(-3),url=i=>'https://everyayah.com/data/'+voice[speaker][0]+'/'+pad(n)+pad(all[i].a)+'.mp3'
+  const url=verseURL
   function cue(i){active=i;audio.src=url(i)}
   function play(i){cue(i);audio.play().catch(()=>{if(version===token&&audio.paused)say(t('Tap play to retry or choose another reciter.','اضغط للتشغيل أو اختر قارئاً آخر.'))})}
   function mark(i){
@@ -352,7 +473,11 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   document.fonts.ready.then(()=>{if(!dead&&token===version)locate(pos)})
  }
  pos=by[jump?.[0]]?.[jump?.[1]-1]?.i??last
- choice()
+ if(window.mini19){
+  const {track,index}=window.mini19(false)
+  window.transfer19=track;window.resume19=false;open('page',index)
+ }else if(window.resume19){window.resume19=false;open('page',pos)}
+ else choice()
  }).catch(e=>{if(current()){say(t('Could not load the Arabic text. Reconnect and retry.','تعذّر تحميل النص. تحقق من الاتصال.'));body.replaceChildren(button(t('Reload','تحديث'),()=>location.reload()));console.error(e)}})
  return ()=>{dead=true;version++;cleanup();clearTimeout(scrollTimer);stop();host.replaceChildren()}
 }

@@ -1,4 +1,25 @@
-(() => {
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.install19=e;window.dispatchEvent(new Event('installready19'))})
+window.addEventListener('appinstalled',()=>{window.install19=null;window.dispatchEvent(new Event('installready19'))})
+let start19
+document.addEventListener('touchstart',e=>{
+ const t=e.touches[0]
+ start19=e.touches.length===1&&t.clientX>25&&t.clientX<innerWidth-25&&!e.target.closest('a,button,input,select,dialog,textarea,.monthPanel,.r16,.hz')&&e.target.closest('.arch,.boardtop')?t:null
+},{passive:true})
+document.addEventListener('touchend',e=>{
+ if(!start19)return
+ const end=e.changedTouches[0],x=end.clientX-start19.clientX,y=end.clientY-start19.clientY;start19=null
+ if(Math.abs(x)<60||Math.abs(x)<2*Math.abs(y)||(window.visualViewport?.scale||1)>1.01)return
+ const delta=(x<0?1:-1)*(getComputedStyle(e.target).direction==='rtl'?-1:1)
+ if(e.target.closest('.arch')){
+  const imgs=[...document.querySelectorAll('.slideshow button[aria-pressed]')].slice(0,3)
+  imgs[(imgs.findIndex(x=>x.getAttribute('aria-pressed')==='true')+delta+3)%3]?.click()
+ }else if(e.target.closest('.boardtop')){
+  const buttons=document.querySelectorAll('.boardtop .date button')
+  buttons[delta>0?buttons.length-1:0]?.click()
+ }
+},{passive:true})
+
+;(() => {
   var n3 = Object.create;
   var Tp = Object.defineProperty;
   var r3 = Object.getOwnPropertyDescriptor;
@@ -30336,6 +30357,61 @@ function Tasbih11({ar}){
  u.useLayoutEffect(()=>window.mountTasbih(ref.current,ar),[ar]);
  return uiEl('div',{className:'t11',ref});
 }
+function sky19(index,now,night){
+ const row=window.ICL_DAYS[window.ICL.keys[index]]
+ if(!row)return {}
+ const [f,,s,d,,a,,m,,i]=row
+ const colors=night?['#0b1c32','#263451','#604337','#123946','#1f4445','#563641','#0b1c32']:['#dce3f4','#eadff1','#ffe1b4','#d9f0e9','#f7eac8','#ffd7bd','#dce3f4']
+ const times=[f-2400,f,s,d,a,m,i],t=now/1000
+ let k=times.findIndex(v=>v>t)
+ if(k<1)return {'--sky19':colors[0]}
+ let mix=Math.round(100*(times[k]-t)/(times[k]-times[k-1]))
+ return {'--sky19':'color-mix(in srgb, '+colors[k-1]+' '+mix+'%, '+colors[k]+')'}
+}
+const meta19={"names": [["Al-Faatiha", "سُورَةُ ٱلْفَاتِحَةِ"], ["Al-Baqara", "سُورَةُ البَقَرَةِ"], ["Aal-i-Imraan", "سُورَةُ آلِ عِمۡرَانَ"], ["An-Nisaa", "سُورَةُ النِّسَاءِ"], ["Al-Maaida", "سُورَةُ المَائـِدَةِ"], ["Al-An'aam", "سُورَةُ الأَنۡعَامِ"], ["Al-A'raaf", "سُورَةُ الأَعۡرَافِ"], ["Al-Anfaal", "سُورَةُ الأَنفَالِ"], ["At-Tawba", "سُورَةُ التَّوۡبَةِ"], ["Yunus", "سُورَةُ يُونُسَ"], ["Hud", "سُورَةُ هُودٍ"], ["Yusuf", "سُورَةُ يُوسُفَ"], ["Ar-Ra'd", "سُورَةُ الرَّعۡدِ"], ["Ibrahim", "سُورَةُ إِبۡرَاهِيمَ"], ["Al-Hijr", "سُورَةُ الحِجۡرِ"], ["An-Nahl", "سُورَةُ النَّحۡلِ"], ["Al-Israa", "سُورَةُ الإِسۡرَاءِ"], ["Al-Kahf", "سُورَةُ الكَهۡفِ"], ["Maryam", "سُورَةُ مَرۡيَمَ"], ["Taa-Haa", "سُورَةُ طه"], ["Al-Anbiyaa", "سُورَةُ الأَنبِيَاءِ"], ["Al-Hajj", "سُورَةُ الحَجِّ"], ["Al-Muminoon", "سُورَةُ المُؤۡمِنُونَ"], ["An-Noor", "سُورَةُ النُّورِ"], ["Al-Furqaan", "سُورَةُ الفُرۡقَانِ"], ["Ash-Shu'araa", "سُورَةُ الشُّعَرَاءِ"], ["An-Naml", "سُورَةُ النَّمۡلِ"], ["Al-Qasas", "سُورَةُ القَصَصِ"], ["Al-Ankaboot", "سُورَةُ العَنكَبُوتِ"], ["Ar-Room", "سُورَةُ الرُّومِ"], ["Luqman", "سُورَةُ لُقۡمَانَ"], ["As-Sajda", "سُورَةُ السَّجۡدَةِ"], ["Al-Ahzaab", "سُورَةُ الأَحۡزَابِ"], ["Saba", "سُورَةُ سَبَإٍ"], ["Faatir", "سُورَةُ فَاطِرٍ"], ["Yaseen", "سُورَةُ يسٓ"], ["As-Saaffaat", "سُورَةُ الصَّافَّاتِ"], ["Saad", "سُورَةُ صٓ"], ["Az-Zumar", "سُورَةُ الزُّمَرِ"], ["Ghafir", "سُورَةُ غَافِرٍ"], ["Fussilat", "سُورَةُ فُصِّلَتۡ"], ["Ash-Shura", "سُورَةُ الشُّورَىٰ"], ["Az-Zukhruf", "سُورَةُ الزُّخۡرُفِ"], ["Ad-Dukhaan", "سُورَةُ الدُّخَانِ"], ["Al-Jaathiya", "سُورَةُ الجَاثِيَةِ"], ["Al-Ahqaf", "سُورَةُ الأَحۡقَافِ"], ["Muhammad", "سُورَةُ مُحَمَّدٍ"], ["Al-Fath", "سُورَةُ الفَتۡحِ"], ["Al-Hujuraat", "سُورَةُ الحُجُرَاتِ"], ["Qaaf", "سُورَةُ قٓ"], ["Adh-Dhaariyat", "سُورَةُ الذَّارِيَاتِ"], ["At-Tur", "سُورَةُ الطُّورِ"], ["An-Najm", "سُورَةُ النَّجۡمِ"], ["Al-Qamar", "سُورَةُ القَمَرِ"], ["Ar-Rahmaan", "سُورَةُ الرَّحۡمَٰن"], ["Al-Waaqia", "سُورَةُ الوَاقِعَةِ"], ["Al-Hadid", "سُورَةُ الحَدِيدِ"], ["Al-Mujaadila", "سُورَةُ المُجَادلَةِ"], ["Al-Hashr", "سُورَةُ الحَشۡرِ"], ["Al-Mumtahana", "سُورَةُ المُمۡتَحنَةِ"], ["As-Saff", "سُورَةُ الصَّفِّ"], ["Al-Jumu'a", "سُورَةُ الجُمُعَةِ"], ["Al-Munaafiqoon", "سُورَةُ المُنَافِقُونَ"], ["At-Taghaabun", "سُورَةُ التَّغَابُنِ"], ["At-Talaaq", "سُورَةُ الطَّلَاقِ"], ["At-Tahrim", "سُورَةُ التَّحۡرِيمِ"], ["Al-Mulk", "سُورَةُ المُلۡكِ"], ["Al-Qalam", "سُورَةُ القَلَمِ"], ["Al-Haaqqa", "سُورَةُ الحَاقَّةِ"], ["Al-Ma'aarij", "سُورَةُ المَعَارِجِ"], ["Nooh", "سُورَةُ نُوحٍ"], ["Al-Jinn", "سُورَةُ الجِنِّ"], ["Al-Muzzammil", "سُورَةُ المُزَّمِّلِ"], ["Al-Muddaththir", "سُورَةُ المُدَّثِّرِ"], ["Al-Qiyaama", "سُورَةُ القِيَامَةِ"], ["Al-Insaan", "سُورَةُ الإِنسَانِ"], ["Al-Mursalaat", "سُورَةُ المُرۡسَلَاتِ"], ["An-Naba", "سُورَةُ النَّبَإِ"], ["An-Naazi'aat", "سُورَةُ النَّازِعَاتِ"], ["Abasa", "سُورَةُ عَبَسَ"], ["At-Takwir", "سُورَةُ التَّكۡوِيرِ"], ["Al-Infitaar", "سُورَةُ الانفِطَارِ"], ["Al-Mutaffifin", "سُورَةُ المُطَفِّفِينَ"], ["Al-Inshiqaaq", "سُورَةُ الانشِقَاقِ"], ["Al-Burooj", "سُورَةُ البُرُوجِ"], ["At-Taariq", "سُورَةُ الطَّارِقِ"], ["Al-A'laa", "سُورَةُ الأَعۡلَىٰ"], ["Al-Ghaashiya", "سُورَةُ الغَاشِيَةِ"], ["Al-Fajr", "سُورَةُ الفَجۡرِ"], ["Al-Balad", "سُورَةُ البَلَدِ"], ["Ash-Shams", "سُورَةُ الشَّمۡسِ"], ["Al-Lail", "سُورَةُ اللَّيۡلِ"], ["Ad-Dhuhaa", "سُورَةُ الضُّحَىٰ"], ["Ash-Sharh", "سُورَةُ الشَّرۡحِ"], ["At-Tin", "سُورَةُ التِّينِ"], ["Al-Alaq", "سُورَةُ العَلَقِ"], ["Al-Qadr", "سُورَةُ القَدۡرِ"], ["Al-Bayyina", "سُورَةُ البَيِّنَةِ"], ["Az-Zalzala", "سُورَةُ الزَّلۡزَلَةِ"], ["Al-Aadiyaat", "سُورَةُ العَادِيَاتِ"], ["Al-Qaari'a", "سُورَةُ القَارِعَةِ"], ["At-Takaathur", "سُورَةُ التَّكَاثُرِ"], ["Al-Asr", "سُورَةُ العَصۡرِ"], ["Al-Humaza", "سُورَةُ الهُمَزَةِ"], ["Al-Fil", "سُورَةُ الفِيلِ"], ["Quraish", "سُورَةُ قُرَيۡشٍ"], ["Al-Maa'un", "سُورَةُ المَاعُونِ"], ["Al-Kawthar", "سُورَةُ الكَوۡثَرِ"], ["Al-Kaafiroon", "سُورَةُ الكَافِرُونَ"], ["An-Nasr", "سُورَةُ النَّصۡرِ"], ["Al-Masad", "سُورَةُ المَسَدِ"], ["Al-Ikhlaas", "سُورَةُ الإِخۡلَاصِ"], ["Al-Falaq", "سُورَةُ الفَلَقِ"], ["An-Naas", "سُورَةُ النَّاسِ"]], "pages": [0, 7, 12, 23, 31, 36, 44, 55, 64, 68, 76, 83, 90, 95, 100, 108, 112, 119, 126, 133, 141, 148, 152, 160, 170, 176, 183, 188, 193, 197, 203, 209, 217, 222, 226, 231, 237, 240, 244, 252, 255, 259, 263, 266, 271, 276, 281, 288, 289, 293, 302, 308, 315, 322, 330, 338, 345, 354, 363, 370, 376, 384, 393, 401, 408, 414, 425, 433, 441, 446, 450, 458, 466, 473, 479, 487, 493, 499, 504, 507, 512, 516, 519, 526, 530, 537, 544, 552, 558, 567, 572, 579, 584, 587, 594, 598, 606, 614, 620, 627, 633, 640, 647, 655, 663, 668, 671, 674, 678, 682, 686, 692, 700, 705, 710, 714, 719, 726, 733, 739, 745, 751, 758, 764, 772, 777, 782, 789, 797, 807, 816, 824, 833, 841, 848, 857, 862, 870, 879, 883, 890, 899, 907, 913, 920, 926, 931, 935, 940, 946, 954, 965, 976, 984, 991, 997, 1005, 1011, 1021, 1027, 1035, 1041, 1049, 1058, 1074, 1084, 1091, 1097, 1103, 1109, 1113, 1117, 1124, 1132, 1141, 1149, 1160, 1168, 1176, 1185, 1193, 1200, 1205, 1212, 1221, 1229, 1235, 1241, 1248, 1255, 1261, 1266, 1271, 1275, 1282, 1289, 1296, 1303, 1307, 1314, 1321, 1328, 1334, 1341, 1346, 1352, 1357, 1364, 1370, 1378, 1384, 1389, 1397, 1406, 1417, 1425, 1434, 1442, 1452, 1461, 1470, 1478, 1485, 1492, 1501, 1510, 1518, 1526, 1535, 1544, 1554, 1561, 1570, 1581, 1590, 1600, 1610, 1618, 1626, 1633, 1639, 1648, 1659, 1665, 1674, 1682, 1691, 1699, 1707, 1712, 1720, 1725, 1735, 1741, 1749, 1755, 1760, 1768, 1774, 1783, 1792, 1802, 1817, 1833, 1853, 1872, 1892, 1907, 1915, 1927, 1935, 1943, 1955, 1965, 1973, 1980, 1988, 1994, 2003, 2011, 2019, 2029, 2036, 2046, 2056, 2067, 2078, 2087, 2095, 2104, 2115, 2125, 2133, 2144, 2155, 2160, 2167, 2174, 2185, 2193, 2201, 2214, 2223, 2237, 2250, 2261, 2275, 2288, 2301, 2314, 2326, 2345, 2360, 2385, 2399, 2412, 2424, 2435, 2446, 2461, 2473, 2483, 2493, 2507, 2518, 2527, 2540, 2555, 2564, 2573, 2584, 2595, 2600, 2610, 2618, 2625, 2633, 2641, 2650, 2659, 2667, 2673, 2690, 2700, 2715, 2732, 2747, 2762, 2777, 2791, 2801, 2811, 2818, 2822, 2827, 2834, 2844, 2849, 2852, 2857, 2866, 2875, 2887, 2898, 2910, 2922, 2932, 2951, 2971, 2992, 3015, 3043, 3068, 3091, 3115, 3138, 3159, 3172, 3181, 3194, 3203, 3214, 3222, 3235, 3247, 3257, 3265, 3273, 3280, 3287, 3295, 3302, 3311, 3322, 3329, 3336, 3346, 3354, 3363, 3370, 3378, 3385, 3392, 3403, 3414, 3424, 3433, 3441, 3450, 3459, 3469, 3480, 3488, 3497, 3503, 3514, 3523, 3533, 3539, 3548, 3555, 3563, 3568, 3576, 3583, 3587, 3595, 3606, 3613, 3620, 3628, 3637, 3645, 3654, 3663, 3671, 3678, 3690, 3698, 3704, 3717, 3732, 3745, 3759, 3775, 3788, 3812, 3839, 3864, 3890, 3914, 3941, 3970, 3986, 3996, 4012, 4031, 4053, 4063, 4068, 4079, 4089, 4098, 4105, 4114, 4125, 4132, 4140, 4149, 4158, 4166, 4173, 4182, 4191, 4199, 4210, 4218, 4229, 4238, 4247, 4256, 4264, 4272, 4282, 4287, 4294, 4303, 4316, 4323, 4335, 4347, 4358, 4372, 4385, 4398, 4414, 4432, 4453, 4473, 4486, 4495, 4505, 4515, 4524, 4530, 4538, 4545, 4556, 4564, 4574, 4583, 4592, 4598, 4606, 4611, 4616, 4623, 4630, 4645, 4665, 4681, 4705, 4726, 4749, 4766, 4784, 4810, 4828, 4852, 4873, 4895, 4917, 4941, 4968, 4995, 5029, 5055, 5078, 5086, 5093, 5099, 5104, 5110, 5115, 5125, 5129, 5135, 5142, 5150, 5155, 5161, 5168, 5177, 5185, 5192, 5199, 5208, 5217, 5222, 5229, 5236, 5241, 5253, 5267, 5286, 5313, 5331, 5357, 5385, 5414, 5429, 5447, 5460, 5475, 5494, 5512, 5542, 5570, 5596, 5616, 5641, 5672, 5702, 5727, 5758, 5800, 5829, 5854, 5882, 5909, 5931, 5963, 5993, 6016, 6043, 6072, 6098, 6125, 6137, 6155, 6176, 6193, 6207, 6221], "starts": [0, 7, 293, 493, 669, 789, 954, 1160, 1235, 1364, 1473, 1596, 1707, 1750, 1802, 1901, 2029, 2140, 2250, 2348, 2483, 2595, 2673, 2791, 2855, 2932, 3159, 3252, 3340, 3409, 3469, 3503, 3533, 3606, 3660, 3705, 3788, 3970, 4058, 4133, 4218, 4272, 4325, 4414, 4473, 4510, 4545, 4583, 4612, 4630, 4675, 4735, 4784, 4846, 4901, 4979, 5075, 5104, 5126, 5150, 5163, 5177, 5188, 5199, 5217, 5229, 5241, 5271, 5323, 5375, 5419, 5447, 5475, 5495, 5551, 5591, 5622, 5672, 5712, 5758, 5800, 5829, 5848, 5884, 5909, 5931, 5948, 5967, 5993, 6023, 6043, 6058, 6079, 6090, 6098, 6106, 6125, 6130, 6138, 6146, 6157, 6168, 6176, 6179, 6188, 6193, 6197, 6204, 6207, 6213, 6216, 6221, 6225, 6230]}
+function Resume19({ar,go}){
+ const E=u.default.createElement
+ let id=-1
+ try{const raw=localStorage.getItem('icl.q16.last');if(raw!==null)id=Number(raw)}catch{}
+ if(!Number.isInteger(id)||id<0||id>6235)return null
+ const n=meta19.starts.filter(x=>x<=id).length,a=id-meta19.starts[n-1]+1,p=meta19.pages.filter(x=>x<=id).length
+ return E('button',{className:'resume19 shell',onClick:()=>{window.resume19=true;go('Quran')}},
+ E(Qc,{name:'Quran',size:32}),E('span',null,E('small',null,ar?'متابعة القراءة':'Continue reading'),E('strong',null,meta19.names[n-1][ar?1:0])),
+ E('span',{className:'ref19'},ar?'الآية '+a+' · صفحة '+p:'Ayah '+a+' · Page '+p),E('span',{'aria-hidden':true},ar?'←':'→'))
+}
+function Footer19({ar,go}){
+ const E=u.default.createElement,dialog=u.useRef(),tr=(a,b)=>ar?b:a
+ const [offer,setOffer]=u.useState(window.install19)
+ u.useEffect(()=>{const update=()=>setOffer(window.install19);window.addEventListener('installready19',update);return()=>window.removeEventListener('installready19',update)},[])
+ return E('footer',{className:'shell footer19'},
+ E('div',null,E('strong',null,tr('Islamic Center of Lumberton','المركز الإسلامي في لومبرتون')),E('a',{href:'https://maps.google.com/?q=104+S+Chestnut+St+Lumberton+NC',target:'_blank',rel:'noopener'},'104 South Chestnut Street, Lumberton, NC'),E('a',{href:'tel:+19108023212',dir:'ltr'},'(910) 802-3212'),E('a',{href:'mailto:islamiclumberton@gmail.com'},'islamiclumberton@gmail.com')),
+ E('div',null,E('strong',null,tr('Visit & connect','تواصل معنا')),
+ ...[['Contact','Contact us','اتصل بنا'],['School registration','Weekend school','مدرسة نهاية الأسبوع'],['Ask the Sheikh','Ask the Sheikh','اسأل الشيخ']].map(([k,en,arabic])=>E('button',{key:k,onClick:()=>go(k)},tr(en,arabic)))),
+ E('div',null,E('strong',null,tr('Quick links','روابط سريعة')),
+ E('button',{onClick:()=>go('Masjid display')},tr('Masjid display','شاشة المسجد')),
+ E('button',{onClick:()=>go('Reminders')},tr('Prayer alerts','تنبيهات الصلاة')),
+ E('button',{className:'install19',onClick:()=>dialog.current.showModal()},tr('Add to home screen','إضافة للشاشة الرئيسية'))),
+ E('dialog',{ref:dialog,className:'help19',onKeyDown:e=>e.stopPropagation()},
+ E('h2',null,tr('Keep the center one tap away','المركز بنقرة واحدة')),
+ offer&&E('button',{className:'action',onClick:async()=>{await offer.prompt();window.install19=null;setOffer(null)}},tr('Install','تثبيت')),
+ E('p',null,tr('iPhone or iPad · Open in Safari, tap Share, choose Add to Home Screen, then Add. Turn on Open as Web App if shown.','آيفون أو آيباد · افتح الموقع في سفاري، اختر مشاركة ثم إضافة إلى الشاشة الرئيسية ثم إضافة.')),
+ E('p',null,tr('Android · Open the Chrome menu and select Add to Home screen or Install app.','أندرويد · افتح قائمة كروم ثم اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.')),
+ E('p',null,tr('Computer · Look for the install icon in the address bar, or bookmark the site.','الكمبيوتر · اختر رمز التثبيت في شريط العنوان أو أضف الموقع إلى المفضلة.')),
+ E('button',{className:'action',onClick:()=>dialog.current.close()},tr('Done','تم'))))
+}
+function Dock19({ar,route,go}){
+ const [board,setBoard]=u.useState(false)
+ u.useEffect(()=>{
+  const target=document.getElementById('prayers')
+  if(route!=='Home'||!target){setBoard(false);return}
+  const update=()=>{const r=target.getBoundingClientRect();setBoard(r.top<innerHeight*.46&&r.bottom>innerHeight*.33)}
+  update();window.addEventListener('scroll',update,{passive:true});return()=>window.removeEventListener('scroll',update)
+ },[route])
+ let active=route==='Home'?(board?'Prayer times':'Home'):route==='Quran'?'Quran':route==='Islamic tools'||links6['Islamic tools']?.some(row=>row[0]===route)?'Islamic tools':'Menu'
+ return u.default.createElement('div',{className:'bottom dock19',role:'navigation','aria-label':ar?'التنقل السريع':'Quick navigation'},
+ ...[['Home','Home','الرئيسية'],['Prayer times','Prayers','الصلاة'],['Quran','Quran','القرآن'],['Islamic tools','Tools','الأدوات'],['Menu','More','المزيد']].map(([k,en,arabic])=>u.default.createElement('button',{key:k,onClick:()=>go(k),'aria-current':active===k?'page':undefined,className:active===k?'selected':''},k==='Prayer times'?u.default.createElement('svg',{width:22,height:22,viewBox:'0 0 24 24',stroke:'currentColor',fill:'none',strokeWidth:1.6,strokeLinecap:'round'},u.default.createElement('circle',{cx:12,cy:12,r:9}),u.default.createElement('path',{d:'M12 6v6l4 2'})):uiEl(Qc,{name:k,size:22}),ar?arabic:en)))
+}
+
 function Quran16({ar,dark,go}){
  const host=u.useRef(null)
  u.useLayoutEffect(()=>{const jump=readerJump;readerJump=null
@@ -30509,7 +30585,7 @@ function k7() {
                 (pt(), Gt({ ...Ma.state, back: Ma.state.id < fa.id }));
             },
             P = (Ma) => {
-              Ma.key === "Escape" &&
+              Ma.key === "Escape" && !document.querySelector("dialog[open]") &&
                 !box4.current?.open &&
                 Ta !== "Home" &&
                 xa();
@@ -30615,6 +30691,7 @@ function k7() {
               window.removeEventListener(Na, Uc);
           };
         }, [fa, t]));
+      window.goto19=ra;
       function ra(Q) {
         if(Q==="Masjid display")return window.iclDisplay();
         let N = Q === "Prayer times";
@@ -30733,7 +30810,7 @@ function k7() {
           null,
           uiEl(
             "section",
-            { className: "hero" },
+            { className: "hero",style:sky19(todayIndex,m,a) },
             uiEl("div", { className: "pattern" }),
             uiEl(
               "div",
@@ -30892,14 +30969,14 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
               ),
               uiEl(
                 "div",
-                { className: "up" },
+                { className: "up"+(c===todayIndex&&Ha.time&&Ha.time>la[10].time?" tomorrow19":"") },
                 c === todayIndex && !Ha.time ? (rtlMode?"لا تتوفر مواقيت قادمة":"Next time unavailable") : c === todayIndex && Ha.time > 0
                   ? uiEl(
                       u.default.Fragment,
                       null,
-                      uiEl("span", { className: "pulse" }),
+                      uiEl("span", { className: "pulse" }),Ha.time>la[10].time?(rtlMode?"غداً · ":"Tomorrow · "):null,
                       rtlMode
-                        ? trL(Ha.kind) + " " + trL(Ha.prayer)
+                        ? (Ha.kind==="athan"?"أذان ":"إقامة ") + trL(Ha.prayer)
                         : Ha.prayer + " " + Ha.kind,
                       " in ",
                       uiEl("b", { dir: "ltr" }, b),
@@ -30956,6 +31033,8 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
             uiEl("button",{className:"tvLaunch",onClick:()=>window.iclDisplay()},rtlMode?"شاشة المسجد":"Masjid display"),
             u.useMemo(()=>monthView(c,h,monthOpen,setMonthOpen,t,twelve,setTwelve),[c,monthOpen,t,arabicLang,twelve]),
           ),
+          uiEl('div',{className:'shell notice19'},uiEl(Board16,{ar:rtlMode})),
+          uiEl(Resume19,{ar:rtlMode,go:ra}),
           uiEl(
             Tn.section,
             {
@@ -30975,25 +31054,10 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
                 uiEl(Sc, null),
               ),
             ),
-            uiEl(Board16,{ar:rtlMode}),Ot,
-            uiEl('div',{className:'iclQuick'},
-             uiEl('a',{href:'https://givebutter.com/NfHi5l',rel:'noopener',target:'_blank'},rtlMode?'تبرع للمسجد':'Donate to the masjid'),
-             uiEl('a',{href:'tel:+19108023212'},rtlMode?'اتصل بالإدارة':'Call the office'),
-             uiEl('a',{href:'mailto:islamiclumberton@gmail.com'},rtlMode?'راسل المركز':'Email the center'),
-             uiEl('button',{onClick:()=>ra('Ask the Sheikh')},rtlMode?'اسأل الشيخ':'Ask the Sheikh')),
+            Ot,
+            uiEl('div',{className:'iclQuick'},uiEl('a',{href:'https://givebutter.com/NfHi5l',rel:'noopener',target:'_blank'},rtlMode?'تبرع للمسجد':'Donate to the masjid'),uiEl('button',{onClick:()=>ra('Community')},rtlMode?'خدمات المركز':'Center services')),
           ),
-          uiEl(
-            "footer",
-            { className: "shell" },
-            uiEl("button", { onClick: () => ra("Contact") }, "Contact us"),
-            uiEl("span", null, uiEl("button",{className:"tvLaunch",onClick:()=>window.iclDisplay()},rtlMode?"شاشة المسجد":"Masjid display")),
-            uiEl(
-              "button",
-              { onClick: () => ra("Menu") },
-              "All tools ",
-              uiEl($u, null),
-            ),
-          ),
+          uiEl(Footer19,{ar:rtlMode,go:ra}),
         ),
         NA =
           k &&
@@ -31784,22 +31848,7 @@ Events: uiEl(
               ),
             ),
           NA,
-          uiEl(
-            "div",
-            { className: "bottom" },
-            ["Home", "Quran", "Prayer times", "Qibla", "Menu"].map((Q) =>
-              uiEl(
-                "button",
-                {
-                  key: Q,
-                  className: Ta === Q ? "selected" : "",
-                  onClick: () => ra(Q),
-                },
-                uiEl(Qc, { name: Q, size: 25 }),
-                Q === "Prayer times" ? "Prayer" : Q,
-              ),
-            ),
-          ),
+          uiEl(Dock19,{ar:rtlMode,route:Ta,go:ra}),
         ),
       );
     }
