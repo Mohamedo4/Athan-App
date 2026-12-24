@@ -12,6 +12,13 @@ article{background:#eff6ef;padding:1rem 1.2rem;border-radius:16px;overflow-wrap:
 <form id="login"><label>Email<input type="email" required autocomplete="username"></label><label>Password<input type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
 <p id="status" role="status"></p>
 <section hidden><button id="logout">Sign out</button>
+<details><summary>Public homepage notices</summary>
+<form id="board16"><label>Replace notice<select name="kind"><option value="general">Announcement</option><option value="taraweeh">Taraweeh</option><option value="eid">Eid</option></select></label>
+<label>English<textarea name="english" maxlength="360"></textarea></label>
+<label>Arabic<textarea lang="ar" dir="rtl" name="arabic" maxlength="360"></textarea></label>
+<label>Last visible day in Lumberton<input name="until_day" required type="date"></label>
+<p>Both fields empty removes the selected notice. This changes the website only. Do not include private information.</p>
+<button>Review homepage update</button><output role="status"></output></form></details>
 <form id="composer">
 <label>Send to subscribers of<select id="topic"><option value="community">Masjid announcements</option><option value="school">Weekend school</option><option value="season">Ramadan &amp; Eid</option><option value="urgent">Emergency announcements</option></select></label>
 <label>Title<input type="text" id="title" maxlength="60" dir="auto" required></label>
@@ -40,6 +47,19 @@ q('#login').onsubmit=async e=>{
  q('h1').textContent='Send an announcement';q('#status').textContent=''
  f.hidden=true;q('section').hidden=false
  for(const r of rows){const tr=q('tbody').insertRow();tr.insertCell().textContent=r.day;tr.insertCell().textContent=r.total}
+ const board=q('#board16')
+ board.onsubmit=async ev=>{
+  ev.preventDefault()
+  const values=Object.fromEntries(new FormData(board))
+  const label=values.english.trim()||values.arabic.trim()?'Replace':'Remove'
+  if(!confirm(label+' the public '+values.kind+' notice?'))return
+  const out=board.querySelector('output')
+  out.textContent='Updating…'
+  try{
+   const res=await post('/rest/v1/rpc/icl_edit16',values,access_token)
+   out.textContent=res.ok?'Updated. Reload the homepage to verify.':'Check owner access and notice16.sql.'
+  }catch{out.textContent='Update unconfirmed. Check your connection.'}
+ }
  const form=q('#composer')
  let id=crypto.randomUUID()
  form.oninput=()=>{id=crypto.randomUUID();q('#result').textContent='';q('#heading').textContent=q('#title').value;q('#body').textContent=q('#message').value}

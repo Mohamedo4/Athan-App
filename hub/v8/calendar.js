@@ -8,6 +8,9 @@ const today=()=>keys.indexOf(format.format(Date.now()));
 const label=(key,ar)=>new Date(key+'-01T12:00Z').toLocaleDateString(ar?'ar-EG':'en-US',{timeZone:zone,month:'long',year:'numeric'});
 const clock=t=>time.format(t*1000);
 function output(key,download){
+ const twelve=window.iclTime12
+ const fmt=new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit',hour12:true})
+ const clock=t=>twelve?fmt.format(t*1000).replace(' ',''):time.format(t*1000)
  const cv=document.createElement('canvas');cv.width=1700;cv.height=2200;
  const ctx=cv.getContext('2d');
  function rect(y,h,color){ctx.fillStyle=color;ctx.fillRect(0,y,1700,h)}
@@ -16,7 +19,7 @@ function output(key,download){
  rect(0,2200,'white');rect(0,180,'#104a40');
  write('Islamic Center of Lumberton   •   المركز الإسلامي في لومبرتون',850,70,46,'white',true);
  write(label(key,false)+'   /   '+label(key,true),850,139,40,'#f4da98');
- write('Athan / الأذان',400,239,34,'#104a40',true);write('Iqamah / الإقامة',870,239,34,'#995519',true);write('Lumberton ET · 24h',1340,239,32);
+ write('Athan / الأذان',400,239,34,'#104a40',true);write('Iqamah / الإقامة',870,239,34,'#995519',true);write(twelve?'Lumberton ET · 12h':'Lumberton ET · 24h',1340,239,32);
  rect(270,78,'#def1e9');write('Date / اليوم',120,320,29);
  names.forEach((n,i)=>write(n+' / '+arabic[i],360+240*i,320,26,'#104a40',true));
  keys.filter(x=>x.startsWith(key)).forEach((k,i)=>{
@@ -24,8 +27,8 @@ function output(key,download){
  rect(y,56,d.getUTCDay()===5?'#fcf0d6':i%2?'#f0f6f4':'white');
  write(k.slice(-2)+' '+d.toLocaleDateString('en-US',{weekday:'short',timeZone:zone}),120,y+38,29);
  [0,2,3,5,7,9].forEach((j,c)=>{
- let x=360+240*c;write(clock(data[k][j]),x-(j===2?0:55),y+38,30,'#104a40',true);
- if(j!==2)write(clock(data[k][j+1]),x+55,y+38,30,'#995519');
+ let x=360+240*c;write(clock(data[k][j]),x-(j===2?0:55),y+38,twelve?21:30,'#104a40',true);
+ if(j!==2)write(clock(data[k][j+1]),x+55,y+38,twelve?21:30,'#995519');
  });
  });
  write('Athan+  •  Iqamah follows center guidelines. Check for local changes.',850,2150,27);

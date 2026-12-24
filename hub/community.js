@@ -39,9 +39,9 @@ const hub = (() => {
   // Additional views from anonymous contributors to Prayers Connect, mosque 84088173.
   const photos=[
     {url:heroImage.src,alt:heroImage.alt},
-    {url:'./images/wide-hall.jpg',remote:'https://images.prayersconnect.com/cdn-cgi/image/quality=90/xrsm7xol1pzid6jitin1jjnttk2w',alt:'Carpeted prayer rows inside the Islamic Center of Lumberton'},
+    {url:'./hub/v8/assets/wide-hall.webp',remote:'https://images.prayersconnect.com/cdn-cgi/image/quality=90/xrsm7xol1pzid6jitin1jjnttk2w',alt:'Carpeted prayer rows inside the Islamic Center of Lumberton'},
     {url:'./images/prayer-hall.jpg',alt:heroImage.alt},
-    {url:'./images/front-hall.jpg',remote:'https://images.prayersconnect.com/cdn-cgi/image/quality=90/27ug8a5pnz1pdouf9weyxkaoe3dc',alt:'The minbar and the front of the prayer hall'}
+    {url:'./hub/v8/assets/front-hall.webp',remote:'https://images.prayersconnect.com/cdn-cgi/image/quality=90/27ug8a5pnz1pdouf9weyxkaoe3dc',alt:'The minbar and the front of the prayer hall'}
   ];
   const builtIn=photos.length;
   let change=0;

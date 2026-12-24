@@ -29561,7 +29561,7 @@ Error generating stack: ` +
         ),
       );
     }
-    function monthView(day, select, open, toggle, reduce) {
+    function monthView(day, select, open, toggle, reduce, twelve, setTwelve) {
       const el = uiEl,
         ar = rtlMode,
         choose = (j) => {
@@ -29571,7 +29571,9 @@ Error generating stack: ` +
             .scrollIntoView({ behavior: reduce ? "instant" : "smooth" });
         };
       const {keys,months,clock:formatTime,label}=window.ICL;
- const clock=v=>formatTime(v.time), key=keys[day].slice(0,7), pos=months.indexOf(key);
+ const fmt16=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hour12:true})
+ window.iclTime12=twelve
+ const clock=v=>twelve?fmt16.format(v.time*1000):formatTime(v.time), key=keys[day].slice(0,7), pos=months.indexOf(key);
  const move=k=>select(keys.indexOf(k+'-01'));
  
  const legend = (name, kind) =>
@@ -29643,6 +29645,7 @@ Number(keys[j].slice(-2)),el('small',null,rV(data[0].time*1000,{weekday:'short'}
  el('button',{disabled:pos===0,onClick:()=>move(months[pos-1])},ar?'السابق':'Previous'),
  el('select',{'aria-label':ar?'الشهر':'Month',value:key,onChange:e=>move(e.target.value)},months.map(k=>el('option',{value:k,key:k},label(k,ar)))),
  el('button',{disabled:pos===months.length-1,onClick:()=>move(months[pos+1])},ar?'التالي':'Next')),
+ el('button',{className:'time16',onClick:()=>{try{localStorage.setItem('icl.clock16',twelve?'24':'12')}catch{};setTwelve(!twelve)}},ar?(twelve?'عرض ٢٤ ساعة':'عرض ١٢ ساعة'):(twelve?'Use 24-hour time':'Use 12-hour time')),
  scheduleActions(ar,key),
             el(
               "div",
@@ -29659,8 +29662,8 @@ Number(keys[j].slice(-2)),el('small',null,rV(data[0].time*1000,{weekday:'short'}
               "p",
               null,
               ar
-                ? "الأذان في الأعلى والإقامة تحته. الأوقات بتوقيت لومبرتون بنظام ٢٤ ساعة. اختر يومًا لعرض تفاصيله."
-                : "Athan is on top, with Iqamah underneath. Select a day to see its prayer cards. All times are in 24-hour Lumberton time.",
+                ? "الأذان في الأعلى والإقامة تحته. الأوقات بتوقيت لومبرتون. اختر يومًا لعرض تفاصيله."
+                : "Athan is on top, with Iqamah underneath. Select a day to see its prayer cards. Lumberton local time. Future iqamah times may be estimates.",
             ),
             el(
               "table",
@@ -30333,7 +30336,19 @@ function Tasbih11({ar}){
  u.useLayoutEffect(()=>window.mountTasbih(ref.current,ar),[ar]);
  return uiEl('div',{className:'t11',ref});
 }
+function Quran16({ar,dark,go}){
+ const host=u.useRef(null)
+ u.useLayoutEffect(()=>{const jump=readerJump;readerJump=null
+ return window.mountLumberReader(host.current,ar,dark,(route,target)=>{if(target)hifzJump=readerJump=target;go(route)},jump)},[ar])
+ return uiEl('div',{ref:host})
+}
+function Board16({ar}){
+ const host=u.useRef(null)
+ u.useEffect(()=>window.notice16(host.current,ar),[ar])
+ return uiEl('div',{ref:host})
+}
 function toolPage(name,ar,dark,back,go){
+ if(name==='Quran')return uiEl(Quran16,{ar,dark,go})
  if(name==='Tasbeeh')return uiEl(Tasbih11,{ar});
 
  if(name==='Memorization')return uiEl(Hifz9,{ar});
@@ -30400,7 +30415,8 @@ function k7() {
         ),
         [lead4, setLead4] = u.useState(() => Number(e3("readingLead")) || 1.7),
         arabicLang = (choice4 === "auto" ? current4 : choice4) === "ar",
-        [monthOpen, setMonthOpen] = u.useState(false);
+        [monthOpen, setMonthOpen] = u.useState(false),
+ [twelve,setTwelve]=u.useState(()=>{try{return localStorage.getItem('icl.clock16')!=='24'}catch{return true}});
       rtlMode = arabicLang;
       u.useLayoutEffect(() => {
         document.documentElement.dir = rtlMode ? "rtl" : "ltr";
@@ -30938,7 +30954,7 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
               ),
             ),
             uiEl("button",{className:"tvLaunch",onClick:()=>window.iclDisplay()},rtlMode?"شاشة المسجد":"Masjid display"),
-            u.useMemo(()=>monthView(c,h,monthOpen,setMonthOpen,t),[c,monthOpen,t,arabicLang]),
+            u.useMemo(()=>monthView(c,h,monthOpen,setMonthOpen,t,twelve,setTwelve),[c,monthOpen,t,arabicLang,twelve]),
           ),
           uiEl(
             Tn.section,
@@ -30959,7 +30975,12 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
                 uiEl(Sc, null),
               ),
             ),
-            Ot,
+            uiEl(Board16,{ar:rtlMode}),Ot,
+            uiEl('div',{className:'iclQuick'},
+             uiEl('a',{href:'https://givebutter.com/NfHi5l',rel:'noopener',target:'_blank'},rtlMode?'تبرع للمسجد':'Donate to the masjid'),
+             uiEl('a',{href:'tel:+19108023212'},rtlMode?'اتصل بالإدارة':'Call the office'),
+             uiEl('a',{href:'mailto:islamiclumberton@gmail.com'},rtlMode?'راسل المركز':'Email the center'),
+             uiEl('button',{onClick:()=>ra('Ask the Sheikh')},rtlMode?'اسأل الشيخ':'Ask the Sheikh')),
           ),
           uiEl(
             "footer",
@@ -31686,7 +31707,7 @@ Events: uiEl(
                   animate: { opacity: 1, x: 0 },
                   transition: { duration: 0.23, ease: "easeOut" },
                 },
-                ["Memorization","Tasbeeh"].includes(Ta)?null:pageIntro(Ta),
+                ["Memorization","Tasbeeh","Quran"].includes(Ta)?null:pageIntro(Ta),
                 toolPage(Ta,rtlMode,a,xa,ra) ?? i3[Ta],
               ),
           Vt &&

@@ -17,3 +17,29 @@ self.addEventListener('notificationclick', (event) => {
     })
   );
 });
+
+// Only public, versioned reader dependencies. No form data, private sessions or live times.
+const cache16='lumberton-reader-16'
+const resources16=["index.html", "hub/surahs.json", "hub/reader16/quran.txt", "hub/reader16/layout.json", "hub/reader16/font.ttf", "hub/v8/assets/amiri.woff2", "hub/v8/assets/inter.woff2", "hub/v8/assets/playfair.woff2", "hub/v8/site.css", "hub/hifz/style.css", "hub/tafsir/panel.css?v=11", "hub/tafsir/panel.js?v=11", "hub/v11/style.css", "hub/v11/tasbih.js", "hub/display/display.css?v=13", "prayer/choices.css?v=15", "hub/reader16/reader.css?v=16", "hub/v8/days.js", "hub/v8/calendar.js?v=16", "hub/display/display.js?v=13", "hub/hifz/rules.js", "hub/hifz/account.js", "hub/hifz/hifz.js?v=11", "hub/reader16/board.js?v=16", "hub/reader16/reader.js?v=16", "hub/v8/app.js?v=16", "hub/v8/cursor.js", "prayer/client.js?v=15", "hub/v8/count.js"].map(p=>new URL(p,self.registration.scope).href)
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const c=await caches.open(cache16)
+ try{await c.addAll(resources16.map(u=>new Request(u,{cache:'reload'})))}catch(error){await caches.delete(cache16);throw error}
+})()))
+self.addEventListener('fetch',e=>{
+ const req=e.request,u=new URL(req.url)
+ if(req.method!=='GET'||u.origin!==self.location.origin)return
+ const index=new URL('index.html',self.registration.scope)
+ const home=req.mode==='navigate'&&(u.pathname===index.pathname||u.pathname===new URL(self.registration.scope).pathname)
+ if(!home&&!resources16.includes(req.url))return
+ e.respondWith((async()=>{
+  const c=await caches.open(cache16),key=home?index.href:req.url
+  if(!home&&/reader16\/(quran.txt|font.ttf|layout.json)$/.test(req.url)){
+   const hit=await c.match(key);if(hit)return hit
+  }
+  try{
+   const r=await fetch(req)
+   if(r.ok&&!r.redirected){if(!home||!u.search)await c.put(key,r.clone());return r}
+   return await c.match(key)||r
+  }catch{ return await c.match(key)||Response.error() }
+ })())
+})
