@@ -172,7 +172,17 @@ if(!new URLSearchParams(location.search).has('tool')){
 <link rel="stylesheet" href="./hub/guide.css">
 <script defer src="./hub/guide.js"></script>
 <link rel="stylesheet" href="hub/tafsir/panel.css?v=11"><script src="hub/tafsir/panel.js?v=11"></script>
-</head>
+<style>html[data-embedded] body{--green:#075647;--gold:#d3a755}
+html[data-embedded] :is(.card,form,.service-card,dialog){border-radius:20px!important}
+html[data-embedded] :is(dialog,.card,form){border-top:3px solid #c49951!important}
+html[data-embedded] #school .split{gap:24px;align-items:start}
+html[data-embedded] #registration{padding:clamp(15px,3vw,32px);box-shadow:0 12px 36px #032d240a}
+html[data-embedded] #school h2{font:500 clamp(28px,3.6vw,42px)/1.18 Georgia,serif}
+html[data-embedded] #school :is(input,select,button,textarea){min-height:46px;border-radius:12px}
+html[data-embedded] #school button.cta{border-radius:30px;background:#075647;color:white}
+html[data-embedded]:not(.dark) :is(.card,dialog,form){background-color:#fffef9;color:#103d33}
+html[data-embedded].dark :is(.card,dialog,form){background-color:#0e3029;color:#fff8e9}
+</style></head>
 <body>
 <a class="skip" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>
 <header><div class="wrap bar">

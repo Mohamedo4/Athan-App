@@ -241,3 +241,150 @@ body:has(.mini19) .root{padding-bottom:calc(160px + env(safe-area-inset-bottom))
 .root .notice19 .iclNotice{border-radius:14px}
 .root .up.tomorrow19{box-shadow:0 0 0 2px var(--gold)}
 @media(prefers-reduced-motion:reduce){.root *, .root *:before,.root *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.root{--bg:#faf8f1;--card:#fffefa;--ink:#123f36;--gold:#bc903f;--accent:#865911;--wash:#ecf2e9;--line:#dddcd0;--glass:#fffefaed;--muted:#4c665f}
+.root.night{--bg:#081f1c;--card:#102e28;--ink:#fff8e9;--gold:#e7b85e;--accent:#f2cc83;--wash:#1b4137;--line:#34564c;--glass:#092a24f5;--muted:#c4d8d1}
+.info20{position:absolute;inset:0 0 auto;z-index:6;background:#063c34;color:#fff6db;font-size:13px}
+.info20 .shell{height:38px;display:flex;justify-content:center;align-items:center;gap:24px}
+.info20 button{margin-inline:auto;gap:9px}
+.info20 b{font-variant-numeric:tabular-nums;color:#ffdc8e}
+.info20 a:hover{text-decoration:underline}
+.root header.nav20{width:100%;max-width:none;top:0;border-radius:0;border:none;padding:11px max(3vw,(100vw - 1340px)/2);background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);transition:background .35s ease,top .28s ease,color .2s;z-index:9}
+.root header.clear20{top:38px;background:transparent;color:#fffdf4;backdrop-filter:none;box-shadow:none;border-color:#ffffff30}
+.root .clear20 :is(.brand,.moreTrigger,.language,.round),.root .clear20 nav>button{color:#fffdf4}
+.root .clear20 .brand :is(svg,small){color:#ffdc91}
+.root .clear20 :is(.language,.round){background:#00181138;border:1px solid #ffffff54}
+.root header.nav20 .donate{background:#f4ca7b;color:#08362f;padding:13px 20px}
+.root .nav20 .moreLinks{color:var(--ink);background:var(--card);inset-inline:4%;width:min(92%,960px);margin-inline:auto;max-height:70dvh;overflow:auto}
+.root .nav20 nav{gap:clamp(12px,1.45vw,24px);font-size:14px}
+.root .nav20 nav>button:hover,.root .nav20 .moreTrigger:hover{color:var(--accent)}
+.root .clear20 nav>button:hover,.root .clear20 .moreTrigger:hover{color:#ffdc91}
+.root .mast20{background:#0c352e;border:0;display:grid;place-items:center;isolation:isolate;padding:150px 18px 144px;text-align:center;min-height:clamp(530px,68vh,740px)}
+.root .mast20 .visual20,.root .mast20 .window,.mast20 video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none;clip-path:none!important;transform:none!important;object-fit:cover;pointer-events:none;margin:0}
+.root .mast20 .visual20{z-index:-1}
+.visual20:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#021915c7,#00221b65 40%,#03251fc9),radial-gradient(ellipse at center,#05231ec7 0%,#04231b27 74%)}
+.root.night .visual20:after{background:linear-gradient(180deg,#031916d9,#05231ca8,#031915e6),radial-gradient(ellipse,#04221c94,transparent)}
+.root .mast20 .window img{object-position:center 54%;transition:opacity 1.35s,transform 11s linear}
+.root .mast20.moving20 .window img.show{transform:scale(1.08)}
+.mast20 video{transition:opacity 1s}
+.welcome20{max-width:810px;color:white;display:grid;justify-items:center;gap:14px}
+.welcome20 .script20{color:#ffdc97;font:28px/1.5 Amiri,serif;display:flex;align-items:center;gap:18px}
+.script20:before,.script20:after{content:'';width:66px;height:1px;background:#ffd38199}
+.root .welcome20 h1{font:500 clamp(56px,5.5vw,88px)/1.02 Playfair,Georgia,serif;letter-spacing:-.035em;color:#fffef8;margin:0}
+.root .welcome20 h1 em{display:block;font-style:normal;color:#ffdc98}
+.root[dir=rtl] .welcome20 h1,html[dir=rtl] .root .welcome20 h1{font-family:Amiri,serif;letter-spacing:0;line-height:1.25}
+.root .welcome20 p{font:400 clamp(16px,1.35vw,19px)/1.6 Inter,Arial,sans-serif;margin:0 auto;color:#fffdf6}
+.actions20{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.actions20 button{border-radius:40px;padding:14px 26px;min-height:48px;font-weight:600;background:#05221d63;border:1px solid #fffb}
+.actions20 button:first-child{background:#f6cf84;color:#10382f;border-color:#f6cf84}
+.root .mast20 .slideshow{bottom:82px;background:#031d19a8;padding:2px 9px;z-index:2}
+.root .mast20 .slideshow button{min-width:27px;height:33px;justify-content:center}
+.root .mast20 .slideshow button:last-child:before{display:none}
+.wave20{position:absolute;bottom:-1px;left:0;width:100%;height:68px;pointer-events:none}
+.root #prayers.board{margin-top:-51px;scroll-margin-top:86px;box-shadow:0 15px 42px #092d2310;border-radius:22px;border:1px solid var(--line);border-top:3px solid var(--gold)}
+.root .board .tile{border-radius:15px;border-color:var(--line)}
+.root .board .tile.active{background:linear-gradient(130deg,#006250,#074336)}
+.root .board .tile:not(.active){background:var(--card)}
+.root .board .up{background:var(--wash);border-radius:14px}
+.root .news{margin-block:34px}
+.root .news .iclQuick{margin:20px 0 0}
+.root .news .iclQuick>a{background:#075445;color:white;border:0}
+.root .center20,.root .center20 section{scroll-margin-top:98px}
+.center20 section{margin-block:clamp(40px,6vw,84px)}
+.center20 :is(.about20,.academy20,.visit20){display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.center20 .about20 img{width:100%;height:clamp(260px,26vw,365px);object-fit:cover;border-radius:100px 20px 20px 20px;box-shadow:9px 9px 0 var(--wash)}
+.center20 small{color:var(--accent);text-transform:uppercase;letter-spacing:.15em;font:650 12px/1.5 Inter,sans-serif}
+html[dir=rtl] .center20 small{letter-spacing:0;font-size:16px}
+.root .center20 h2{font:500 clamp(32px,3.4vw,50px)/1.2 Playfair,Georgia,serif;margin:12px 0 20px}
+.root .center20 p{color:var(--muted);font-size:17px;line-height:1.8;margin:12px 0}
+.center20 .link20,.center20 a{color:var(--accent);display:inline-flex;align-items:center;font-weight:650;min-height:44px;margin-inline-end:20px}
+.center20 :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+.cards20{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px}
+.cards20 details{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;box-shadow:0 4px 18px #052e2306}
+.cards20 summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:54px;font:22px/1.3 Georgia,serif}
+.cards20 summary::-webkit-details-marker{display:none}
+.cards20 i{padding:11px;background:var(--wash);border-radius:50%;color:var(--accent)}
+.cards20 b{margin-inline-start:auto;font-weight:400;color:var(--accent);font-size:26px;transition:transform .2s}
+.cards20 details[open] b{transform:rotate(45deg)}
+.cards20 details[open]{border-color:var(--gold)}
+.center20 .academy20{padding:clamp(26px,4vw,54px);border-radius:24px;color:#fffaf0;background:radial-gradient(ellipse at top left,#116457,#052f28 80%);border-top:3px solid #e1b364}
+.root .academy20 :is(h2,strong,p){color:inherit}
+.root .academy20 :is(.link20,small){color:#ffda91}
+.academy20 strong{font:26px Georgia,serif}
+.academy20 summary{cursor:pointer;min-height:42px;padding:10px 0;border-top:1px solid #ffffff36}
+.visit20 :is(iframe,.loadMap20){width:100%;min-height:260px;border-radius:22px;border:1px solid var(--line)}
+.visit20 .loadMap20{flex-direction:column;justify-content:center;background:repeating-linear-gradient(45deg,#b2954d12 0 1px,transparent 1px 30px),var(--wash);gap:16px;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+.root:not(.still) .seen20{animation:rise20 .56s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise20{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}
+.root:not(.still) :is(.cards20 details,.actions20 button,.nav20 .donate,.panel .item,.r16 .rCard,.loadMap20){transition:transform .24s ease,border-color .24s,box-shadow .24s}
+@media(hover:hover){.root:not(.still) :is(.cards20 details,.actions20 button,.nav20 .donate,.panel .item,.r16 .rCard,.loadMap20):hover{transform:translateY(-4px);box-shadow:0 9px 23px #01271e1c;border-color:var(--gold)}}
+}
+.root .panel .item{background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:72px}
+.root .panel .banner{border-radius:22px;border-bottom:3px solid var(--gold)}
+.root .r16{border-radius:26px;border-top:3px solid var(--gold);padding:clamp(12px,2vw,26px)}
+.r16 .rIntro{border-radius:18px;background:radial-gradient(ellipse at 50% 0,var(--faint),transparent 62%)}
+.root .r16 .rCard{border:1px solid var(--gold);background:linear-gradient(155deg,var(--paper),var(--faint))}
+.root .r16 .rCard>span{color:var(--gold)}
+.root .r16 .rCard:hover{background:var(--faint)}
+.root .r16 .desk17 .top17{border-bottom-color:var(--gold)}
+.root .r16 .desk17 .bottom17{border-top-color:var(--gold)}
+.root .hz section,.root .t11 #t11goals{border-top:3px solid var(--gold);border-radius:20px}
+#masjidTV{--bg:#faf8f1;--paper:#fffefa;--ink:#083d34;--accent:#895915}
+#masjidTV.nightTV{--bg:#061c19;--paper:#10302a;--ink:#fff8eb;--accent:#ffce76}
+#masjidTV .tvPanel{border:1px solid #dcba76;border-inline-start:1vmin solid #f6c66d;background:linear-gradient(108deg,#075949,#022c25);border-radius:2vmin}
+#masjidTV #tvCount{color:#ffda8d}
+#masjidTV #tvName{font-family:Georgia,serif}
+#masjidTV #tvRows>div{border-radius:1.5vmin}
+#masjidTV #tvRows .tvUpcoming{background:linear-gradient(110deg,#096555,#053c33);box-shadow:inset 0 0 0 .28vmin #e7bf78}
+@media(max-width:1190px){.root .nav20 nav{gap:12px;font-size:13px}.root .nav20{padding-inline:1.5vw!important}.nav20 .brand{font-size:15px}.root .nav20 .donate{padding:12px}.nav20 .brand svg{width:32px}.root .nav20 .flex{gap:6px}}
+@media(max-width:1080px) and (min-width:961px){.root .nav20 nav>button:first-child,.root .nav20 nav>button:nth-child(5){display:none}}
+@media(max-width:960px){
+.root .nav20 nav{display:none}
+.info20 .shell{height:32px;justify-content:space-between;gap:6px;font-size:12px}
+.info20 .shell a:not(:first-child),.info20 .shell>span{display:none}
+.info20 button{margin:0}
+.root header.clear20{top:32px}
+.root header.nav20{padding:10px 3%!important}
+.cards20{grid-template-columns:repeat(2,minmax(0,1fr))}
+.root .mast20{padding:128px 14px 135px;min-height:0}
+}
+@media(max-width:700px){
+.root .welcome20 h1{font-size:clamp(38px,10vw,56px)}
+.root .welcome20 p{font-size:14px;max-width:330px;line-height:1.5}
+.welcome20 .script20{font-size:21px;gap:12px}
+.script20:before,.script20:after{width:34px}
+.welcome20{gap:10px}
+.actions20{gap:8px;margin-top:5px}
+.actions20 button{padding:11px 15px;font-size:13px}
+.root .mast20{padding:111px 12px 108px}
+.root .mast20 .slideshow{bottom:53px;padding:0 4px}
+.root #prayers.board{margin-top:-34px}
+.wave20{height:46px}
+.cards20,.center20 :is(.about20,.visit20,.academy20){grid-template-columns:1fr;gap:16px}
+.root .center20 p{font-size:16px}
+.cards20 details{padding:13px 18px}
+.cards20 summary{font-size:20px}
+.root .nav20 .donate{padding:10px 13px}
+}
+@media(max-width:380px){.root .nav20 .brand{font-size:12px;gap:4px}.root .brand small{font-size:7px}.root .nav20 .donate svg{display:none}.root .nav20 .language{padding:5px}.root .nav20 .brand svg{width:24px}.root .nav20 .donate{padding:10px}}
+.root .mast20 .visual20:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--sky19),transparent);opacity:.065;pointer-events:none}
+.root .center20 .about20{margin-top:36px}
+.root .nav20 .moreLinks{width:min(660px,90vw);inset-inline:0}
+.root .nav20 .moreLinks button{color:var(--ink)}
+.root .nav20 .moreLinks button:hover{background:var(--wash)}
+html[dir=rtl] .root .center20 h2{font-family:Amiri,serif}
+html[dir=rtl] .root .nav20{padding-inline:max(22px,3vw)!important}
+@media(max-width:700px){
+html .root header.nav20,html[dir=rtl] .root header.nav20{box-sizing:border-box;left:0!important;right:0!important;transform:none!important;width:auto!important;padding-inline:10px!important}
+.root .nav20 .brand{gap:5px;font-size:14px}
+.root .nav20 .brand small{font-size:8px}
+.root .nav20 .donate{font-size:13px}
+.root .nav20 .round{min-width:33px}
+.root .nav20 .language{font-size:13px;padding:7px}
+}
+@media(max-width:380px){.root .nav20 .brand{font-size:12px}.root .nav20 .brand small{font-size:7px}.root .nav20 .language{font-size:12px;padding:5px}.root .nav20 .donate{font-size:12px;padding:9px}.root .nav20 .flex{gap:4px}}
+@media(max-width:960px){
+html[dir=rtl]{scrollbar-gutter:auto}
+html[dir=rtl] .root header.nav20{padding-left:18px!important;padding-right:10px!important}
+}

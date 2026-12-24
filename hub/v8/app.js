@@ -3,16 +3,16 @@ window.addEventListener('appinstalled',()=>{window.install19=null;window.dispatc
 let start19
 document.addEventListener('touchstart',e=>{
  const t=e.touches[0]
- start19=e.touches.length===1&&t.clientX>25&&t.clientX<innerWidth-25&&!e.target.closest('a,button,input,select,dialog,textarea,.monthPanel,.r16,.hz')&&e.target.closest('.arch,.boardtop')?t:null
+ start19=e.touches.length===1&&t.clientX>25&&t.clientX<innerWidth-25&&!e.target.closest('a,button,input,select,dialog,textarea,.monthPanel,.r16,.hz')&&e.target.closest('.mast20,.boardtop')?t:null
 },{passive:true})
 document.addEventListener('touchend',e=>{
  if(!start19)return
  const end=e.changedTouches[0],x=end.clientX-start19.clientX,y=end.clientY-start19.clientY;start19=null
  if(Math.abs(x)<60||Math.abs(x)<2*Math.abs(y)||(window.visualViewport?.scale||1)>1.01)return
  const delta=(x<0?1:-1)*(getComputedStyle(e.target).direction==='rtl'?-1:1)
- if(e.target.closest('.arch')){
+ if(e.target.closest('.mast20')){
   const imgs=[...document.querySelectorAll('.slideshow button[aria-pressed]')].slice(0,3)
-  imgs[(imgs.findIndex(x=>x.getAttribute('aria-pressed')==='true')+delta+3)%3]?.click()
+  if(!imgs.length)return;imgs[(imgs.findIndex(x=>x.getAttribute('aria-pressed')==='true')+delta+3)%3]?.click()
  }else if(e.target.closest('.boardtop')){
   const buttons=document.querySelectorAll('.boardtop .date button')
   buttons[delta>0?buttons.length-1:0]?.click()
@@ -29416,12 +29416,14 @@ Error generating stack: ` +
           "Home",
           "Prayer times",
           "Quran",
+          "Education",
+          "Services",
           "Islamic tools",
           "Community",
           "Menu",
         ].map((name) => {
           const label =
-              name === "Menu"
+              name==="Education"?(rtlMode?"التعليم":"Education"):name==="Services"?(rtlMode?"الخدمات":"Services"):name === "Menu"
                 ? "More"
                 : name === "Islamic tools"
                   ? "Tools"
@@ -30475,14 +30477,95 @@ go(hash==="#school"?"Weekend school":"Recreation Center");
  doc.documentElement.dataset.embedded='ready';
  frame.dataset.ready='true';
  };
- return uiEl('iframe',{key:id+ar,title:trL(name),className:'iclTool',src:'center.html?v=11&tool='+id,allow:'geolocation; accelerometer; gyroscope; magnetometer',onLoad:showTool,ref:frame=>{
- if(frame && !frame._iclReady){
+ return uiEl('iframe',{key:id+ar,title:trL(name),className:'iclTool',src:'center.html?v=20&tool='+id,allow:'geolocation; accelerometer; gyroscope; magnetometer',onLoad:showTool,ref:frame=>{
+ if(frame?.contentDocument?.documentElement?.dataset.embedded==='ready')frame.contentDocument.documentElement.classList.toggle('dark',dark);if(frame && !frame._iclReady){
   frame._iclReady=true;
   frame.addEventListener('icl-ready',showTool)
  }
  }});
 }
+const e20=u.default.createElement
+function night20(stamp){
+ const row=window.ICL_DAYS[window.ICL.keys[window.ICL.today()]]
+ const n=stamp/1000
+ return row?n<row[2]||n>=row[9]:matchMedia('(prefers-color-scheme: dark)').matches
+}
+function Info20({ar,go,time,count}){
+ const el=e20,tr=(en,a)=>ar?a:en
+ const date=new Intl.DateTimeFormat(ar?'ar':'en-US',{timeZone:'America/New_York',calendar:'islamic-umalqura',day:'numeric',month:'long',year:'numeric'}).format(new Date())
+ return el('div',{className:'info20'},el('div',{className:'shell'},
+  el('a',{href:'https://maps.google.com/?q=104+S+Chestnut+St+Lumberton+NC',target:'_blank',rel:'noopener'},tr('Lumberton, NC','لومبرتون')),
+  el('span',null,date),time.time>0&&el('button',{onClick:()=>go('Prayer times')},ar?trL(time.prayer)+' · '+trL(time.kind):time.prayer+' '+time.kind,el('b',{dir:'ltr'},count)),
+  el('a',{href:'tel:+19108023212',dir:'ltr'},'(910) 802-3212'),
+  el('a',{href:'https://www.facebook.com/IslamicCenterofLumberton',target:'_blank',rel:'noopener'},'Facebook'),
+  el('a',{href:'https://wa.me/19108023212',target:'_blank',rel:'noopener'},'WhatsApp')))
+}
+function Hero20({ar,go,A,i,n,r,t,sky}){
+ const el=e20,tr=(en,a)=>ar?a:en,clip=u.useRef(null),wrap=u.useRef(null)
+ const [src,setSrc]=u.useState(''),[playing,setPlaying]=u.useState(false)
+ u.useEffect(()=>{
+  if(t||navigator.connection?.saveData)return
+  let dead=false
+  fetch('hub/v8/hero20.json').then(v=>v.json()).then(({video})=>{
+   if(!dead&&/^[-a-z0-9_]+\.mp4$/i.test(video))setSrc('hub/v8/assets/'+video)
+  }).catch(()=>{})
+  return ()=>{dead=true}
+ },[t])
+ u.useEffect(()=>{
+  const video=clip.current
+  if(!video||!window.IntersectionObserver)return
+  const obs=new IntersectionObserver(([entry])=>{
+   if(n&&!t&&entry.isIntersecting)video.play().catch(()=>setPlaying(false))
+   else video.pause()
+  })
+  obs.observe(video);return()=>obs.disconnect()
+ },[src,n,t])
+ return el('section',{ref:wrap,className:'hero mast20 '+(n&&!t?'moving20':''),style:sky},
+  el('div',{className:'arch visual20','aria-hidden':true},
+   el('div',{className:'window'},oV.map((src,j)=>el('img',{key:src,src,alt:'',className:j===A?'show':'',fetchPriority:j===A?'high':'low'}))),
+   src&&!t&&el('video',{ref:clip,src,muted:true,playsInline:true,loop:true,preload:'none',onPlaying:()=>setPlaying(true),onError:()=>{setSrc('');setPlaying(false)},style:{opacity:playing?1:0}})),
+  el('div',{className:'welcome20'},
+   el('div',{className:'script20',dir:'rtl',lang:'ar'},'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'),
+   el('h1',null,tr('Islamic Center','المركز الإسلامي'),el('em',null,tr('of Lumberton','في لومبرتون'))),
+   el('p',null,tr('A place to pray, learn and gather in Lumberton, North Carolina.','مكان للصلاة والتعلّم واللقاء في لومبرتون، كارولاينا الشمالية.')),
+   el('div',{className:'actions20'},el('button',{onClick:()=>go('Prayer times')},tr('Prayer times','مواقيت الصلاة')),el('button',{onClick:()=>document.getElementById('explore20').scrollIntoView({behavior:t?'instant':'smooth'})},tr('Explore the center','اكتشف المركز')))),
+  el('div',{className:'slideshow'},!playing&&oV.map((src,j)=>el('button',{key:j,'aria-label':tr('Photo ','صورة ')+(j+1),'aria-pressed':j===A,onClick:()=>{r(false);i(j)}})),
+   !t&&el('button',{'aria-label':n?tr('Pause slideshow','إيقاف الصور'):tr('Play slideshow','تشغيل الصور'),onClick:()=>r(!n)},n?'Ⅱ':'▶')),
+  el('svg',{className:'wave20',viewBox:'0 0 1440 70',preserveAspectRatio:'none','aria-hidden':true},el('path',{fill:'var(--bg)',d:'M0 12 Q360 84 720 42 T1440 12 V70 H0Z'})))
+}
+function Center20({ar,go}){
+ const el=e20,tr=(en,a)=>ar?a:en,ref=u.useRef(null)
+ const [map,setMap]=u.useState(false)
+ const cards=[
+ ['Weekend school','مدرسة نهاية الأسبوع','Quran, Arabic and Islamic studies on Saturdays and Sundays. Tuition is $100 per month.','القرآن والعربية والدراسات الإسلامية يومي السبت والأحد. الرسوم ١٠٠ دولار شهريًا.','School registration','Register','التسجيل'],
+ ['Recreation Center','مركز الترفيه','Children can drop in to play between Maghrib and Isha. No registration or call is needed.','يمكن للأطفال اللعب بين المغرب والعشاء دون تسجيل أو اتصال مسبق.','Recreation Center','Recreation details','التفاصيل'],
+ ['Islamic guidance','الإرشاد الإسلامي','Visit anytime. The Sheikh is most often available around Maghrib and Isha.','يمكنك زيارتنا في أي وقت. غالبًا ما يتواجد الشيخ عند المغرب والعشاء.','Ask the Sheikh','Ask the Sheikh','اسأل الشيخ'],
+ ['New Muslims','المسلمون الجدد','Explore the basics of faith, purification and prayer at your own pace.','تعرّف على أساسيات الإيمان والطهارة والصلاة خطوة بخطوة.','New Muslim guide','Open the guide','افتح الدليل'],
+ ['Community events','فعاليات المجتمع','Find weekly gatherings, Friday prayer and activities for families.','تعرّف على اللقاءات الأسبوعية وصلاة الجمعة وأنشطة العائلات.','Events','View events','عرض الفعاليات'],
+ ['Islamic tools','الأدوات الإسلامية','Read the Quran, find the Qibla or follow morning and evening adhkar.','اقرأ القرآن وحدد القبلة وتابع أذكار الصباح والمساء.','Islamic tools','Explore tools','جميع الأدوات']]
+ u.useEffect(()=>{
+  if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen20');obs.unobserve(e.target)}}))
+  ref.current.querySelectorAll('section,details').forEach(x=>obs.observe(x))
+  return()=>obs.disconnect()
+ },[])
+ const action=(route,title)=>el('button',{className:'link20',onClick:()=>go(route)},title,ar?' ←':' →')
+ return el('div',{className:'shell center20',ref,id:'explore20'},
+ el('section',{className:'about20'},el('img',{src:'hub/v8/assets/front-hall.webp',alt:tr('Prayer hall in Lumberton','مصلى المركز في لومبرتون'),loading:'lazy'}),
+ el('div',null,el('small',null,tr('Welcome to our masjid','مرحبًا بكم في مسجدنا')),el('h2',null,tr('A place for every generation','مكان لكل الأجيال')),el('p',null,tr('Join us for daily prayers and Jumu’ah, bring your family to weekend school, or stop by to meet the community. First-time visitors are welcome.','شاركنا الصلوات اليومية وصلاة الجمعة، واصطحب أسرتك إلى مدرسة نهاية الأسبوع أو زرنا للتعرّف على المجتمع. نرحب بزيارتك الأولى.')),action('Contact',tr('Plan your visit','خطط لزيارتك')))),
+ el('section',{id:'services20'},el('small',null,tr('At the center','في المركز')),el('h2',null,tr('Programs & services','البرامج والخدمات')),
+ el('div',{className:'cards20'},cards.map(([en,a,desc,ad,route,cta,ac],j)=>el('details',{key:en},el('summary',null,el('i',null,el(Qc,{name:route,size:25})),el('span',null,tr(en,a)),el('b',{'aria-hidden':true},'+')),el('p',null,tr(desc,ad)),action(route,tr(cta,ac)))))),
+ el('section',{className:'academy20',id:'education20'},el('div',null,el('small',null,tr('Education','التعليم')),el('h2',null,tr('Weekend school','مدرسة نهاية الأسبوع')),el('p',null,tr('Quran • Arabic • Islamic studies','القرآن الكريم • اللغة العربية • الدراسات الإسلامية')),action('School registration',tr('Register a student','تسجيل طالب')),action('Parent portal',tr('Parent portal','بوابة أولياء الأمور'))),
+ el('div',null,el('strong',null,tr('Saturdays & Sundays','السبت والأحد')),el('p',null,tr('$100 per month · Pay through the donation page or in cash at the center.','١٠٠ دولار شهريًا · الدفع عبر صفحة التبرع أو نقدًا في المركز.')),el('details',null,el('summary',null,tr('How do I enroll my child?','كيف أسجّل طفلي؟')),el('p',null,tr('A parent or guardian submits the registration form. The center will follow up to confirm enrollment.','يُرسل ولي الأمر نموذج التسجيل وسيتواصل المركز لتأكيد التسجيل.'))))),
+ el('section',{className:'visit20'},el('div',null,el('small',null,tr('Come visit','تفضل بزيارتنا')),el('h2',null,tr('Find the masjid','موقع المسجد')),el('p',{dir:'ltr'},'104 South Chestnut Street, Lumberton, NC'),
+ el('a',{href:'https://maps.google.com/?q=104+S+Chestnut+St+Lumberton+NC',target:'_blank',rel:'noopener'},'Google Maps ↗'),el('a',{href:'https://maps.apple.com/?q=104+S+Chestnut+St+Lumberton+NC',target:'_blank',rel:'noopener'},'Apple Maps ↗'),action('Contact',tr('Contact us','تواصل معنا'))),
+ map?el('iframe',{src:'https://maps.google.com/maps?q=104+S+Chestnut+St+Lumberton+NC&output=embed',title:tr('Masjid location','موقع المسجد'),loading:'lazy',referrerPolicy:'no-referrer'}):el('button',{className:'loadMap20',onClick:()=>setMap(true)},el(T6,{size:32}),tr('Load interactive Google map','عرض خريطة جوجل التفاعلية'))))
+}
+
 function k7() {
+ const [scrolled20,setScroll20]=u.useState(false)
+ u.useLayoutEffect(()=>{const f=()=>setScroll20(scrollY>34);f();window.addEventListener('scroll',f,{passive:true});return()=>window.removeEventListener('scroll',f)},[])
+ 
       let [choice4, pick4] = u.useState(storedChoice),
         [current4, device4] = u.useState(deviceLocale),
         box4 = u.useRef(null),
@@ -30516,12 +30599,12 @@ function k7() {
         );
         document.documentElement.style.setProperty("--readingLead", lead4);
       }, [choice4, face4, lead4]);
-      let [a, e] = (0, u.useState)(!1),
+      let [manual20, e] = u.useState(null),
         [t, o] = (0, u.useState)(a3),
         [A, i] = (0, u.useState)(1),
         [n, r] = (0, u.useState)(!a3()),
         [s, l] = (0, u.useState)(!1),
-        [m, f] = (0, u.useState)(_k),
+        [m, f] = (0, u.useState)(_k),a=manual20??night20(m),
         [picked, h] = u.useState(null),
  todayIndex=window.ICL.today(),
  c=picked??Math.max(0,todayIndex),
@@ -30694,6 +30777,11 @@ function k7() {
       window.goto19=ra;
       function ra(Q) {
         if(Q==="Masjid display")return window.iclDisplay();
+        if(['Education','Services'].includes(Q)){
+         if(Ta!=='Home')ra('Home')
+         requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById(Q==='Services'?'services20':'education20')?.scrollIntoView({block:'start',behavior:t?'instant':'smooth'})))
+         return
+        }
         let N = Q === "Prayer times";
         if (Q === Ta || (N && Ta === "Home")) {
           N
@@ -30720,7 +30808,7 @@ function k7() {
       }, []),
         (0, u.useEffect)(() => {
           if (n && Ta === "Home" && !t) {
-            let Q = setInterval(() => i((N) => (N + 1) % 3), 8500);
+            let Q = setInterval(() => {if(!document.hidden&&document.querySelector(".mast20")?.getBoundingClientRect().bottom>0)i((N) => (N + 1) % 3)}, 8500);
             return () => clearInterval(Q);
           }
         }, [n, Ta, t]),
@@ -30808,127 +30896,7 @@ function k7() {
         Vo = uiEl(
           u.default.Fragment,
           null,
-          uiEl(
-            "section",
-            { className: "hero",style:sky19(todayIndex,m,a) },
-            uiEl("div", { className: "pattern" }),
-            uiEl(
-              "div",
-              { className: "shell inside" },
-              uiEl(
-                "div",
-                { className: "welcome" },
-                uiEl(
-                  "div",
-                  { className: "bism", lang: "ar", dir: "rtl" },
-                  "\u0628\u0650\u0633\u0652\u0645\u0650 \u0627\u0644\u0644\u064E\u0651\u0647\u0650 \u0627\u0644\u0631\u064E\u0651\u062D\u0652\u0645\u064E\u0670\u0646\u0650 \u0627\u0644\u0631\u064E\u0651\u062D\u0650\u064A\u0645\u0650",
-                ),
-                uiEl(
-                  "h1",
-                  null,
-                  "Islamic Center",
-                  uiEl("br", null),
-                  "of ",
-                  uiEl("em", null, "Lumberton"),
-                ),
-                uiEl(
-                  "div",
-                  { className: "loc" },
-                  uiEl(T6, { size: 19, weight: "duotone" }),
-                  "104 South Chestnut Street, Lumberton, NC",
-                ),
-                uiEl(
-                  "div",
-                  { className: "flex gap-3 items-center" },
-                  uiEl(
-                    "button",
-                    { className: "action", onClick: () => ra("Prayer times") },
-                    uiEl(d6, { size: 19 }),
-                    "Prayer times",
-                  ),
-                  Tt(
-                    "Directions",
-                    "https://maps.google.com/?q=104+S+Chestnut+St+Lumberton+NC",
-                  ),
-                ),
-              ),
-              uiEl(
-                Tn.div,
-                { className: "arch" },
-                uiEl(
-                  "svg",
-                  {
-                    viewBox: "0 0 600 570",
-                    preserveAspectRatio: "none",
-                    className: "frame",
-                  },
-                  uiEl(
-                    "defs",
-                    null,
-                    uiEl(
-                      "clipPath",
-                      { id: "portal", clipPathUnits: "objectBoundingBox" },
-                      uiEl("path", {
-                        d: "M0 1V.54C0 .29 .19 .18 .36 .105Q.46 .06 .5 0Q.54 .06 .64 .105C.81 .18 1 .29 1 .54V1Z",
-                      }),
-                    ),
-                  ),
-                  uiEl("path", {
-                    d: "M5 570V308C5 170 115 106 214 61Q271 34 300 4Q329 34 386 61C485 106 595 170 595 308V570",
-                    stroke: "currentColor",
-                    fill: "none",
-                    strokeWidth: "1.6",
-                  }),
-                  uiEl("path", {
-                    d: "M11 570V308C11 175 119 112 218 67Q271 41 300 13Q329 41 382 67C481 112 589 175 589 308V570",
-                    stroke: "currentColor",
-                    fill: "none",
-                    strokeDasharray: "2 4",
-                    strokeWidth: "2",
-                  }),
-                ),
-                uiEl(
-                  "div",
-                  { className: n ? "window zooming" : "window" },
-                  oV.map((Q, N) =>
-                    uiEl("img", {
-                      key: N,
-                      src: Q,
-                      "aria-hidden": A !== N,
-                      alt: "Prayer hall at the Islamic Center of Lumberton",
-                      className: A === N ? "show" : "",
-                    }),
-                  ),
-                ),
-                uiEl(
-                  "div",
-                  { className: "slideshow" },
-                  oV.map((Q, N) =>
-                    uiEl("button", {
-                      key: N,
-                      "aria-label": "Photo " + (N + 1),
-                      "aria-pressed": A === N,
-                      onClick: () => {
-                        (r(!1), i(N));
-                      },
-                    }),
-                  ),
-                  uiEl(
-                    "button",
-                    {
-                      "aria-label": "Toggle slideshow",
-                      onClick: () => {
-                        (r(!n), t && o(!1));
-                      },
-                    },
-                    n
-                      ? uiEl(Mc, { weight: "fill" })
-                      : uiEl(us, { weight: "fill" }),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          uiEl(Hero20,{ar:rtlMode,go:ra,A,i,n,r,t,sky:sky19(todayIndex,m,a)}),
           uiEl(
             "section",
             { id: "prayers", className: "shell board" },
@@ -31055,8 +31023,9 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
               ),
             ),
             Ot,
-            uiEl('div',{className:'iclQuick'},uiEl('a',{href:'https://givebutter.com/NfHi5l',rel:'noopener',target:'_blank'},rtlMode?'تبرع للمسجد':'Donate to the masjid'),uiEl('button',{onClick:()=>ra('Community')},rtlMode?'خدمات المركز':'Center services')),
+            uiEl('div',{className:'iclQuick'},uiEl('a',{href:'https://givebutter.com/NfHi5l',rel:'noopener',target:'_blank'},rtlMode?'تبرع للمسجد':'Donate to the masjid'),uiEl('button',{onClick:()=>ra('Services')},rtlMode?'خدمات المركز':'Center services')),
           ),
+          uiEl(Center20,{ar:rtlMode,go:ra}),
           uiEl(Footer19,{ar:rtlMode,go:ra}),
         ),
         NA =
@@ -31700,9 +31669,8 @@ Events: uiEl(
               V.repeat ? Bt(q) : q < 6 ? Bt(q + 1) : d(!1);
             },
           }),
-          uiEl(
-            "header",
-            { className: s && Ye ? "hide " : "" },
+          Ye&&uiEl(Info20,{ar:rtlMode,go:ra,time:Ha,count:b}),
+          uiEl("header",{className:"nav20 "+(Ye&&!scrolled20?"clear20":"solid20")},
             Ye
               ? uiEl(
                   "button",
@@ -31743,7 +31711,7 @@ Events: uiEl(
                 {
                   className: "round",
                   "aria-label": "Change theme",
-                  onClick: () => e(!a),
+                  onClick: () => e(manual20===null?!a:null),title:manual20===null?(rtlMode?"تغيير المظهر":"Change theme"):(rtlMode?"المظهر التلقائي":"Return to automatic theme"),
                 },
                 a ? uiEl(W6, null) : uiEl(k6, null),
               ),
