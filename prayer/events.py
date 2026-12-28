@@ -67,7 +67,22 @@ def parse(source):
     return events
 
 
+import runpy
+from pathlib import Path
+sheet = runpy.run_path(str(Path(__file__).resolve().parents[1]/'rajab1448.py'))
+
 def load():
+    today = datetime.now(ZONE).date()
+    upcoming = [str(today+timedelta(days=i)) for i in range(3)]
+    try:
+        source = widget_events()
+    except (OSError, ValueError):
+        if not all(d in sheet['days'] for d in upcoming):
+            raise
+        source = []
+    return sheet['correct'](source,upcoming)
+
+def widget_events():
     with urlopen(URL, timeout=30) as response:
         return parse(response.read().decode())
 
@@ -81,6 +96,8 @@ def export_month(html,dest):
         if len(cells)!=9:continue
         d=date(year,m,int(cells[0]))
         times=cells[3:]
+        if str(d) in sheet['days']:
+            times=[datetime.fromtimestamp(e['time'],ZONE).strftime('%I:%M') for e in sheet['printed'][str(d)] if e['kind']!='iqamah']
         if d.day!=len(rows)+1 or not all(re.fullmatch(r'\d{1,2}:[0-5]\d',x) for x in times):raise ValueError()
         rows.append([str(d)]+[x+(' AM' if i<2 else ' PM') for i,x in enumerate(times)])
     if len(rows)!=calendar.monthrange(year,m)[1]:raise ValueError()

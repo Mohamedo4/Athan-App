@@ -57,6 +57,9 @@ def build(site,refresh=True):
         daily.setdefault(key,{})[e['prayer'],e['kind']]=e['time']
     for key,row in daily.items():
         if all(s in row for s in slots): days[key]=[row[s] for s in slots]
+    from runpy import run_path
+    days.update(run_path('rajab1448.py')['days'])
+    (target/'calendar.json').write_text(json.dumps(days,sort_keys=True,separators=(',',':')))
     (target/'days.js').write_text('window.ICL_DAYS='+json.dumps(days,sort_keys=True,separators=(',',':'))+';')
     original=Path('center-template.html').read_text()
     import os
