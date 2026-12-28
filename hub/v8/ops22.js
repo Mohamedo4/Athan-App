@@ -11,8 +11,8 @@ async function call(name,body={}){
  const t=await r.text();return t?JSON.parse(t):null
 }
 function slot(e){
- const ms=e.time*1000,s=settings['prayer-'+day(ms)],t=s?.[e.prayer]
- if(e.kind!=='iqamah'||!t)return e.time
+ const ms=e.time*1000,s=settings['prayer-'+day(ms)],t=s?.[e.kind==='athan'?e.prayer+'Athan':e.prayer]
+ if(typeof t!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(t))return e.time
  const delta=minute(t)-minute(hm.format(ms))
  return e.time+delta*60
 }

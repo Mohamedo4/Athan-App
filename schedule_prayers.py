@@ -68,10 +68,10 @@ def messages(events,now,app,settings=None):
         a=AR[NAMES.index(name)]
         k=event['kind']
         ts=event['time']
-        if k=='iqamah':
+        if k in ('athan','iqamah'):
             local=datetime.fromtimestamp(ts,ZONE)
-            custom=settings.get('prayer-'+local.date().isoformat(),{}).get(name)
-            if custom:
+            custom=settings.get('prayer-'+local.date().isoformat(),{}).get(name+'Athan' if k=='athan' else name)
+            if custom and __import__('re').fullmatch('([01][0-9]|2[0-3]):[0-5][0-9]',str(custom)):
                 hour,minute=map(int,custom.split(':'))
                 ts=int(local.replace(hour=hour,minute=minute).timestamp())
         if k=='athan' and due(ts-600):

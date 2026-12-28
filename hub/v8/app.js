@@ -31748,6 +31748,7 @@ Events: uiEl(
                 Tn.main,
                 {
                   className: "panel",
+                  "data-static24": /Quran|Mushaf|Memoriz|Hifz|Tafsir|Prayer|Timetable|Athan|Masjid TV|Adhkar/i.test(Ta)?'':undefined,
                   key: Ta,
                   initial: t ? !1 : { opacity: 0.65, x: fa.back ? -12 : 12 },
                   animate: { opacity: 1, x: 0 },

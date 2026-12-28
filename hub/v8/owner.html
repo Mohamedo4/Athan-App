@@ -109,7 +109,7 @@ body{max-width:1380px}
 <p>Both fields empty removes the selected notice. This changes the website only. Do not include private information.</p>
 <button>Review homepage update</button><output role="status"></output></form></details>
 </div></section></main>
-<script src="days.js"></script><script>
+<script src="days.js"></script><script src="times24.js"></script><script>
 const q=s=>document.querySelector(s)
 let logout=null
 q('#login').onsubmit=async e=>{
@@ -316,22 +316,13 @@ q('#login').onsubmit=async e=>{
     if(!Object.keys(sums).length)add(text22('No section activity yet.'))
    }
   }else if(visible==='prayer'){
-   add(text22('Choose a date in the published timetable. Blank times use the official timetable. Updates apply to the website and display. Already queued push alerts will not change.'))
-   const names=['Fajr','Dhuhr','Asr','Maghrib','Isha','Friday']
-   const f=form22('Lumberton · Eastern time',[['date','Effective day','date'],...names.map(n=>[n,n==='Friday'?'Friday khutbah':n+' iqamah','time',true])],{date:day22()},v=>{
-    const day=new Date(v.date+'T12:00Z')
-    if(v.Friday&&day.getUTCDay()!==5)throw Error('Choose a Friday for khutbah.')
-    if(v.Friday&&(v.Friday<'11:00'||v.Friday>'15:30'))throw Error('Check the Friday time.')
-    if(!window.ICL_DAYS?.[v.date])throw Error('No timetable for this date.')
-    for(const [i,j] of [0,3,5,7,9].entries()){
-     const a=v[names[i]],d=window.ICL_DAYS[v.date]
-     if(a&&(a<local(d[j]*1000).slice(11)||a>=(j===9?'23:59':local(d[j+2]*1000).slice(11))))throw Error('Check '+names[i]+' against the athan and next prayer.')
-    }
-    if(confirm('Publish these time changes for '+v.date+'?'))return store22('public','prayer')(v)
-   },'Review and publish')
-   const update=()=>{const d=f.elements.date.value,v=find22('public','prayer-'+d);names.forEach(n=>f.elements[n].value=v[n]||'')}
-   f.elements.date.onchange=update;update()
-   for(const r of items('public').filter(x=>x.id.startsWith('prayer-')))add(row22(Object.entries(r.value).filter(x=>x[1]).map(x=>x.join(' ')).join(' · '),btn('Edit',()=>{f.elements.date.value=r.value.date;update();f.scrollIntoView()}),remove22('public',r.id)))
+   add(window.times24(d=>find22('public','prayer-'+d),async rows=>{
+    let n=0
+    try{for(const value of rows){await api22('save',{bucket:'public',id:'prayer',value});n++}}
+    catch(err){throw Error(n+' of '+rows.length+' dates saved. '+err.message)}
+    await load22();draw22();say22(n+' date(s) published.')
+   },day22()))
+   for(const r of items('public').filter(x=>x.id.startsWith('prayer-')))add(row22(r.value.date+' · Restore all base times for this day',remove22('public',r.id)))
   }else if(visible==='tv'){
    form22('Display settings',[['mode','Color mode',['Local control','Light','Night']],['quiet','Dim minutes after iqamah',['Local control','0','5','10','15','20']],['speed','Announcement rotation in seconds',['12','20','30','45']],['slides','Photo in announcement area',['Off','On']]],cfg,store22('public','tv'))
    add(text22('Prayer prompts take priority. Photos use the three public homepage slots. Online screens check settings about once a minute.'),btn('Create a TV post',()=>{edit();tab('posts');fields.target.value='TV'}))

@@ -223,7 +223,14 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   const group=node('div',undefined,'jump17'),actions=node('div',undefined,'opts17')
   group.append(sura,ayah,juz,page);actions.append(pages,style,paper)
   back.textContent=t('‹ Exit','خروج ›')
-  head.append(back,group,actions)
+  const quiet=button('',()=>{save('focus24',!modal.classList.contains('focus24'));setQuiet(!modal.classList.contains('focus24'))},'quiet24')
+  function setQuiet(on){
+   modal.classList.toggle('focus24',on)
+   quiet.textContent=on?t('Show tools','الأدوات'):t('Focus','تركيز')
+   quiet.setAttribute('aria-pressed',String(on))
+  }
+  setQuiet(get('focus24',true))
+  head.append(back,group,actions,quiet)
   const flag=button('',()=>toggle(pos),'flag17'),info=node('span','','ref17')
   const status=node('span','','status17');status.setAttribute('role','status')
   const down=button('−',()=>magnify(-1)),up=button('+',()=>magnify(1))
