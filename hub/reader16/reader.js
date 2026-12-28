@@ -65,7 +65,7 @@ function colorText(el,text,ar){
 window.mountLumberReader=(host,ar,dark,go,jump)=>{
  const t=(en,arabic)=>ar?arabic:en
  let cleanup=()=>{},dead=false,version=0,active,scrollTimer,marks=get('marks',[]),last=get('last',0),completed=get('done',[])
- let size=get('size',matchMedia('(max-width:849px)').matches?34:30),space=get('space',matchMedia('(max-width:849px)').matches?2.5:2),theme=get('theme',dark?'night':'paper'),translated=get('en',false),taj=get('taj',false),speaker=get('speaker',0)
+ let size=get('size',matchMedia('(max-width:849px)').matches?36:30),space=get('space',matchMedia('(max-width:849px)').matches?2.5:2),theme=get('theme',dark?'night':'paper'),translated=get('en',false),taj=get('taj',false),speaker=get('speaker',0)
  let audio=node('audio'),ahead=node('audio'),body=node('div',undefined,'rBody'),message=node('p','','rStatus')
  audio.controls=true;audio.preload='none';ahead.preload='auto';message.setAttribute('role','status')
  const say=v=>message.textContent=v
@@ -78,9 +78,9 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
  credit.prepend(offline,' · ')
  host.replaceChildren(message,body,credit)
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=30',{scope:'./',updateViaCache:'none'}).then(async reg=>{
+  navigator.serviceWorker.register('./sw.js?v=32',{scope:'./',updateViaCache:'none'}).then(async reg=>{
    await navigator.serviceWorker.ready
-   const ok=await caches.has('lumberton-reader-30')
+   const ok=await caches.has('lumberton-reader-32')
    offline.textContent=ok?t('Arabic text saved offline','النص العربي محفوظ دون اتصال'):t('Online text','النص متاح عبر الإنترنت')
   }).catch(()=>offline.textContent=t('Offline save unavailable','تعذّر الحفظ'))
  }else offline.textContent=t('Internet required','يلزم الاتصال')
@@ -431,7 +431,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
     const flowing=!wide.matches&&size29.value!=='fit'
     modal.classList.toggle('flow29',flowing)
     if(flowing){
-     modal.style.setProperty('--arabic29',size29.value==='xl'?'38px':'31px')
+     modal.style.setProperty('--arabic29',size29.value==='xl'?'40px':'35px')
      return
     }
    if(dead||version!==token)return
@@ -462,7 +462,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   function label30(){auto30.textContent=get('hide30',true)?t('Auto-hide on','إخفاء تلقائي'):t('Auto-hide off','إظهار دائم');auto30.setAttribute('aria-pressed',get('hide30',true))}
   label30();actions.append(auto30)
   modal.addEventListener('keydown',()=>{keyboard30=true;wake30()},true)
-  modal.addEventListener('pointerdown',e=>{keyboard30=false;if(e.target!==revealTools30)wake30()})
+  modal.addEventListener('pointerdown',e=>{keyboard30=false;if(e.target!==revealTools30&&!modal.classList.contains('rest30'))wake30()})
   modal.addEventListener('click',wake30);wake30()
 
   modal.oncancel=e=>{e.preventDefault();choice()}

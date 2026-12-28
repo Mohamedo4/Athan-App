@@ -1,0 +1,20 @@
+body main{line-height:1.65}
+body main :is(.box,.times24,.pane>form,.metrics){margin-block:22px}
+body main :is(.box,.times24){padding:clamp(16px,2.2vw,30px);border-radius:18px;box-shadow:0 5px 18px #001b1410}
+body main :is(.entry,.row,.pair,.metrics,.fields24,.tabs28,.rule28){gap:14px;align-items:center}
+body main .entry{padding-block:16px;flex-wrap:wrap;overflow-wrap:anywhere}
+body main :is(.pair,.fields24){align-items:start}
+body main label{display:grid;gap:6px;margin-block:10px;min-width:0;line-height:1.5}
+body main :is(input:not([type=checkbox],[type=radio]),textarea,select,button),body aside button{min-height:48px;font-size:16px;max-width:100%;box-sizing:border-box}
+body main :is(h2,h3){line-height:1.35;margin-block:12px 16px}
+body main :is(.muted,p){line-height:1.7;max-width:72ch}
+body main :is(input,select,textarea):focus-visible,body button:focus-visible{outline:3px solid #ebc372;outline-offset:3px}
+body main .times24 pre{line-height:1.8;padding-inline:8px}
+@media(max-width:680px){
+ body main :is(.pair,.fields24,.rule28){grid-template-columns:1fr}
+ body main :is(.row,.tabs28){flex-wrap:wrap;gap:10px}
+ body main .tabs28 button{flex:1 1 108px}
+ body main .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body main .times24{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){body :is(button,aside,nav,input,select){transition:none!important;animation:none!important}}

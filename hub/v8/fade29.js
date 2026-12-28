@@ -77,5 +77,5 @@ for(const type of ['pageshow','icl-settings22','storage'])addEventListener(type,
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){cancelAnimationFrame(frame);frame=0;scan()}})
 if(media.addEventListener)media.addEventListener('change',scan);else media.addListener(scan)
 document.fonts?.ready.then(scan);scan()
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=30',{scope:'./',updateViaCache:'none'}).catch(()=>{})
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=32',{scope:'./',updateViaCache:'none'}).catch(()=>{})
 })()

@@ -422,7 +422,15 @@
         const text = el("div", null, "entryT10");
         text.translate = false;
         const count = lines.join(" ").split(/\s+/).length;
-        for (const line of lines) text.append(el("p", line));
+        for(const line of lines){
+          if(typeof Intl.Segmenter!=='function'||line.length<340){text.append(el('p',line));continue}
+          let paragraph=''
+          for(const part of new Intl.Segmenter(lang,{granularity:'sentence'}).segment(line)){
+            paragraph+=part.segment
+            if(paragraph.length>=265){text.append(el('p',paragraph));paragraph=''}
+          }
+          if(paragraph)text.append(el('p',paragraph))
+        }
         content.append(text);
         if (!deep && count > (lang === "ar" ? 140 : 155)) {
           // Only control visibility. No paraphrasing or truncation of the underlying commentary.

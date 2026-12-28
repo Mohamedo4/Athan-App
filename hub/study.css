@@ -16,3 +16,12 @@ dialog.study{width:min(94vw,45rem);padding:clamp(1rem,4vw,2.3rem);overscroll-beh
 #alert-box{position:fixed;z-index:100;top:1rem;left:50%;transform:translateX(-50%);background:#073936;color:white;border:2px solid #ebc176;border-radius:1rem;box-shadow:0 10px 36px #0004;padding:1rem;width:min(94%,26rem)}
 #alert-box button{background:none;color:white;border:0;font-size:1.4rem;float:inline-end}
 #marks button,#verses button{font-size:.9rem;padding:.45rem .65rem}
+
+#dhikr.study #phrases>section{padding:26px 4px;border-bottom:1px solid var(--line);margin-block:0;line-height:1.75;scroll-margin-top:72px}
+#dhikr.study #phrases>section p[lang=ar]{font-size:clamp(27px,5.8vw,34px);line-height:2.15;letter-spacing:normal;word-spacing:.14em;margin:18px 0;text-align:right}
+#dhikr.study #phrases>section>strong{display:inline-block;margin-inline-end:14px;font-size:18px}
+#dhikr.study #phrases>section :is(button,summary),#jump-dhikr{min-height:48px;font-size:16px;margin-block:6px}
+#dhikr.study #phrases>section button{margin-inline-end:10px}
+#dhikr.study #phrases>section.complete p{opacity:1}
+#dhikr.study #phrases>section details{margin-top:14px}
+#dhikr.study :is(p,select){max-width:100%;overflow-wrap:break-word}

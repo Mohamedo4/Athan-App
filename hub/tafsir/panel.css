@@ -134,3 +134,11 @@
   font-size: 1.5rem;
   line-height: 2;
 }
+
+.iclT10 .entryT10,.iclT10 .bodyT10{max-width:64ch;margin-inline:auto}
+.iclT10 .entryT10 p,.iclT10 .bodyT10>p{font-size:1.1rem;line-height:1.8;word-spacing:.045em;margin:1.15em auto;white-space:pre-line}
+.iclT10[lang=ar] .entryT10 p,.iclT10 .bodyT10 .quoteT10,.iclT10 .entryT10 p:lang(ar){font-size:1.55rem;line-height:2.15;letter-spacing:normal;word-spacing:.12em}
+.iclT10 :is(.navT10,.stepT10,.langT10){gap:10px;margin-block:16px}
+.iclT10 :is(button,select),#commentary .iclT10 :is(button,select){min-height:48px;font-size:16px}
+.iclT10 .titleT10{line-height:1.5;margin-block:22px 12px}
+.iclT10 .creditT10{line-height:1.65}
