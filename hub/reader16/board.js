@@ -1,6 +1,6 @@
 (()=>{
 let config21
-async function feed21(surface){
+window.feed30=feed21;async function feed21(surface){
  try{
   if(!config21?.url)config21=await (await fetch('hub/config.json',{cache:'no-store'})).json()
   const {url,key}=config21

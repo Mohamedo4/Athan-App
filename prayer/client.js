@@ -78,6 +78,7 @@ var originals22=[];
   let serial=0, session=null, expiry
   const panel=el('linked-tests')
   const remoteStatus=(en,arabic)=>{if(panel)el('remote-status').textContent=msg(en,arabic)}
+  window.push30=()=>({ready:!!push,active:!!device()&&window.Notification?.permission==='granted',athan:options.athan,iqamah:options.iqamah})
   const device=()=>subscribed()?push?.User.PushSubscription.id||'':''
   const explain=(code)=>{
     switch(code){

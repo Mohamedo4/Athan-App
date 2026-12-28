@@ -65,7 +65,7 @@ function colorText(el,text,ar){
 window.mountLumberReader=(host,ar,dark,go,jump)=>{
  const t=(en,arabic)=>ar?arabic:en
  let cleanup=()=>{},dead=false,version=0,active,scrollTimer,marks=get('marks',[]),last=get('last',0),completed=get('done',[])
- let size=get('size',30),space=get('space',2),theme=get('theme',dark?'night':'paper'),translated=get('en',false),taj=get('taj',false),speaker=get('speaker',0)
+ let size=get('size',matchMedia('(max-width:849px)').matches?34:30),space=get('space',matchMedia('(max-width:849px)').matches?2.5:2),theme=get('theme',dark?'night':'paper'),translated=get('en',false),taj=get('taj',false),speaker=get('speaker',0)
  let audio=node('audio'),ahead=node('audio'),body=node('div',undefined,'rBody'),message=node('p','','rStatus')
  audio.controls=true;audio.preload='none';ahead.preload='auto';message.setAttribute('role','status')
  const say=v=>message.textContent=v
@@ -78,9 +78,9 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
  credit.prepend(offline,' · ')
  host.replaceChildren(message,body,credit)
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=22',{scope:'./',updateViaCache:'none'}).then(async reg=>{
+  navigator.serviceWorker.register('./sw.js?v=30',{scope:'./',updateViaCache:'none'}).then(async reg=>{
    await navigator.serviceWorker.ready
-   const ok=await caches.has('lumberton-reader-21')
+   const ok=await caches.has('lumberton-reader-30')
    offline.textContent=ok?t('Arabic text saved offline','النص العربي محفوظ دون اتصال'):t('Online text','النص متاح عبر الإنترنت')
   }).catch(()=>offline.textContent=t('Offline save unavailable','تعذّر الحفظ'))
  }else offline.textContent=t('Internet required','يلزم الاتصال')
@@ -104,6 +104,41 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
  let panelOpen=false,loopVerse=false
  const pad18=k=>String(k).padStart(3,'0')
  const verseURL=i=>'https://everyayah.com/data/'+voice[speaker][0]+'/'+pad18(all[i].n)+pad18(all[i].a)+'.mp3'
+ function range30(track,i){
+  const pair=track.range30
+  return pair&&i===pair[1]&&all[i]?.n===all[pair[0]].n?pair[0]:null
+ }
+ function audio30(parent,start){
+  const opener=button(t('Playback','التشغيل'),()=>{
+   const track=audio,i=active??pos,verses=by[all[i].n],d=node('dialog',undefined,'play30')
+   const title=t('Playback','التشغيل')+' · '+name(all[i].n)
+   d.setAttribute('aria-label',title);d.append(node('strong',title))
+   const field=(label,items,initial,fn=()=>{})=>{
+    const l=node('label',label),s=pick(label,items,initial,fn);l.append(s);d.append(l);return s
+   }
+   field(t('Speed','السرعة'),[.75,1,1.15,1.25,1.5].map(v=>[v,v+'×']),track.defaultPlaybackRate,x=>{track.defaultPlaybackRate=track.playbackRate=+x;save('rate30',+x)})
+   const status=node('p');status.setAttribute('role','status')
+   const time=()=>{status.textContent=track.until30>Date.now()?t('Pause at ','إيقاف عند ')+new Date(track.until30).toLocaleTimeString():''}
+   field(t('Sleep timer','مؤقت النوم'),[[0,t('Off','متوقف')],...[5,15,30,45,60].map(m=>[m,m+t(' min',' دقيقة')])],track.until30>Date.now()?track.minutes30:0,x=>{
+    clearTimeout(track.timer30);track.minutes30=+x;track.until30=+x?Date.now()+60000*x:0
+    if(+x)track.timer30=setTimeout(()=>{track.pause();track.until30=0;time()},60000*x)
+    time()
+   })
+   d.append(status);time()
+   const choices=verses.map(a=>[a.i,a.a]),pair=track.range30
+   const begin=field(t('Repeat from ayah','بداية التكرار'),choices,pair?.[0]??i),end=field(t('Through ayah','نهاية التكرار'),choices,pair?.[1]??i)
+   const close=()=>d.close()
+   d.append(button(t('Play on repeat','تشغيل متكرر'),()=>{
+    if(+end.value<+begin.value){status.textContent=t('End must follow start.','تحقق من ترتيب الآيات.');return}
+    loopVerse=false;track.range30=[+begin.value,+end.value];close();start(+begin.value)
+   }),button(t('Stop repeating','إلغاء التكرار'),()=>{track.range30=null;loopVerse=false;close()}),button(t('Done','تم'),close))
+   d.onclose=()=>{d.remove();opener.focus();if(parent.classList.contains('desk17'))parent.querySelector('.repeat18')?.setAttribute('aria-pressed',String(loopVerse))}
+   parent.append(d);d.showModal()
+  })
+  return opener
+ }
+
+ audio.defaultPlaybackRate=audio.playbackRate=get('rate30',1)
  let mode='choice',pos=last,zoom=1
  const reset=()=>{cleanup();host.dataset.theme=theme;cleanup=()=>{};version++;clearTimeout(scrollTimer);stop();say('');body.replaceChildren()}
  const focus=()=>{body.tabIndex=-1;body.focus({preventScroll:true});if(host.getBoundingClientRect().top<0)host.scrollIntoView({block:'start',behavior:'instant'})}
@@ -132,6 +167,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   function start(){track.play().catch(fail)}
   track.onplay=track.onpause=refresh;track.onerror=fail
   track.onended=()=>{
+   if(range30(track,index)!=null){index=range30(track,index);remember(index);track.src=verseURL(index);refresh();start();return}
    if(!loopVerse&&all[index+1]?.n!==all[index].n){refresh();return}
    if(!loopVerse)index++
    remember(index);track.src=verseURL(index);refresh();start()
@@ -191,6 +227,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   if(window.transfer19){
    audio=window.transfer19;window.transfer19=null;active=i;panelOpen=true
   }
+  if(audio.range30&&all[audio.range30[0]].n!==all[i].n)audio.range30=null
   const v=all[i],bar=node('div',undefined,'rBar'),nav=node('div',undefined,'rBar')
   const back=button(t('‹ Modes','الأنماط ›'),choice)
   const paper=pick(t('Appearance','المظهر'),[['paper',t('Light','نهاري')],['warm',t('Sepia','ورقي')],['night',t('Night','ليلي')]],theme,x=>{host.dataset.theme=x;if(key==='page')save('bookTheme',x);else{theme=x;save('theme',x)}})
@@ -249,13 +286,13 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   const togglePlay=button('',()=>{if(audio.paused)playHere(pos);else audio.pause()},'play18')
   const before=button('‹',()=>advance(pos-1,!audio.paused)),after=button('›',()=>advance(pos+1,!audio.paused))
   tip(before,t('Previous ayah','الآية السابقة'));tip(after,t('Next ayah','الآية التالية'))
-  const repeat=button('↻',()=>{loopVerse=!loopVerse;syncPlayer()},'repeat18')
+  const repeat=button('↻',()=>{audio.range30=null;loopVerse=!loopVerse;syncPlayer()},'repeat18')
   tip(repeat,t('Repeat this ayah','تكرار الآية'))
   const transport=node('div',undefined,'transport18');transport.dir='ltr'
   transport.append(before,togglePlay,after)
   const now=node('span','','now18'),note=node('span','','note18')
   note.setAttribute('role','status')
-  controls.append(reciter,transport,repeat,now,note)
+  controls.append(reciter,transport,repeat,audio30(modal,i=>advance(i,true)),now,note)
   strip.append(meta,controls)
   let ticket=0
   function syncPlayer(){
@@ -309,7 +346,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   audio.onerror=failure
   audio.onended=()=>{
    if(dead||version!==token||active==null)return
-   if(loopVerse)playHere(active)
+   if(range30(audio,active)!=null)advance(range30(audio,active),true);else if(loopVerse)playHere(active)
    else if(all[active+1]?.n===all[active].n)advance(active+1,true)
    else{syncPlayer();note.textContent=t('End of surah','نهاية السورة')}
   }
@@ -321,10 +358,24 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   const guide=node('span',t('Tap a verse number to bookmark it','اضغط رقم الآية لحفظها'))
   const source=node('a','Tanzil');source.href='https://tanzil.net/';source.target='_blank';source.rel='noopener'
   meta.append(info,status,guide,source)
-  stage.append(spread);modal.append(head,stage,strip,foot)
+  const size29=pick(t('Page text','حجم النص'),[['fit',t('Full page','صفحة كاملة')],['large',t('Large','كبير')],['xl',t('Extra large','كبير جداً')]],get('mobile29','large'),x=>{
+    save('mobile29',x);zoom=1;fit();reveal29(pos)
+   })
+   size29.classList.add('size29');head.append(size29)
+   function reveal29(i){
+    requestAnimationFrame(()=>{
+     if(!modal.open||!modal.classList.contains('flow29')||pos!==i)return
+     const el=bits.find(b=>+b.dataset.i===i)
+     if(!el)return
+     const a=el.getClientRects()[0],s=stage.getBoundingClientRect()
+     if(a&&(a.top<s.top||a.bottom>s.bottom))stage.scrollTop+=a.top-s.top-28
+    })
+   }
+   stage.append(spread);modal.append(head,stage,strip,foot)
   body.replaceChildren(modal);modal.showModal()
   const rows=[],bits=[],markers=[]
   function select(i,highlight=true){
+   if(i!==pos)reveal29(i)
    pos=i;remember(i)
    const a=all[i],has=marks.includes(i)
    info.textContent=label(i)
@@ -369,6 +420,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
      }
     }else if(line< -200)ink.textContent=by[-line-200][0].bism
     else if(line<0){ink.textContent=names[-line-1][1];row.classList.add('chapter17')}
+    if(line< -200)row.classList.add("bism29")
     row.append(ink);panel.append(row);rows.push([row,ink,p>2&&Array.isArray(line)&&line.length>5])
    }
    sheet.append(title,panel,node('div','۞  '+num(p)+'  ۞','folio17'));spread.append(sheet)
@@ -376,6 +428,12 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   select(v.i,marks.includes(v.i)||v.i!==pt[v.p-1])
   function magnify(d){zoom=Math.min(2.5,Math.max(1,zoom+d*.25));fit()}
   function fit(){
+    const flowing=!wide.matches&&size29.value!=='fit'
+    modal.classList.toggle('flow29',flowing)
+    if(flowing){
+     modal.style.setProperty('--arabic29',size29.value==='xl'?'38px':'31px')
+     return
+    }
    if(dead||version!==token)return
    const width=Math.floor(Math.min((stage.clientWidth-4)/(dual?2:1),(stage.clientHeight-4)*.735)*zoom)
    spread.style.width=width*(dual?2:1)+'px';spread.style.height=Math.floor(width/.735)+'px'
@@ -384,17 +442,33 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
    rows.forEach(([,x],j)=>x.style.transform='scaleX('+ratios[j]+')')
   }
   const resize=new ResizeObserver(fit);resize.observe(stage)
-  fit();document.fonts.ready.then(fit)
+  fit();reveal29(pos);document.fonts.ready.then(()=>{fit();reveal29(pos)})
   const change=()=>{zoom=1;open('page',pos)}
   wide.addEventListener('change',change)
   let start=null
   stage.addEventListener('touchstart',e=>{start=e.touches.length===1&&zoom===1&&(window.visualViewport?.scale||1)<=1.01?e.touches[0]:null},{passive:true})
   stage.addEventListener('touchend',e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;start=null;if(Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(dy))arrows(dx>0?1:-1)},{passive:true})
   modal.onkeydown=e=>{e.stopPropagation();if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();arrows(e.key==='ArrowLeft'?1:-1)}}
+  let idle30,keyboard30=false
+  const revealTools30=button(t('Show controls','إظهار الأدوات'),()=>{wake30();back.focus({preventScroll:true})},'wake30')
+  modal.append(revealTools30)
+  function wake30(){
+   clearTimeout(idle30);modal.classList.remove('rest30')
+   idle30=setTimeout(()=>{
+    if(modal.open&&!panelOpen&&!modal.querySelector('dialog[open]')&&!modal.querySelector('select:focus')&&!keyboard30&&get('hide30',true))modal.classList.add('rest30')
+   },5500)
+  }
+  const auto30=button('',()=>{save('hide30',!get('hide30',true));label30();wake30()})
+  function label30(){auto30.textContent=get('hide30',true)?t('Auto-hide on','إخفاء تلقائي'):t('Auto-hide off','إظهار دائم');auto30.setAttribute('aria-pressed',get('hide30',true))}
+  label30();actions.append(auto30)
+  modal.addEventListener('keydown',()=>{keyboard30=true;wake30()},true)
+  modal.addEventListener('pointerdown',e=>{keyboard30=false;if(e.target!==revealTools30)wake30()})
+  modal.addEventListener('click',wake30);wake30()
+
   modal.oncancel=e=>{e.preventDefault();choice()}
   if(panelOpen)select(v.i)
   if(autoPlay)playHere(v.i)
-  cleanup=()=>{audio.onpause=audio.onplay=audio.onerror=audio.onplaying=audio.onended=null;clearTimeout(timer);resize.disconnect();wide.removeEventListener('change',change);modal.close()}
+  cleanup=()=>{clearTimeout(idle30);audio.onpause=audio.onplay=audio.onerror=audio.onplaying=audio.onended=null;clearTimeout(timer);resize.disconnect();wide.removeEventListener('change',change);modal.close()}
  }
  function read(v,updateNav){
   const n=v.n,list=by[n],token=version,rows=[],scroll=node('div',undefined,'rScroll')
@@ -412,7 +486,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   options.append(legend)
   const voiceSelect=pick(t('Reciter','القارئ'),voice.map(([code,e,a],j)=>[j,ar?a:e]),speaker,x=>{speaker=+x;save('speaker',speaker);if(!audio.paused)play(active??pos);else cue(pos)})
   const verse=pick(t('Ayah','الآية'),list.map(a=>[a.i,t('Ayah ','آية ')+a.a]),v.i,x=>{audio.pause();cue(+x);locate(+x)})
-  playbar.append(voiceSelect,verse,button(t('Surah tafsir','تفسير السورة'),()=>tafsir(0)))
+  playbar.append(audio30(body,play),voiceSelect,verse,button(t('Surah tafsir','تفسير السورة'),()=>tafsir(0)))
   const dlg=node('dialog',undefined,'rDialog'),close=button(t('Close ×','إغلاق ×'),()=>dlg.close()),panel=node('div')
   dlg.onkeydown=e=>{if(e.key==="Escape")e.stopPropagation()}
   dlg.append(close,panel);dlg.setAttribute('aria-label',t('Tafsir','التفسير'))
@@ -437,7 +511,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
    if(follow.checked)locate(active)
    if(all[active+1]?.n===n)ahead.src=url(active+1)
   }
-  audio.onended=()=>{if(all[active+1]?.n===n)play(active+1);else say(t('End of surah','نهاية السورة'))}
+  audio.onended=()=>{if(range30(audio,active)!=null)play(range30(audio,active));else if(all[active+1]?.n===n)play(active+1);else say(t('End of surah','نهاية السورة'))}
   audio.onerror=()=>{if(audio.hasAttribute('src')&&version===token)say(t('Audio unavailable. Check your connection.','تعذر تشغيل الصوت، تحقق من الاتصال.'))}
   for(const a of list){
    const row=node('article'),p=node('p',a.text,'rArabic'),tr=node('p','','rEnglish'),actions=node('div',undefined,'rBar')

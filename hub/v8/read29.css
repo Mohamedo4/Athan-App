@@ -1,0 +1,28 @@
+.r16 .desk17 .size29{display:none}
+@media(max-width:849px){
+.r16 .desk17 select.size29{display:block;font-size:16px;min-height:44px;max-width:37vw}
+.r16 .desk17 .top17{padding-inline:4px!important}
+.r16 .desk17 .top17 button,.r16 .desk17 .bottom17 button{min-height:44px}
+.r16 .desk17 .frame26{grid-template-columns:24px minmax(0,1fr) 24px}
+.r16 .desk17.flow29 .stage17{display:block;overflow-y:auto;overflow-x:hidden;scroll-padding:16px;-webkit-overflow-scrolling:touch}
+.r16 .desk17.flow29 .spread17{display:block;width:100%!important;height:auto!important}
+.r16 .desk17.flow29 .leaf17{display:block;padding:0 5px;min-height:100%}
+.r16 .desk17.flow29 .panel17{display:block;text-align:right;font:var(--arabic29,31px)/2.15 var(--script);word-spacing:.125em;padding:8px;letter-spacing:normal;overflow-wrap:break-word}
+.r16 .desk17.flow29 .panel17 .line17:not(.chapter17),.r16 .desk17.flow29 .panel17 .line17>span{display:inline;white-space:normal;font:inherit;letter-spacing:normal;word-spacing:inherit;transform:none!important}
+.r16 .desk17.flow29 .line17:not(.chapter17)>span:not(:empty)::after{content:" "}
+.r16 .desk17.flow29 .panel17 .chapter17{font-size:24px;line-height:2;margin:10px 0}
+.r16 .desk17.flow29 .panel17 .line17.bism29{display:block!important;text-align:center;font-size:.85em!important}
+.r16 .desk17.flow29 .num17{font-size:19px;min-width:36px;width:36px;height:36px;word-spacing:normal;margin-inline:3px}
+.r16 .desk17.flow29 :is(.title17,.folio17){font-size:18px;min-height:44px}
+.r16 .desk17.flow29 .scale17{display:none}
+.root .r16,.r16 .rScroll article{padding-inline:6px}
+.r16 .rScroll{max-height:75dvh;scrollbar-gutter:auto}
+.r16 .rScroll .rArabic{word-spacing:.12em;letter-spacing:normal;margin:18px 0;overflow-wrap:break-word}
+.r16 .rScroll .rBar button{min-height:44px}
+}
+@media(max-width:849px){
+.r16 .desk17.flow29 .line17 .words17{display:inline;line-height:inherit;box-shadow:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.r16 .desk17.flow29 .line17 .words17.selected17{box-shadow:none;background:#be94292b}
+.r16 .desk17.flow29 .stage17{scrollbar-width:thin}
+.r16 .desk17.flow29 .panel17{padding-inline:4px}
+}

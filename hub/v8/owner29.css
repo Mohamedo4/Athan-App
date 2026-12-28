@@ -1,0 +1,19 @@
+.menu29{display:none!important}
+@media(max-width:869px){
+html{scroll-padding-top:68px}
+body :is(input,textarea,select){font-size:16px!important;min-height:46px;scroll-margin:70px 0 26px}
+body :is(#gate,main:has(#login:not([hidden]))){margin-block:clamp(14px,5svh,60px);padding:22px}
+body #login button,body #gate button{min-height:48px}
+body .menu29{display:block!important;position:sticky;inset-block-start:env(safe-area-inset-top,0px);z-index:10;width:100%;text-align:start;padding:14px 17px;margin:0;min-height:52px;background:#094b3f;color:#fff8e9;border-radius:15px;border:1px solid #397267;box-shadow:0 5px 16px #05282017}
+body main section #options29{display:none}
+body main section #options29.open29{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;position:sticky;top:calc(55px + env(safe-area-inset-top,0px));z-index:9;margin:4px 0 18px;gap:4px;max-height:min(62vh,510px);max-height:min(62dvh,510px);padding:0 12px 16px;background:#073e35}
+body main section #options29,body.fold aside{overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y pinch-zoom;scroll-padding-block:64px 18px}
+body main section #options29 button,body.fold aside button,body.fold aside summary{box-sizing:border-box;min-height:48px;flex:none;text-align:start;padding:12px 14px;font-size:16px;white-space:normal}
+body main section #options29 input[type=search],body.fold aside .lookup28{position:sticky;top:0;z-index:2;flex:none;color:#123a30;background:#fffaf0;border:5px solid #073e35;border-radius:14px;width:100%;box-sizing:border-box;padding:10px;margin:0}
+body main section #options29 input[type=search]::placeholder,body.fold aside .lookup28::placeholder{color:#496559}
+body.fold aside{width:min(86vw,345px);box-sizing:border-box;max-height:100dvh;padding-block:max(12px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-bottom))}
+body main section #options29 .group28:not([hidden]){display:block;margin:0;padding:10px 12px 2px}
+body main section #options29 button[data-to]{margin:0}
+body main section #options29 [hidden]{display:none!important}
+}
+@media(prefers-reduced-motion:no-preference){#options29.open29,body.fold aside{animation:drop29 .17s ease-out}@keyframes drop29{from{opacity:.5;transform:translateY(-4px)}}}

@@ -30420,6 +30420,11 @@ function Quran16({ar,dark,go}){
  return window.mountLumberReader(host.current,ar,dark,(route,target)=>{if(target)hifzJump=readerJump=target;go(route)},jump)},[ar])
  return uiEl('div',{ref:host})
 }
+function Extra30({ar,place,go}){
+ const ref=u.useRef(null)
+ u.useEffect(()=>window.mount30(ref.current,ar,place,go),[ar,place])
+ return uiEl('section',{ref,className:'shell panel30','aria-label':ar?'خدمات سريعة':'Quick access'})
+}
 function Board16({ar}){
  const host=u.useRef(null)
  u.useEffect(()=>window.notice16(host.current,ar),[ar])
@@ -30443,7 +30448,7 @@ function toolPage(name,ar,dark,back,go){
 
  const sections={'School registration':'school','Contact':'contact','Events':'community'};
  const dialogs={Quran:'reader',Qibla:'compass','Morning & evening Adhkar':'dhikr','99 Names of Allah':'names','New Muslim guide':'intro','Ask the Sheikh':'ask','Parent portal':'accounts','Zakat estimate':'zakat'};
- if(name==='Reminders')return uiEl(ReminderPanel,{ar});
+ if(name==='Reminders')return uiEl(u.Fragment,null,uiEl(Extra30,{ar,place:'alerts',go}),uiEl(ReminderPanel,{ar}));
  if(name==='Suggestions')return uiEl('a',{className:'item',href:'mailto:islamiclumberton@gmail.com?subject=Community%20suggestion'},ar?'إرسال اقتراح بالبريد الإلكتروني':'Email a suggestion to the center');
  if(name==='Profile')return uiEl('p',null,ar?'تُحفظ تفضيلات هذا الجهاز محليًا.':'Your reading and language preferences are saved on this device.');
  const id=sections[name]||dialogs[name];if(!id)return null;
@@ -31015,7 +31020,8 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
             uiEl("button",{className:"tvLaunch",onClick:()=>window.iclDisplay()},rtlMode?"شاشة المسجد":"Masjid display"),
             u.useMemo(()=>monthView(c,h,monthOpen,setMonthOpen,t,twelve,setTwelve),[c,monthOpen,t,arabicLang,twelve,update22]),
           ),
-          uiEl('div',{className:'shell notice19'},uiEl(Board16,{ar:rtlMode})),
+                    uiEl(Extra30,{ar:rtlMode,place:'home',go:ra}),
+uiEl('div',{className:'shell notice19'},uiEl(Board16,{ar:rtlMode})),
           uiEl(Resume19,{ar:rtlMode,go:ra}),
           uiEl(
             Tn.section,
@@ -31461,7 +31467,14 @@ Events: uiEl(
           "Reading settings": uiEl(
             "article",
             null,
-            uiEl(
+            uiEl(Extra30,{ar:rtlMode,place:'settings',go:ra}),
+            uiEl("label",{className:"pref29"},rtlMode?"تلاشي النص عند التمرير":"Scroll fades · this device",
+               uiEl("select",{defaultValue:"auto"},
+                 uiEl("option",{value:"auto"},rtlMode?"حسب الجهاز":"Automatic · follow Reduce motion"),
+                 uiEl("option",{value:"on"},rtlMode?"تشغيل التلاشي":"Always fade text and cards"),
+                 uiEl("option",{value:"off"},rtlMode?"إيقاف":"Off")),
+               uiEl("small",{"role":"status"})),
+             uiEl(
               "label",
               null,
               "Text size \xB7 ",
