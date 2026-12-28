@@ -522,7 +522,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
    const listen=button('▶ '+n+':'+a.a,()=>play(a.i))
    listen.setAttribute('aria-label',t('Play ayah ','تشغيل الآية ')+a.a)
    actions.append(listen,flag,button(t('Tafsir','التفسير'),()=>tafsir(a.a)),button(t('Practice','حفظ الآية'),()=>{mark(a.i);go('Memorization',[n,a.a])}))
-   row.append(actions,p,tr);scroll.append(row);rows.push({row,p,tr,a})
+   row.append(p,tr,actions);scroll.append(row);rows.push({row,p,tr,a})
   }
   let revision=0
   async function extras(){

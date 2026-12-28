@@ -398,3 +398,54 @@ html[dir=rtl] .root header.nav20{padding-left:18px!important;padding-right:10px!
 .root[data-color=Olive] :is(.tile.active,.resume19,.academy20,.actions20 button:first-child){background:#495a2a;color:white}
 #tvPhoto22{max-height:12vmin;max-width:20vw;object-fit:contain;border-radius:1vmin}
 #tvCue{overflow-wrap:anywhere}
+
+/* Lumberton 31 — verse reading only. */
+.r16[data-theme] .rScroll {
+ background:var(--paper);color:var(--text);color-scheme:light;
+ scrollbar-color:var(--edge) var(--paper);
+}
+.r16[data-theme=night] .rScroll {color-scheme:dark}
+.r16[data-theme] .rScroll>article {
+ box-sizing:border-box;background:var(--paper);color:var(--text);
+ border:0;border-radius:0;box-shadow:none;
+ padding:clamp(20px,3vw,32px) clamp(8px,2.3vw,28px);
+ margin:0;min-width:0;
+}
+.r16[data-theme] .rScroll>article+article {border-top:1px solid var(--edge)}
+.r16[data-theme] .rScroll>article[aria-current=true] {
+ background:var(--faint);box-shadow:inset 3px 0 var(--gold)
+}
+.r16[data-theme] .rScroll>article .rArabic {
+ color:var(--text);font-size:var(--rSize)!important;
+ line-height:var(--rLead)!important;letter-spacing:normal;
+ word-spacing:.16em;text-align:right;margin:0 0 16px;
+ opacity:1;overflow-wrap:break-word;
+}
+.r16[data-theme] .rScroll>article .rEnglish {
+ color:var(--text);line-height:1.8!important;
+ word-spacing:.035em;max-width:68ch;margin:0 0 20px
+}
+.r16[data-theme] .rScroll>article .rEnglish:empty{display:none}
+.r16[data-theme] .rScroll>article>.rBar {
+ justify-content:flex-start;gap:6px 8px;margin:0;flex-wrap:wrap
+}
+.r16[data-theme] .rScroll>article>.rBar button{
+ background:transparent;color:var(--leaf);border:1px solid transparent;
+ border-radius:10px;min-height:44px;min-width:44px;padding:7px 10px;
+ font-size:15px;line-height:1.4;white-space:normal
+}
+.r16[data-theme] .rScroll>article>.rBar button:first-child,
+.r16[data-theme] .rScroll>article>.rBar button:is(:hover,:focus-visible,[aria-pressed=true]){
+ border-color:var(--edge);background:var(--faint);color:var(--text)
+}
+.r16[data-theme] .rScroll>article>.rBar button:disabled{color:var(--dim);opacity:1}
+.r16[data-theme] .rScroll>article .notes25{color:var(--dim);margin-top:12px}
+@media(max-width:520px){
+ .r16[data-theme] .rScroll>article>.rBar button{padding-inline:7px;flex:1 1 auto}
+ .r16[data-theme] .rScroll>article>.rBar{gap:4px}
+}
+.r16[data-theme] .rScroll>article details.notes25>summary{background:transparent;color:var(--dim);padding:10px;min-height:44px;text-align:start}
+@media(max-width:520px){
+ .r16[data-theme] .rScroll>article>.rBar button{flex:1 1 27%;padding-inline:4px}
+ .r16[data-theme] .rScroll>article>.rBar button:nth-last-child(2):nth-child(3){flex-basis:46%}
+}
