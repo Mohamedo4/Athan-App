@@ -1,12 +1,21 @@
 (()=>{
 let config21
+const stale35={}
 window.feed30=feed21;async function feed21(surface){
  try{
   if(!config21?.url)config21=await (await fetch('hub/config.json',{cache:'no-store'})).json()
   const {url,key}=config21
   if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!key?.startsWith('sb_publishable_'))return []
   const r=await fetch(url+'/rest/v1/rpc/icl_feed21',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({surface}),cache:'no-store',signal:AbortSignal.timeout(6000)})
-  if(r.ok){const data=await r.json();if(Array.isArray(data))return data}
+  if(r.ok){const data=await r.json();if(Array.isArray(data)){
+   stale35[surface]=0
+   try{localStorage.setItem('icl35.feed.'+surface,JSON.stringify({stamp:Date.now(),data}))}catch{}
+   return data
+  }}
+ }catch{}
+ try{
+  const saved=JSON.parse(localStorage.getItem('icl35.feed.'+surface)),now=Date.now()
+  if(saved&&now-saved.stamp<86400000){stale35[surface]=saved.stamp;return saved.data.filter(p=>Date.parse(p.starts)<=now&&now<Date.parse(p.ends)&&p.kind!=='Emergency')}
  }catch{}
  return []
 }
@@ -14,6 +23,7 @@ function event21(p,ar){
  return p.event_at?new Date(p.event_at).toLocaleString(ar?'ar':'en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' · ':''
 }
 let screen21=[],last21=0,loading21=false
+addEventListener('feed35',()=>{last21=0})
 window.screen21=ar=>{
  const now=Date.now()
  if(!loading21&&now-last21>=45000){
@@ -23,7 +33,7 @@ window.screen21=ar=>{
  const visible=screen21.filter(p=>Date.parse(p.ends)>now)
  if(!visible.length)return ''
  const item=visible[Math.floor(now/(Number(window.icl22.settings.tv?.speed||12)*1000))%visible.length]
- return event21(item,ar)+(ar&&item.title_ar||item.title)
+ return (stale35.TV?(ar?'محفوظ · ':'Saved · '):'')+event21(item,ar)+(ar&&item.title_ar||item.title)
 }
 
 const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())
@@ -48,6 +58,11 @@ window.notice16=(parent,ar,season=false)=>{
   await window.icl22.ready
   if(dead||parent.querySelector('details[open]'))return
   parent.replaceChildren()
+  if(!season&&live.length&&stale35.Homepage){
+   const note=document.createElement('small')
+   note.textContent=(ar?'إعلانات محفوظة · ':'Saved announcements · ')+new Date(stale35.Homepage).toLocaleString(ar?'ar':'en-US',{timeZone:'America/New_York'})+' ET'
+   parent.append(note)
+  }
   for(const p of live){
    const row=document.createElement('article'),title=document.createElement('strong'),text=document.createElement('div')
    row.className='iclNotice';title.dir=text.dir='auto'
@@ -76,7 +91,7 @@ window.notice16=(parent,ar,season=false)=>{
   }
  }
  update()
- const timer=setInterval(update,45000)
- return ()=>{dead=true;clearInterval(timer)}
+ addEventListener('feed35',update);const timer=setInterval(update,45000)
+ return ()=>{dead=true;removeEventListener('feed35',update);clearInterval(timer)}
 }
 })()

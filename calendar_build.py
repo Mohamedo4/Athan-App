@@ -67,6 +67,9 @@ def build(site,refresh=True):
     if not re.fullmatch('[a-zA-Z0-9]{6,32}',form): form=''
     (site/'center.html').write_text(original.replace('__SCHOOL_FORM_ID__',form).replace('__ONESIGNAL_APP_ID__',''))
 
+    import runpy
+    runpy.run_path('build35.py')['write35'](site)
+
 def offline_week():
     """For local previews and temporary widget outages, never for push scheduling."""
     days=json.loads(Path('hub/v8/calendar.json').read_text())

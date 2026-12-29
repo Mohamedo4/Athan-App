@@ -28,6 +28,7 @@ function populate(today,now){
 }
 const wall=fmt('en-GB',{hour:'numeric',minute:'numeric',hourCycle:'h23'})
 function tick(){
+ window.show35?.()
  const ms=Date.now(),now=Math.floor(ms/1000), today=key(ms)
  const sig=today+live.map(x=>x.time).join(',')
  if(sig!==signature){signature=sig;populate(today,ms)}
@@ -65,7 +66,7 @@ d.addEventListener('visibilitychange',wake)
 function render(){
  tv.dir=ar?'rtl':'ltr';tv.lang=ar?'ar':'en'
  tv.innerHTML=`<div class="tvShell">
- <div class="tvTop"><div><div id="tvName">${t('Islamic Center of Lumberton','المركز الإسلامي في لومبرتون')}</div><div id="tvDate"></div></div><b dir="ltr" id="tvClock"></b></div>
+ <div class="tvTop"><div><div id="tvName">${t('Islamic Center of Lumberton','المركز الإسلامي في لومبرتون')}</div><div id="tvDate"></div><small data-sync35 style="font-size:.8rem"></small></div><b dir="ltr" id="tvClock"></b></div>
  <div class="tvPanel"><div><div id="tvNext"></div><div id="tvCount" dir="ltr"></div></div><div><img id="tvPhoto22" hidden alt=""><div id="tvCue"></div></div></div>
  <div class="tvLabels"><span>${t('Prayer','الصلاة')}</span><span>${t('Athan','الأذان')}</span><span>${t('Iqamah','الإقامة')}</span></div>
  <div id="tvRows"></div>

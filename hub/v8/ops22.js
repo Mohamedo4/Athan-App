@@ -42,19 +42,36 @@ const service=window.icl22={
   call('hit',{section,screen:innerWidth<=600?'Mobile':innerWidth<1024?'Tablet':'Desktop'}).catch(()=>{})
  }
 }
+let channel35,working35=false,again35=false
+try{
+ const copy=JSON.parse(localStorage.getItem('icl35.site'))
+ if(copy?.stamp&&copy.settings&&typeof copy.settings==='object'){
+  settings=copy.settings;window.sync35.stamp=copy.stamp;times()
+ }
+}catch{}
 async function load(){
+ if(working35){again35=true;return}
+ working35=true
  try{
   const data=await call('site')
   prior=settings;settings=data.settings;limits=data.limits;loaded=true
+  Object.assign(window.sync35,{stamp:Date.now(),ok:true})
+  try{localStorage.setItem('icl35.site',JSON.stringify({settings,stamp:window.sync35.stamp}))}catch{}
+  if(!channel35)channel35=window.connect35(config.url,config.key,null,()=>{load();dispatchEvent(new Event('feed35'))},connected=>{window.sync35.connected=connected;window.show35()})
   if(JSON.stringify(prior)!==JSON.stringify(settings))times()
   if(JSON.stringify(prior)!==JSON.stringify(settings))window.dispatchEvent(new Event('icl-settings22'))
   for(const k of Object.keys(images))if(!data.photos.includes(k))delete images[k]
-  await Promise.all(data.photos.filter(k=>!images[k]||document.querySelector('#masjidTV[open]')).map(async k=>{
+  const newPhoto=data.photos.some(k=>!images[k]);await Promise.all(data.photos.filter(k=>!images[k]||document.querySelector('#masjidTV[open]')).map(async k=>{
    const value=await call('photo',{slot:k});if(value?.startsWith('data:image/jpeg;base64,'))images[k]=value
   }))
-  if(data.photos.length)window.dispatchEvent(new Event("icl-settings22"))
- }catch{}
+  if(newPhoto||data.photos.length&&document.querySelector("#masjidTV[open]"))window.dispatchEvent(new Event("icl-settings22"))
+ }catch{window.sync35.ok=false}
+ finally{
+  working35=false;window.show35();dispatchEvent(new Event('schedule35'))
+  if(again35){again35=false;load()}
+ }
 }
+addEventListener('online',()=>{load();dispatchEvent(new Event('feed35'))})
 service.ready=load();setInterval(load,60000)
 service.form=(category,ar,event=null)=>{
  const el=(tag,text)=>{const x=document.createElement(tag);x.textContent=text||'';return x}

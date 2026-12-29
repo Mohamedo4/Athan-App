@@ -95,7 +95,7 @@ new MutationObserver(records=>{
   if(r.type==='attributes'){
    if(r.target===root||r.target===document.documentElement)return scan()
    if(r.attributeName!=='class')request()
-  }else if([...r.addedNodes,...r.removedNodes].some(x=>x.nodeType===1))return scan()
+  }else if(!r.target.closest?.('dialog,#prayers,.r16,.desk17,.hz,.hifz,.tafPanel')&&[...r.addedNodes,...r.removedNodes].some(x=>x.nodeType===1))return scan()
  }
 }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','open','aria-expanded','lang']})
 if(window.ResizeObserver)new ResizeObserver(request).observe(document.body)
@@ -111,5 +111,5 @@ addEventListener('storage',e=>{if(!e.key||e.key==='icl.edge29')wake()})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()})
 if(media.addEventListener)media.addEventListener('change',scan);else media.addListener(scan)
 document.fonts?.ready.then(scan);scan()
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=34',{scope:'./',updateViaCache:'none'}).catch(()=>{})
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=35',{scope:'./',updateViaCache:'none'}).catch(()=>{})
 })()

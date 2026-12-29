@@ -9,8 +9,10 @@ window.mount30=(el,ar,place,go)=>{
  const btn=(p,s,f)=>{let b=make(p,'button',s);b.type='button';b.onclick=f;return b}
  const detail=(p,title)=>{let d=make(p,'details');make(d,'summary',title);return d}
  el.replaceChildren();el.dir=ar?'rtl':'ltr'
- let timer
+ let timer,feed35
  if(place==='home'){
+ btn(el,t('Ask the center','اسأل المركز'),()=>window.open28())
+ const status=make(el,'small','');status.dataset.sync35='';queueMicrotask(window.show35)
  const today=detail(el,t('Today at the masjid','اليوم في المسجد')),list=make(today,'ul')
  let events=[],last=''
  function render(){
@@ -30,7 +32,7 @@ window.mount30=(el,ar,place,go)=>{
  }
  render();timer=setInterval(render,30000)
  const refresh=()=>window.feed30?.('Homepage').then(x=>{events=x;last='';render()})
- today.ontoggle=()=>{if(today.open)refresh()}
+ feed35=()=>{if(today.open)refresh()};addEventListener('feed35',feed35);today.ontoggle=()=>{if(today.open)refresh()}
  btn(today,t('All events','كل الفعاليات'),()=>go('Events'))
  const visit=detail(el,t('First visit','زيارتك الأولى'))
  make(visit,'strong',t('104 S Chestnut St, Lumberton, NC','١٠٤ شارع تشستنَت الجنوبي، لومبرتون'))
@@ -47,8 +49,8 @@ window.mount30=(el,ar,place,go)=>{
  select.value=prefs();select.onchange=()=>{apply(select.value);document.querySelectorAll('.panel30 select').forEach(s=>s.value=select.value)}
  const quick=make(settings,'div')
  for(const [page,a] of [['Prayer times','الصلاة'],['Quran','القرآن'],['Contact','التواصل']])btn(quick,t(page,a),()=>page==='Prayer times'&&place==='home'?document.getElementById('prayers').scrollIntoView({block:'center'}):go(page))
- if(place==='home')return()=>clearInterval(timer)
- const version=make(el,'p',t('App version 34','الإصدار ٣٤'))
+ if(place==='home')return()=>{removeEventListener('feed35',feed35);clearInterval(timer)}
+ const version=make(el,'p',t('App version 35','الإصدار ٣٥'))
  version.setAttribute('role','status')
  btn(el,t('Check for updates','تحقق من التحديثات'),async e=>{
  const b=e.currentTarget;b.disabled=true
@@ -59,10 +61,10 @@ window.mount30=(el,ar,place,go)=>{
  if(!m)throw Error()
  const reg=await navigator.serviceWorker?.getRegistration('./')
  if(reg)await reg.update()
- if(+m[1]>34){
+ if(+m[1]>35){
  version.textContent=t('Update available. Save your work before reloading.','تحديث متاح. احفظ عملك قبل إعادة التحميل.')
  btn(version,t('Reload','إعادة تحميل'),()=>location.reload())
- }else version.textContent=t('Version 34 · Checked just now','الإصدار ٣٤ · تم التحقق الآن')
+ }else version.textContent=t('Version 35 · Checked just now','الإصدار ٣٥ · تم التحقق الآن')
  }catch{version.textContent=t('Could not check. Try again online.','تعذر التحقق. حاول عند الاتصال.')}finally{b.disabled=false}
  })
  }
