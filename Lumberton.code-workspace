@@ -1,0 +1,55 @@
+{
+  "folders": [
+    {
+      "name": "Athan-App",
+      "path": "."
+    },
+    {
+      "name": "Quran reader",
+      "path": "hub/reader16"
+    },
+    {
+      "name": "Tafsir",
+      "path": "hub/tafsir"
+    },
+    {
+      "name": "Memorization",
+      "path": "hub/hifz"
+    },
+    {
+      "name": "Website and owner dashboard",
+      "path": "hub/v8"
+    },
+    {
+      "name": "Prayer times and notifications",
+      "path": "prayer"
+    },
+    {
+      "name": "Masjid TV",
+      "path": "hub/display"
+    },
+    {
+      "name": "Deployments",
+      "path": ".github/workflows"
+    },
+    {
+      "name": "Release tools",
+      "path": "tools"
+    }
+  ],
+  "settings": {
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.expand": false,
+    "explorer.fileNesting.patterns": {
+      "owner.html": "owner*.js, owner*.css, admin*.js, admin*.css, times*.js, ops*.js",
+      "app.js": "main*.js, main*.css, public*.css, public*.js, site.css, polish*.css, fade*.js, cursor.js",
+      "reader.js": "reader.css, board.js, layout.json, quran.txt",
+      "schedule_prayers.py": "calendar_build.py, prayer-engine.js",
+      "sw.js": "firebase-messaging-sw.js, manifest.json",
+      "README.md": "SETUP-*.md, *.sql"
+    },
+    "files.exclude": {
+      "**/__pycache__": true
+    }
+  }
+}
