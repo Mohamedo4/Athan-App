@@ -51,7 +51,7 @@
 @media(max-width:360px){.root .board .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}}
 @media(prefers-reduced-motion:reduce){
  .root *,.root *::before,.root *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
- html body .root [data-edge29]{opacity:1!important;transition:none!important}
+
 }
 @media print{.root .table33{overflow:visible;max-height:none}.root .table33 table{min-width:0}}
 .root .monthPanel{min-width:0;max-width:100%;contain:inline-size}
@@ -105,4 +105,18 @@
 .r16 .rScroll{max-height:75dvh;scrollbar-gutter:auto}
 .r16 .rScroll .rArabic{word-spacing:.12em;letter-spacing:normal;margin:18px 0;overflow-wrap:break-word}
 .r16 .rScroll .rBar button{min-height:44px}
+}
+/* Lumberton 34. Keep horizontal panning local and vertical scrolling native. */
+.root .board .monthPanel,.root .board .monthPanel .table33{max-height:none;height:auto;overflow:visible;contain:inline-size;overscroll-behavior:auto}
+.root .board .monthPanel .table33{overflow-x:auto;overflow-y:hidden;touch-action:auto}
+.root .board .monthPanel .table33 thead{position:relative;top:auto;z-index:3;background:var(--ink);color:var(--card)}
+.root .board .monthPanel .table33 tbody th{scroll-margin-block-start:135px}
+.root .board .monthPanel .table33 tbody :is(th,td){white-space:nowrap}
+.root .mast20 .visual20 .window img{transition:opacity .75s ease}
+@media print{.root .board .monthPanel .table33{overflow:visible}.root .board .monthPanel .table33 thead{transform:none!important}}
+/* The solid navigation already has an opaque surface. Avoid repainting the
+   scrolling page under two large blur filters on touch devices. */
+@media(pointer:coarse),(max-width:849px){
+ .root header.nav20,.root .dock19{-webkit-backdrop-filter:none;backdrop-filter:none}
+ .root .dock19{background:var(--card)}
 }

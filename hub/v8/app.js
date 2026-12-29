@@ -30406,8 +30406,14 @@ function Dock19({ar,route,go}){
  u.useEffect(()=>{
   const target=document.getElementById('prayers')
   if(route!=='Home'||!target){setBoard(false);return}
-  const update=()=>{const r=target.getBoundingClientRect();setBoard(r.top<innerHeight*.46&&r.bottom>innerHeight*.33)}
-  update();window.addEventListener('scroll',update,{passive:true});return()=>window.removeEventListener('scroll',update)
+  let queued34=0
+  const update=()=>{if(!queued34)queued34=requestAnimationFrame(()=>{
+   queued34=0
+   if(!target.isConnected)return
+   const r=target.getBoundingClientRect()
+   setBoard(r.top<innerHeight*.46&&r.bottom>innerHeight*.33)
+  })}
+  update();window.addEventListener('scroll',update,{passive:true});return()=>{cancelAnimationFrame(queued34);window.removeEventListener('scroll',update)}
  },[route])
  let active=route==='Home'?(board?'Prayer times':'Home'):route==='Quran'?'Quran':route==='Islamic tools'||links6['Islamic tools']?.some(row=>row[0]===route)?'Islamic tools':'Menu'
  return u.default.createElement('div',{className:'bottom dock19',role:'navigation','aria-label':ar?'التنقل السريع':'Quick navigation'},
