@@ -78,9 +78,9 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
  credit.prepend(offline,' · ')
  host.replaceChildren(message,body,credit)
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=32',{scope:'./',updateViaCache:'none'}).then(async reg=>{
+  navigator.serviceWorker.register('./sw.js?v=33',{scope:'./',updateViaCache:'none'}).then(async reg=>{
    await navigator.serviceWorker.ready
-   const ok=await caches.has('lumberton-reader-32')
+   const ok=await caches.has('lumberton-reader-33')
    offline.textContent=ok?t('Arabic text saved offline','النص العربي محفوظ دون اتصال'):t('Online text','النص متاح عبر الإنترنت')
   }).catch(()=>offline.textContent=t('Offline save unavailable','تعذّر الحفظ'))
  }else offline.textContent=t('Internet required','يلزم الاتصال')
@@ -246,7 +246,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   const stage=node('div',undefined,'stage17'),spread=node('div',undefined,'spread17'),meta=node('div',undefined,'meta17')
   stage.dir='ltr';spread.dir='rtl'
   const [bar,nav]=body.children,[back,reading,paper,saved]=bar.children,[sura,juz,page]=nav.children
-  const wide=matchMedia('(min-width:850px)'),dual=wide.matches&&get('pair',true)
+  const wide=matchMedia('(min-width:850px) and (min-height:541px), (min-width:961px)'),dual=wide.matches&&get('pair',true)
   const first=dual?v.p-(v.p%2===0?1:0):v.p,lastPage=first+Number(dual)
   const arrows=d=>{const p=d>0?lastPage+1:first-(dual?2:1);if(pt[p-1]!=null){zoom=1;open('page',pt[p-1])}}
   const prev=button('→',()=>arrows(-1)),next=button('←',()=>arrows(1),'rAccent')
@@ -374,8 +374,8 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
    stage.append(spread);modal.append(head,stage,strip,foot)
   body.replaceChildren(modal);modal.showModal()
   const rows=[],bits=[],markers=[]
-  function select(i,highlight=true){
-   if(i!==pos)reveal29(i)
+  let manual33=false;function select(i,highlight=true){
+   if(i!==pos){manual33=false;reveal29(i)}
    pos=i;remember(i)
    const a=all[i],has=marks.includes(i)
    info.textContent=label(i)
@@ -428,10 +428,10 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   select(v.i,marks.includes(v.i)||v.i!==pt[v.p-1])
   function magnify(d){zoom=Math.min(2.5,Math.max(1,zoom+d*.25));fit()}
   function fit(){
-    const flowing=!wide.matches&&size29.value!=='fit'
+    if(dead||version!==token||!modal.open)return;const flowing=!wide.matches&&size29.value!=='fit'
     modal.classList.toggle('flow29',flowing)
     if(flowing){
-     modal.style.setProperty('--arabic29',size29.value==='xl'?'40px':'35px')
+     modal.style.setProperty('--arabic29',size29.value==='xl'?'42px':'36px')
      return
     }
    if(dead||version!==token)return
@@ -441,9 +441,42 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
    const ratios=rows.map(([r,x,wide])=>Math.min(wide?1.22:1,(r.clientWidth-3)/Math.max(1,x.offsetWidth)))
    rows.forEach(([,x],j)=>x.style.transform='scaleX('+ratios[j]+')')
   }
-  const resize=new ResizeObserver(fit);resize.observe(stage)
-  fit();reveal29(pos);document.fonts.ready.then(()=>{fit();reveal29(pos)})
-  const change=()=>{zoom=1;open('page',pos)}
+  const resize=new ResizeObserver(()=>{
+   if(!modal.open||dead||version!==token)return
+   if(dual!==(wide.matches&&get('pair',true))){change();return}
+   fit()
+  });resize.observe(stage)
+    // Preserve an ayah and its offset within the viewport, including long ayahs.
+  let timer33
+  const anchor33=get('anchor33',null)
+  function save33(){
+   if(!modal.open||!modal.classList.contains('flow29')||!manual33||!audio.paused)return
+   const top=stage.getBoundingClientRect().top
+   const bit=bits.find(b=>b.getBoundingClientRect().bottom>top+18)
+   if(!bit)return
+   const i=+bit.dataset.i,r=bit.getBoundingClientRect()
+   if(!all[i]||!r.height)return
+   pos=i;remember(i);put('anchor33',{i,part:bits.indexOf(bit),ratio:(top-r.top)/r.height})
+  }
+  function restore33(){
+   if(manual33||!modal.open||!modal.classList.contains('flow29')||autoPlay||anchor33?.i!==pos||!Number.isFinite(anchor33.ratio))return
+   const bit=bits[anchor33.part]
+   if(!bit||+bit.dataset.i!==pos)return
+   if(!bit)return
+   const r=bit.getBoundingClientRect()
+   stage.scrollTop+=r.top-stage.getBoundingClientRect().top+r.height*anchor33.ratio
+  }
+  for(const type of ['touchmove','wheel','pointermove'])stage.addEventListener(type,e=>{
+   if(type!=='pointermove'||e.buttons)manual33=true
+  },{passive:true})
+  stage.addEventListener('scroll',()=>{clearTimeout(timer33);timer33=setTimeout(save33,150)},{passive:true})
+  window.addEventListener('pagehide',save33)
+  fit();reveal29(pos);document.fonts.ready.then(()=>{
+   if(!modal.open)return
+   fit();if(!manual33)reveal29(pos);requestAnimationFrame(restore33)
+  })
+
+  const change=()=>{if(!modal.open||dead||version!==token)return;save33();zoom=1;open('page',pos)}
   wide.addEventListener('change',change)
   let start=null
   stage.addEventListener('touchstart',e=>{start=e.touches.length===1&&zoom===1&&(window.visualViewport?.scale||1)<=1.01?e.touches[0]:null},{passive:true})
@@ -468,7 +501,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   modal.oncancel=e=>{e.preventDefault();choice()}
   if(panelOpen)select(v.i)
   if(autoPlay)playHere(v.i)
-  cleanup=()=>{clearTimeout(idle30);audio.onpause=audio.onplay=audio.onerror=audio.onplaying=audio.onended=null;clearTimeout(timer);resize.disconnect();wide.removeEventListener('change',change);modal.close()}
+  cleanup=()=>{save33();clearTimeout(timer33);window.removeEventListener("pagehide",save33);clearTimeout(idle30);audio.onpause=audio.onplay=audio.onerror=audio.onplaying=audio.onended=null;clearTimeout(timer);resize.disconnect();wide.removeEventListener('change',change);modal.close()}
  }
  function read(v,updateNav){
   const n=v.n,list=by[n],token=version,rows=[],scroll=node('div',undefined,'rScroll')
@@ -502,7 +535,10 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
    if(!all[i]||all[i].n!==n)return
    pos=i;remember(i);updateNav(all[i]);verse.value=i
   }
-  function locate(i){mark(i);const r=rows[all[i].a-1];if(r)scroll.scrollTop=r.row.offsetTop-rows[0].row.offsetTop}
+  const offset33=get('verseOffset33',null)
+  let initial33=true
+  for(const type of ['touchmove','wheel','pointerdown','keydown'])scroll.addEventListener(type,()=>initial33=false,{passive:true})
+  function locate(i){mark(i);const r=rows[all[i].a-1];if(r)scroll.scrollTop=r.row.offsetTop-rows[0].row.offsetTop+(initial33&&offset33?.i===i&&Number.isFinite(offset33.ratio)&&audio.paused?r.row.offsetHeight*offset33.ratio:0)}
   audio.onplaying=()=>{
    if(version!==token||active==null)return
    say('')
@@ -541,17 +577,21 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
     rows.forEach(({tr,p},j)=>{if(key==='en.asad')tr.textContent=result.value[j];else colorText(p,result.value[j],ar)})
    })
    info.textContent=misses.length?t('Unavailable online: ','تعذّر التحميل: ')+misses.join(', '):(translated?'English · Muhammad Asad':'')
-   if(requested.length)locate(pos)
+   if(requested.length&&initial33)locate(pos)
   }
   scroll.onscroll=()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{
    if(token!==version||dead||(!audio.paused&&follow.checked))return
    const top=scroll.getBoundingClientRect().top
    const item=rows.find(r=>r.row.getBoundingClientRect().bottom>top+40)
-   if(item)mark(item.a.i)
+   if(item){
+    mark(item.a.i)
+    const r=item.row.getBoundingClientRect()
+    if(r.height)put('verseOffset33',{i:item.a.i,ratio:(top-r.top)/r.height})
+   }
   },180)}
   scroll.append(node('div',undefined,'rSpace'))
   cue(v.i);locate(v.i);extras()
-  document.fonts.ready.then(()=>{if(!dead&&token===version)locate(pos)})
+  document.fonts.ready.then(()=>{if(!dead&&token===version&&initial33)locate(pos)})
  }
  pos=by[jump?.[0]]?.[jump?.[1]-1]?.i??last
  if(window.mini19){

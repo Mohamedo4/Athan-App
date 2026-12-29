@@ -71,7 +71,7 @@ function rows28(rows,keys,current){
   if(typeof d==='number'&&Number.isInteger(d))d=new Date((d-25569)*86400000).toISOString().slice(0,10)
   const us=String(d).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
   if(us)d=us[3]+'-'+us[1].padStart(2,'0')+'-'+us[2].padStart(2,'0')
-  if(!Object.hasOwn(ICL_DAYS,d)||r.length>head.length)throw Error('Row '+(j+2)+' · Check date and columns.')
+  if(!Object.hasOwn(ICL_DAYS,d)||r.length>head.length)throw Error('Row '+(j+2)+' · Check the date (YYYY-MM-DD), timetable coverage and number of columns.')
   const obj={...current(d),date:d}
   head.forEach((k,i)=>{if(i&&r[i]!=null&&r[i]!==''){try{obj[k]=time28(r[i])}catch(e){throw Error(d+' · '+k+' · '+e.message)}}})
   return obj
@@ -111,12 +111,17 @@ window.times24=function(current,publish,today,fetch30,restore30,refresh30){
   inputs.forEach(({el,hint},i)=>{el.value=s[keys[i]]||'';el.disabled=!ok||(i===11&&!base(d,i));hint.textContent=el.disabled?'':'Base '+base(d,i)})
   if(!ok)msg.textContent='No published timetable for this date.'
  }
- date.value=today;month.value=today.slice(0,7);date.onchange=load;wrap.oninput=clear;load()
+ date.value=today;month.value=today.slice(0,7);let lastDay33=today
+ date.onchange=()=>{
+  const note=wrap.querySelector('.change33')
+  if(note&&!confirm('Discard pending changes and open another day?')){date.value=lastDay33;return}
+  note?.remove();lastDay33=date.value;load()
+ };wrap.oninput=clear;load()
  q('details input').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{photo.src=reader.result;photo.parentElement.hidden=false};reader.readAsDataURL(f)}
  photo.onclick=()=>photo.classList.toggle('zoom')
  function review(rows){
   clear()
-  if(!rows.length||rows.length>31||new Set(rows.map(x=>x.date)).size!==rows.length)throw Error('Choose 1–31 unique dates.')
+  if(!rows.length||rows.length>31||new Set(rows.map(x=>x.date)).size!==rows.length)throw Error('Use 1–31 rows with a different date on each row.')
   preview.textContent=rows.map(v=>{
    const d=v.date;if(!Object.hasOwn(ICL_DAYS,d))throw Error('No timetable for '+d)
    const old=current(d)||{},times=keys.map((k,i)=>v[k]||base(d,i))
@@ -130,7 +135,7 @@ window.times24=function(current,publish,today,fetch30,restore30,refresh30){
   }).filter(Boolean).join('\n\n')
   if(!preview.textContent)throw Error('No time changes to publish.')
   rows=rows.filter(v=>preview.textContent.includes(v.date))
-  queue=rows;msg.textContent='Review '+rows.length+' day(s) · Eastern time';commit.hidden=false;preview.scrollIntoView({block:'nearest'})
+  queue=rows;msg.textContent='Review '+rows.length+' day(s) · Eastern time';commit.hidden=false;requestAnimationFrame(()=>msg.scrollIntoView({block:'start'}))
  }
  form.onsubmit=e=>{e.preventDefault();const d=date.value;try{review([{...current(d),date:d,...Object.fromEntries(inputs.map(({el},i)=>[keys[i],el.disabled?'':el.value]))}])}catch(e){msg.textContent=e.message}}
  const header=['date',...keys.map((k,i)=>[1,4,6,8,10].includes(i)?k+'Iqamah':k)].join(',')
@@ -148,6 +153,8 @@ window.times24=function(current,publish,today,fetch30,restore30,refresh30){
  paper.before(tools)
  function mode(i){
   if(typeof upload!=="undefined")upload++;
+  if(wrap.querySelector('.change33')&&!commit.hidden&&!confirm('Clear this review and switch editing mode?'))return
+  if(!commit.hidden)wrap.querySelector('.change33')?.remove()
   clear();Array.from(tabs.children).forEach((b,n)=>b.setAttribute('aria-pressed',i===n))
   paper.hidden=form.parentElement.hidden=i!==0;range.hidden=i!==1;csv.hidden=i!==2;csv.open=i===2
  }

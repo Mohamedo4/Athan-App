@@ -17,7 +17,7 @@ function setup(){
  dirty=false;root=document.querySelector('.root')
  bar=root?.querySelector('.nav20');dock=root?.querySelector('.dock19')
  const blocked=document.documentElement.classList.contains('calm28')||window.icl22?.settings?.site?.motion28==='Off'
- const enabled=!!root&&!blocked&&(choice==='on'||(choice==='auto'&&!media.matches&&!root.classList.contains('still')))
+ const enabled=!!root&&!blocked&&!media.matches&&(choice==='on'||(choice==='auto'&&!media.matches&&!root.classList.contains('still')))
  const box=root?.querySelector('.pref29')
  if(box){
   const ar=document.documentElement.lang==='ar'
@@ -56,7 +56,7 @@ function paint(){
   const mid=r.top+r.height/2
   let a=Math.min(1,Math.max(1-y/band,(mid-top)/band),Math.max(1-remaining/band,(bottom-mid)/band))
   if(r.height>band*1.5||x.matches('[open],:focus-within')||x.querySelector('[aria-expanded=true]')||v?.scale>1.02)a=1
-  a=Math.max(0,a)
+  a=Math.max(r.bottom>top&&r.top<bottom?.28:0,a)
   const value=(a*a*(3-2*a)).toFixed(2)
   if(x.style.getPropertyValue('--edge29')!==value)changes.push([x,value])
  }
@@ -77,5 +77,5 @@ for(const type of ['pageshow','icl-settings22','storage'])addEventListener(type,
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){cancelAnimationFrame(frame);frame=0;scan()}})
 if(media.addEventListener)media.addEventListener('change',scan);else media.addListener(scan)
 document.fonts?.ready.then(scan);scan()
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=32',{scope:'./',updateViaCache:'none'}).catch(()=>{})
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=33',{scope:'./',updateViaCache:'none'}).catch(()=>{})
 })()

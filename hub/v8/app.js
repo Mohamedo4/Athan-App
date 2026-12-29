@@ -29437,7 +29437,7 @@ Error generating stack: ` +
                 key: name,
                 onPointerEnter: close,
                 onClick: () => launch(name),
-                className: current === name ? "selected" : "",
+                className: current === name ? "selected" : "", "aria-current":current===name?"page":undefined,
               },
               label,
             );
@@ -29689,7 +29689,7 @@ Number(keys[j].slice(-2)),el('small',null,rV(data[0].time*1000,{weekday:'short'}
                 : "Athan is on top, with Iqamah underneath. Select a day to see its prayer cards. Lumberton local time. Future iqamah times may be estimates.",
             ),
             el(
-              "table",
+              "div",{className:"table33",role:"region",tabIndex:0,"aria-label":ar?"جدول الشهر":"Monthly timetable"},el("table",
               {
                 "aria-label": ar
                   ? "مواقيت الأذان والإقامة"
@@ -29709,7 +29709,7 @@ Number(keys[j].slice(-2)),el('small',null,rV(data[0].time*1000,{weekday:'short'}
                 "tbody",
                 null,
                 ...keys.flatMap((k,j)=>k.startsWith(key)?[row(j)]:[]),
-              ),
+              )),
             ),
             el(
               "small",
@@ -30486,7 +30486,11 @@ go(hash==="#school"?"Weekend school":"Recreation Center");
  modal.addEventListener('close',()=>{if(frame.isConnected&&!doc.querySelector('dialog[open]'))back()});
  }else{
  const section=doc.getElementById(id);
- new ResizeObserver(()=>{if(frame.isConnected)frame.style.height=Math.max(360,section.scrollHeight+40)+'px'}).observe(section);
+ const obs33=new ResizeObserver(()=>requestAnimationFrame(()=>{
+  if(!frame.isConnected){obs33.disconnect();return}
+  const height=Math.max(360,section.scrollHeight+40)+'px'
+  if(frame.style.height!==height)frame.style.height=height
+ }));obs33.observe(section);
  }
 
  doc.documentElement.dataset.embedded='ready';
@@ -30537,7 +30541,7 @@ function Hero20({ar,go,A,i,n,r,t,sky}){
  },[src,n,t])
  return el('section',{ref:wrap,className:'hero mast20 '+(n&&!t?'moving20':''),style:sky},
   el('div',{className:'arch visual20','aria-hidden':true},
-   el('div',{className:'window'},oV.map((src,j)=>el('img',{key:src,src:window.icl22.images[j]||src,alt:'',className:j===A?'show':'',fetchPriority:j===A?'high':'low'}))),
+   el('div',{className:'window'},oV.map((src,j)=>el('img',{key:src,src:window.icl22.images[j]||src,alt:'',decoding:"async",className:j===A?'show':'',fetchPriority:j===A?'high':'low'}))),
    src&&!t&&el('video',{ref:clip,src,muted:true,playsInline:true,loop:true,preload:'none',onPlaying:()=>setPlaying(true),onError:()=>{setSrc('');setPlaying(false)},style:{opacity:playing?1:0}})),
   el('div',{className:'welcome20'},
    el('div',{className:'script20',dir:'rtl',lang:'ar'},'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'),
@@ -30965,7 +30969,7 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
                       rtlMode
                         ? (Ha.kind==="athan"?"أذان ":"إقامة ") + trL(Ha.prayer)
                         : Ha.prayer + " " + Ha.kind,
-                      " in ",
+                      rtlMode?" بعد ":" in ",
                       uiEl("b", { dir: "ltr" }, b),
                     )
                   : uiEl(
@@ -30985,7 +30989,8 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
                   "button",
                   {
                     key: Q,
-                    className: "tile " + (KA ? "active" : ""),
+                    className: "tile " + (KA ? "active " : "")+(c===todayIndex&&N!==1&&P.time*1000<=m&&(!la.find(x=>x.time>P.time&&x.kind!=="iqamah")||la.find(x=>x.time>P.time&&x.kind!=="iqamah").time*1000>m)?"now33":""),
+                    "aria-current":KA?"step":undefined,
                     onClick: () => ra(Q),
                   },
                   uiEl($k, { i: N }),

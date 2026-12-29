@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Owner · Islamic Center of Lumberton</title>
 <style>
@@ -109,7 +109,7 @@ body{max-width:1380px}
 <p>Both fields empty removes the selected notice. This changes the website only. Do not include private information.</p>
 <button>Review homepage update</button><output role="status"></output></form></details>
 </div></section></main>
-<link rel="stylesheet" href="owner29.css"><link rel="stylesheet" href="owner32.css"><script src="days.js"></script><script src="times24.js?v=30"></script><script>
+<link rel="stylesheet" href="owner29.css"><link rel="stylesheet" href="owner32.css"><script src="days.js"></script><script src="times24.js?v=33"></script><script>
 const q=s=>document.querySelector(s)
 let logout=null
 q('#login').onsubmit=async e=>{
@@ -149,7 +149,7 @@ q('#login').onsubmit=async e=>{
  const stamp=v=>new Date(v).toLocaleString('en-US',{timeZone,dateStyle:'medium',timeStyle:'short'})
  const status=p=>p.state==='draft'?'Draft':p.state==='archived'?'Archived':Date.parse(p.ends)<=Date.now()?'Expired':Date.parse(p.starts)>Date.now()?'Scheduled':'Live'
  function tab(id){
-  visible=id;q('#msg22').textContent=''
+  if(['overview','posts','push','history'].includes(id))area.replaceChildren();visible=id;q('#msg22').textContent=''
   document.querySelectorAll('.pane').forEach(e=>e.hidden=e.id!==id)
   document.querySelectorAll('[data-to]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.to===id))
   window.scrollTo(0,0)
@@ -238,7 +238,7 @@ q('#login').onsubmit=async e=>{
   feedback.textContent='Saving…'
   try{
    const revision=await rpc('icl_save21',{doc})
-   if(doc.id===editID)rev=revision
+   if(doc.id===editID){rev=revision;form21.dispatchEvent(new Event('saved33'))}
    await refresh()
    if(doc.state==='archived'&&doc.id===editID)edit()
    feedback.textContent=doc.state==='archived'?'Archived.':doc.state==='draft'?'Saved privately.':'Publishing saved. Public screens refresh within a minute when online.'
@@ -439,4 +439,4 @@ addEventListener('pagehide',()=>{q('section').hidden=true;q('#workspace22').repl
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 </script></html>
 
-<script defer src="owner29.js"></script>
+<link rel="stylesheet" href="owner33.css"><script defer src="owner29.js"></script><script defer src="owner33.js"></script>

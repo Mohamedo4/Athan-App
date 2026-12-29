@@ -1,0 +1,47 @@
+html{scroll-padding-block:76px 96px}
+body{padding-bottom:max(30px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+body main :is(.pane,.entry>div,form,.box,.row,.pair24,.fields24,.rule28,label){min-width:0;overflow-wrap:anywhere}
+body main :is(.pane,form) :is(input,textarea,select){min-width:0;max-width:100%;scroll-margin-block:18px;font-size:max(16px,1rem)}
+body main input:is([type=time],[type=date],[type=month],[type=datetime-local]){display:block;width:100%;min-width:0;appearance:none;padding:12px 8px;font-variant-numeric:tabular-nums}
+body main input::-webkit-date-and-time-value{text-align:start;min-height:1.4em}
+body main :is(.row,.entry){flex-wrap:wrap}
+body main .entry>div:first-child{flex:1 1 220px}
+body main button{touch-action:manipulation;white-space:normal;line-height:1.35}
+body main :is(.times24 summary,.times24 button){min-height:48px;padding:12px;cursor:pointer}
+body main .times24 .fields24{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:8px 14px}
+body main .times24 .fields24 label{margin:6px 0;font-size:1rem}
+body main .times24 .fields24 small{font-size:.88rem;line-height:1.5}
+body main .times24 [role=status]:not(:empty),body main .change33{padding:12px;border-radius:12px;border:1px solid #a7c5b5;background:#e4f1e9;color:#103d32;font-weight:600}
+body main .change33{background:#ffe8b4;color:#47360d;font-size:1rem;margin-block:12px}
+body main .times24 pre:not(:empty){max-height:min(54dvh,520px);overflow:auto;white-space:pre-wrap;font:inherit;font-variant-numeric:tabular-nums;overscroll-behavior:contain;padding:0 4px}
+body main .times24 pre strong{position:sticky;top:0;background:#104738;color:#fff6dc;padding:8px 12px;display:block;border-radius:10px}
+body main .times24 pre span{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #ccdcd2;padding:10px 6px;line-height:1.45}
+body main .times24 pre bdi{font-weight:650}
+body main .times24 pre span+strong{margin-top:16px}
+@media(max-width:869px){
+ body{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+ body main,body main:has(#login:not([hidden])){width:100%;margin-inline:auto;box-sizing:border-box;padding:14px 6px}
+ body main h1{font-size:clamp(1.65rem,7vw,2.2rem);margin:12px 0 20px;line-height:1.2}
+ body main section #options29.open29{width:100%;box-sizing:border-box;left:auto;max-height:min(62dvh,max(135px,calc(var(--window33,100dvh) - 96px - env(safe-area-inset-top))));border-radius:16px;padding-inline:8px}
+ body main section #options29 button[data-to]{width:100%;display:block;min-height:50px;line-height:1.4;border-radius:10px}
+ body main section #options29 button[aria-pressed=true]{background:#ffdfa1;color:#12362e}
+ body main .menu29{font-size:1rem;min-height:54px}
+ body main .pane>.box,body main .pane>.times24{padding:14px 12px}
+ body main .times24 .pair24,body main .times24 .rule28{display:grid;grid-template-columns:minmax(0,1fr)}
+ body main .times24 .tabs28{display:flex;flex-wrap:wrap}
+ body main .times24 .tabs28 button{flex:1 1 88px;min-width:0;padding:9px 5px}
+ body main #overview>div:first-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+ body main #overview>div:first-child button{margin:0;padding:9px}
+ body main .times24 input[type=file]{white-space:nowrap;overflow:hidden}
+ body main .pane .row>button,body main .entry>button{flex:1 1 110px}
+ body main form:not(#login) button[type=submit]{margin-block:12px}
+}
+@media(max-width:359px){body main .metrics,body main #overview>div:first-child{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-color-scheme:dark){
+ body main .times24{background:#10332c;color:#fff9eb;border-color:#406458}
+ body main .times24 :is(details,pre,summary,label,small){background:#10332c;color:#fff9eb}
+ body main .times24 :is(select,input,textarea){background:#092720;color:#fff9eb;border-color:#709385;color-scheme:dark}
+ body main .times24 pre strong{background:#22594d;color:#ffe5ae}
+ body main .times24 pre span{border-color:#507367}
+ body main .times24 .tabs28 button[aria-pressed=true]{color:#12362e;background:#ffe0a3}
+}
