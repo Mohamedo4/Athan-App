@@ -57,7 +57,7 @@ jobs:
           for file in CNAME icon.svg manifest.json sw.js firebase-messaging-sw.js images; do
             if [ -e "$file" ]; then cp -R "$file" _site/; fi
           done
-            - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
