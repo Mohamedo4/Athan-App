@@ -11,3 +11,9 @@ Backup `icl-backup-20261229-145622-b97ecd1a`
 Version 35 - Realtime and website improvements
 
 Backup `icl-backup-20261229-154140-2d22bad6`
+
+## 20261230-140748-5c1111f1 · Website 36
+
+Version 36 - Quran reader and dashboard improvements
+
+Backup `icl-backup-20261230-140748-5c1111f1`

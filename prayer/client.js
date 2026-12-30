@@ -180,7 +180,12 @@ var originals22=[];
     audio.currentTime = 0;
   }
 
-  async function playClip() {
+  async function playClip(prayer) {
+    let type='short'
+    if(prayer)try{type=localStorage.getItem('icl.sound36.'+prayer)||'short'}catch{}
+    if(type==='silent')return
+    const src=type==='full'?'./prayer/athan.mp3':'./prayer/madinah.mp3'
+    if(audio.getAttribute('src')!==src)audio.src=src
     blocked = false;
     audio.currentTime = 0;
     try {
@@ -214,7 +219,7 @@ var originals22=[];
       displayNotice(title,'icl-'+alert.time);
     }
     lastTick = now;
-    if (due && options.athan && sound && !document.hidden && !muted.has(due.prayer)) playClip();
+    if (due && options.athan && sound && !document.hidden && !muted.has(due.prayer)) playClip(due.prayer);
     if(!document.hidden && Date.now()-lastFetch > 15*60*1000) refresh();
   }
   function controls() {

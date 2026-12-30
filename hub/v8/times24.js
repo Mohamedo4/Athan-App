@@ -104,7 +104,8 @@ window.times24=function(current,publish,today,fetch30,restore30,refresh30){
  const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
  const base=(d,i)=>i===11?(new Date(d+'T12:00Z').getUTCDay()===5?'13:00':''):clock.format(ICL_DAYS[d][i]*1000)
  const inputs=keys.map((k,i)=>{const l=document.createElement('label'),el=document.createElement('input'),hint=document.createElement('small');el.type='time';l.append(labels[i],el,hint);q('.fields24').append(l);return {el,hint}})
- let queue=[]
+ let queue=[],warnings36=0
+ const minutes36=x=>Number(x.slice(0,2))*60+Number(x.slice(3))
  function clear(){queue=[];commit.hidden=true;msg.textContent=preview.textContent=''}
  function load(){
   clear();const d=date.value,s=current(d)||{},ok=!!ICL_DAYS[d]
@@ -120,6 +121,7 @@ window.times24=function(current,publish,today,fetch30,restore30,refresh30){
  q('details input').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{photo.src=reader.result;photo.parentElement.hidden=false};reader.readAsDataURL(f)}
  photo.onclick=()=>photo.classList.toggle('zoom')
  function review(rows){
+  warnings36=0;preview.classList.remove("warn36")
   clear()
   if(!rows.length||rows.length>31||new Set(rows.map(x=>x.date)).size!==rows.length)throw Error('Use 1–31 rows with a different date on each row.')
   preview.textContent=rows.map(v=>{
@@ -130,12 +132,15 @@ window.times24=function(current,publish,today,fetch30,restore30,refresh30){
     if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(t)||(i>0&&i<11&&t<=times[i-1])||(i===11&&(!base(d,i)||t<'11:00'||t>'16:00'||(v.Friday2&&t>=v.Friday2))))throw Error(d+' · Check '+labels[i]+' and prayer order.')
    })
    if(v.Taraweeh&&v.Taraweeh<times[10])throw Error(d+' · Check Taraweeh.')
-   const diff=times.map((t,i)=>{const before=old[keys[i]]||base(d,i);return t&&before!==t?labels[i]+'  '+before+' → '+t:(old[keys[i]]&&!v[keys[i]]?labels[i]+' · restore base '+t:'')}).filter(Boolean).join('\n')
+   const diff=times.map((t,i)=>{const before=old[keys[i]]||base(d,i);const delta=before&&t?minutes36(t)-minutes36(before):0
+    if(Math.abs(delta)>=10)warnings36++
+    return t&&before!==t?(Math.abs(delta)>=10?'⚠ ':'')+labels[i]+'  '+before+' → '+t+(delta?' ('+(delta>0?'+':'')+delta+' min)':''):(old[keys[i]]&&!v[keys[i]]?labels[i]+' · restore base '+t:'')}).filter(Boolean).join('\n')
    return diff?d+'\n'+diff:''
   }).filter(Boolean).join('\n\n')
   if(!preview.textContent)throw Error('No time changes to publish.')
   rows=rows.filter(v=>preview.textContent.includes(v.date))
-  queue=rows;msg.textContent='Review '+rows.length+' day(s) · Eastern time';commit.hidden=false;requestAnimationFrame(()=>msg.scrollIntoView({block:'start'}))
+  queue=rows;msg.textContent='Review '+rows.length+' day(s) · Eastern time';if(warnings36){preview.classList.add('warn36');msg.textContent+=' · '+warnings36+' changes of 10 minutes or more. Verify with the printed timetable.'}
+  commit.hidden=false;requestAnimationFrame(()=>msg.scrollIntoView({block:'start'}))
  }
  form.onsubmit=e=>{e.preventDefault();const d=date.value;try{review([{...current(d),date:d,...Object.fromEntries(inputs.map(({el},i)=>[keys[i],el.disabled?'':el.value]))}])}catch(e){msg.textContent=e.message}}
  const header=['date',...keys.map((k,i)=>[1,4,6,8,10].includes(i)?k+'Iqamah':k)].join(',')
@@ -212,16 +217,13 @@ window.times24=function(current,publish,today,fetch30,restore30,refresh30){
  const key30='icl.undo30.'+location.pathname
  const same30=(a,b)=>JSON.stringify(Object.entries(a||{}).sort())===JSON.stringify(Object.entries(b||{}).sort())
  const undo=document.createElement('button')
- undo.type='button';undo.textContent='Review last import or range edit'
+ undo.type='button';undo.textContent='Review or undo last prayer edit'
  let saved30=[]
  try{saved30=JSON.parse(localStorage.getItem(key30)||'[]')}catch{}
  undo.hidden=!saved30?.length
  tools.prepend(undo)
  async function publish30(rows){
-  if(!paper.hidden){
-   const latest=await fetch30()
-   if(rows.some(r=>!same30(current(r.date),latest(r.date))))throw Error('Schedule changed. Reload first.')
-  }else{
+  {
    const latest=await fetch30()
    const snapshot=rows.map(after=>{
     const before=latest(after.date)
@@ -263,7 +265,7 @@ window.times24=function(current,publish,today,fetch30,restore30,refresh30){
  }
 
  commit.onclick=async()=>{
-  if(!queue.length||!confirm('Publish '+queue.length+' reviewed day(s) to the public timetable?'))return
+  if(!queue.length||!confirm((warnings36?'Check the flagged times against the printed sheet. ':'')+'Publish '+queue.length+' reviewed day(s) to the public timetable?'))return
   commit.disabled=true;const rows=queue.slice()
   try{await publish30(rows);clear();msg.textContent='Published.'}catch(e){clear();msg.textContent=e.message+' Refresh and verify saved dates before retrying.'}finally{commit.disabled=false}
  }

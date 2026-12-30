@@ -70,7 +70,7 @@ window.notice16=(parent,ar,season=false)=>{
    window.icl22.rich(text,ar&&p.message_ar||p.message);text.style.whiteSpace='pre-line'
    row.append(title,text)
    if(p.photo&&window.icl22.images[p.photo]){
-    const photo=new Image();photo.alt='';photo.src=window.icl22.images[p.photo];row.append(photo)
+    const photo=new Image();photo.alt='';photo.loading='lazy';photo.decoding='async';photo.style.cssText='aspect-ratio:16/9;width:100%;object-fit:contain';photo.src=window.icl22.images[p.photo];row.append(photo)
    }
    const event=window.icl22.limits.find(x=>x.id===p.id)
    if(event){

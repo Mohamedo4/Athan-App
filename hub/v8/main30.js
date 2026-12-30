@@ -50,7 +50,7 @@ window.mount30=(el,ar,place,go)=>{
  const quick=make(settings,'div')
  for(const [page,a] of [['Prayer times','الصلاة'],['Quran','القرآن'],['Contact','التواصل']])btn(quick,t(page,a),()=>page==='Prayer times'&&place==='home'?document.getElementById('prayers').scrollIntoView({block:'center'}):go(page))
  if(place==='home')return()=>{removeEventListener('feed35',feed35);clearInterval(timer)}
- const version=make(el,'p',t('App version 35','الإصدار ٣٥'))
+ const version=make(el,'p',t('App version 36','الإصدار ٣٦'))
  version.setAttribute('role','status')
  btn(el,t('Check for updates','تحقق من التحديثات'),async e=>{
  const b=e.currentTarget;b.disabled=true
@@ -61,12 +61,22 @@ window.mount30=(el,ar,place,go)=>{
  if(!m)throw Error()
  const reg=await navigator.serviceWorker?.getRegistration('./')
  if(reg)await reg.update()
- if(+m[1]>35){
+ if(+m[1]>36){
  version.textContent=t('Update available. Save your work before reloading.','تحديث متاح. احفظ عملك قبل إعادة التحميل.')
  btn(version,t('Reload','إعادة تحميل'),()=>location.reload())
- }else version.textContent=t('Version 35 · Checked just now','الإصدار ٣٥ · تم التحقق الآن')
+ }else version.textContent=t('Version 36 · Checked just now','الإصدار ٣٦ · تم التحقق الآن')
  }catch{version.textContent=t('Could not check. Try again online.','تعذر التحقق. حاول عند الاتصال.')}finally{b.disabled=false}
  })
+ }
+ if(place==='alerts'){
+  const preferences=detail(el,t('Athan sound by prayer','صوت الأذان لكل صلاة'))
+  make(preferences,'p',t('Plays here while this page is open and Athan audio is enabled. Background alerts use your system sound.','يعمل الصوت عند فتح الصفحة وتفعيل الأذان. التنبيهات في الخلفية تستخدم صوت الجهاز.'))
+  for(const [id,label] of Object.entries({Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'})){
+   const row=make(preferences,'label',t(id,label)),sel=make(row,'select')
+   for(const [key,en,arabic] of [['short','Four takbirs','أربع تكبيرات'],['full','Full Athan','الأذان الكامل'],['silent','No in-page audio','بدون صوت في الصفحة']])sel.add(new Option(t(en,arabic),key))
+   try{sel.value=localStorage.getItem('icl.sound36.'+id)||'short'}catch{}
+   sel.onchange=()=>{try{localStorage.setItem('icl.sound36.'+id,sel.value)}catch{sel.value='short'}}
+  }
  }
  const d=detail(el,t('Notification check','فحص التنبيهات')),out=make(d,'div')
  out.setAttribute('role','status')

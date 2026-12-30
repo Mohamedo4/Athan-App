@@ -30675,6 +30675,18 @@ function k7() {
       }, []),
         u.default.useLayoutEffect(() => {
           let Q = $.current.get(fa.id) ?? 0;
+          if(fa.back&&Q>0){
+            const id36=fa.id,until36=performance.now()+1800
+            const ctrl36=new AbortController()
+            const cancel36=()=>ctrl36.abort()
+            for(const ev36 of ['touchstart','wheel','pointerdown','keydown'])window.addEventListener(ev36,cancel36,{signal:ctrl36.signal,passive:true,once:true})
+            const again36=()=>{
+              if(ctrl36.signal.aborted||performance.now()>until36||history.state?.id!==id36)return cancel36()
+              if(Math.abs(window.scrollY-Q)>1)window.scrollTo({top:Q,behavior:'instant'})
+              if(Math.abs(window.scrollY-Q)>1)setTimeout(again36,100);else cancel36()
+            }
+            requestAnimationFrame(again36)
+          }
           (l(!1),
             Vt
               ? window.scrollTo({

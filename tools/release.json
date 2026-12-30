@@ -1,8 +1,8 @@
 {
-  "id": "20261229-154140-2d22bad6",
-  "before": "2d22bad66cd4e35eabf28157a9c628d2c135ae06",
+  "id": "20261230-140748-5c1111f1",
+  "before": "5c1111f132307543d1af101fab46dfe60d473d32",
   "action": "update",
-  "website": "35",
-  "description": "Version 35 - Realtime and website improvements",
-  "backup": "icl-backup-20261229-154140-2d22bad6"
+  "website": "36",
+  "description": "Version 36 - Quran reader and dashboard improvements",
+  "backup": "icl-backup-20261230-140748-5c1111f1"
 }

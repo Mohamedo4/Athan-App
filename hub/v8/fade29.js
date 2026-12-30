@@ -81,6 +81,7 @@ function paint(){
    if(a<1&&(x.matches('[open],:focus-within')||x.querySelector('[aria-expanded=true]')))a=1
   }
   // Keep text visible even if the browser suspends frames mid-scroll.
+  if(!Number.isFinite(a))a=1
   const value=a===1?'':(.12+.88*a*a*(3-2*a)).toFixed(2)
   if(x.style.getPropertyValue('--edge29')!==value)changes.push([x,value])
  }
@@ -99,7 +100,7 @@ new MutationObserver(records=>{
  }
 }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','open','aria-expanded','lang']})
 if(window.ResizeObserver)new ResizeObserver(request).observe(document.body)
-for(const type of ['scroll','resize','focusin','focusout','orientationchange','scrollend'])addEventListener(type,request,{passive:true})
+for(const type of ['scroll','resize','focusin','focusout','orientationchange','scrollend','load'])addEventListener(type,request,{passive:true})
 for(const type of ['resize','scroll'])window.visualViewport?.addEventListener(type,request,{passive:true})
 function wake(){
  cancelAnimationFrame(frame);frame=0
@@ -111,5 +112,6 @@ addEventListener('storage',e=>{if(!e.key||e.key==='icl.edge29')wake()})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()})
 if(media.addEventListener)media.addEventListener('change',scan);else media.addListener(scan)
 document.fonts?.ready.then(scan);scan()
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=35',{scope:'./',updateViaCache:'none'}).catch(()=>{})
+for(const event36 of ['pageshow','orientationchange','popstate'])addEventListener(event36,()=>{requestAnimationFrame(scan);setTimeout(scan,280)})
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=36',{scope:'./',updateViaCache:'none'}).catch(()=>{})
 })()
