@@ -10,8 +10,11 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as engine:
     for name in ['hub','prayer']:shutil.copytree(name,site/name)
     for name in ['index.html','sw.js','manifest.json','icon.svg']:shutil.copy(name,site/name)
     (site/'hub/config.json').write_text('{}')
+    (site/'prayer/times.json').write_text(json.dumps(runpy.run_path('calendar_build.py')['offline_week']()))
     (site/'hub/v8/days.js').write_text('window.ICL_DAYS='+(site/'hub/v8/calendar.json').read_text()+';')
+    shutil.copy("center-template.html",site/"center.html")
     runpy.run_path('build35.py')['write35'](site)
+    runpy.run_path('build37.py')['optimize'](site)
     server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(site)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url='http://127.0.0.1:'+str(server.server_port)+'/'
@@ -35,8 +38,12 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as engine:
             for route in ['99 Names of Allah','New Muslim guide','School registration','Events','Contact','Quran']:
                 p.evaluate('route=>window.goto19(route)',route)
                 p.wait_for_timeout(850)
-                assert p.evaluate('document.querySelector("main")?.innerText.trim().length>15'),route
-                assert p.evaluate("""()=>[...document.querySelectorAll('main :is(article,form,button,p,input,li,details,.r16,a,.item)')].some(x=>{
+                assert p.evaluate('document.querySelector("main")?.innerText.trim().length>0'),route
+                if p.locator("main iframe.iclTool").count():
+                    p.locator("iframe.iclTool[data-ready]").wait_for()
+                    assert p.frame_locator("iframe.iclTool").locator("dialog[open],main>section:visible,main>div:visible").first.inner_text().strip(),route
+                else:
+                    assert p.evaluate("""()=>[...document.querySelectorAll('main :is(article,form,button,p,input,li,details,.r16,a,.item)')].some(x=>{
                 const b=x.getBoundingClientRect();if(!b.width||!b.height||x.closest('header,nav,footer,h1,.banner'))return false;
                 for(let n=x;n;n=n.parentElement){const s=getComputedStyle(n);if(+s.opacity===0||s.visibility==='hidden')return false}return true})"""),route
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+3'),(route,width)

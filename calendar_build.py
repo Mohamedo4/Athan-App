@@ -69,6 +69,7 @@ def build(site,refresh=True):
 
     import runpy
     runpy.run_path('build35.py')['write35'](site)
+    runpy.run_path('build37.py')['optimize'](site)
     (site/'prayer36.json').write_text(json.dumps(days,separators=(',',':')))
     runpy.run_path('quality36/check.py')['check'](site)
 

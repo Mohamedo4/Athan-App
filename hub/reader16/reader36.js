@@ -78,9 +78,14 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
  credit.prepend(offline,' · ')
  host.replaceChildren(message,body,credit)
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=36',{scope:'./',updateViaCache:'none'}).then(async reg=>{
-   await navigator.serviceWorker.ready
-   const ok=await caches.has('lumberton-reader-36')
+  navigator.serviceWorker.register('./sw.js?v=37',{scope:'./',updateViaCache:'none'}).then(async reg=>{
+   const active=await navigator.serviceWorker.ready
+   const ok=await new Promise(resolve=>{
+    const channel=new MessageChannel()
+    const timer=setTimeout(()=>{channel.port1.close();resolve(false)},25000)
+    channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data===true)}
+    active.active.postMessage('save-book-37',[channel.port2])
+   })
    offline.textContent=ok?t('Arabic text saved offline','النص العربي محفوظ دون اتصال'):t('Online text','النص متاح عبر الإنترنت')
   }).catch(()=>offline.textContent=t('Offline save unavailable','تعذّر الحفظ'))
  }else offline.textContent=t('Internet required','يلزم الاتصال')

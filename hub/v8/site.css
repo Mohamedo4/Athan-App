@@ -1,16 +1,19 @@
 @font-face {
   font-family: Inter;
   font-weight: 100 900;
+  font-display: swap;
   src: url(assets/inter.woff2) format("woff2");
 }
 @font-face {
   font-family: Playfair;
   font-weight: 100 900;
+  font-display: swap;
   src: url(assets/playfair.woff2) format("woff2");
 }
 @font-face {
   font-family: Amiri;
   font-weight: 100 900;
+  font-display: swap;
   src: url(assets/amiri.woff2) format("woff2");
 }
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */

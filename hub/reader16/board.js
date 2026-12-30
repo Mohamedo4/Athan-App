@@ -5,7 +5,7 @@ window.feed30=feed21;async function feed21(surface){
  try{
   if(!config21?.url)config21=await (await fetch('hub/config.json',{cache:'no-store'})).json()
   const {url,key}=config21
-  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!key?.startsWith('sb_publishable_'))return []
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!key?.startsWith('sb_publishable_'))throw Error('offline')
   const r=await fetch(url+'/rest/v1/rpc/icl_feed21',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({surface}),cache:'no-store',signal:AbortSignal.timeout(6000)})
   if(r.ok){const data=await r.json();if(Array.isArray(data)){
    stale35[surface]=0
@@ -37,18 +37,13 @@ window.screen21=ar=>{
 }
 
 const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())
+let savedRows37
 async function rows(){
+ if(savedRows37)return savedRows37.filter(i=>i.expires>=day()&&(i.ar||i.en))
  const get=async u=>(await fetch(u,{cache:'no-store'})).json()
  let items=[]
- try{items=await get('hub/reader16/notices.json')}catch{}
+ try{items=await get('hub/reader16/notices.json');if(Array.isArray(items))savedRows37=items}catch{}
  if(!Array.isArray(items))items=[]
- try{
-  const {url,key}=await get('hub/config.json')
-  if(/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)&&key?.startsWith('sb_publishable_')){
-   const r=await fetch(url+'/rest/v1/rpc/icl_notices16',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(4500)})
-   if(r.ok)items=[...await r.json(),...items]
-  }
- }catch{}
  return items.filter(i=>i.expires>=day()&&(i.ar||i.en))
 }
 window.notice16=(parent,ar,season=false)=>{

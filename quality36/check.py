@@ -40,7 +40,7 @@ def check(site=None):
     worker=(root/'sw.js').read_text()
     resources=json.loads(re.search(r'const resources16\s*=\s*(\[.*?\])\.map\(',worker,re.S)[1])
     for r in resources:link(urlsplit(r).path)
-    for ref in re.findall(r'src="((?:hub|prayer)/[^"]+\.js\?v=36)"',(root/'index.html').read_text()):
+    for ref in re.findall(r'src="((?:hub|prayer)/[^"]+\.js\?v=37)"',(root/'index.html').read_text()):
         if ref not in resources:errors.append('Cache mismatch '+ref)
     if errors:raise ValueError('Missing links or resources '+', '.join(errors))
     layout=json.loads(locate('hub/reader16/layout.json').read_text())

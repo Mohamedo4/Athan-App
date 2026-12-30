@@ -50,7 +50,7 @@ window.mount30=(el,ar,place,go)=>{
  const quick=make(settings,'div')
  for(const [page,a] of [['Prayer times','الصلاة'],['Quran','القرآن'],['Contact','التواصل']])btn(quick,t(page,a),()=>page==='Prayer times'&&place==='home'?document.getElementById('prayers').scrollIntoView({block:'center'}):go(page))
  if(place==='home')return()=>{removeEventListener('feed35',feed35);clearInterval(timer)}
- const version=make(el,'p',t('App version 36','الإصدار ٣٦'))
+ const version=make(el,'p',t('App version 37','الإصدار ٣٧'))
  version.setAttribute('role','status')
  btn(el,t('Check for updates','تحقق من التحديثات'),async e=>{
  const b=e.currentTarget;b.disabled=true
@@ -61,10 +61,10 @@ window.mount30=(el,ar,place,go)=>{
  if(!m)throw Error()
  const reg=await navigator.serviceWorker?.getRegistration('./')
  if(reg)await reg.update()
- if(+m[1]>36){
+ if(+m[1]>37){
  version.textContent=t('Update available. Save your work before reloading.','تحديث متاح. احفظ عملك قبل إعادة التحميل.')
  btn(version,t('Reload','إعادة تحميل'),()=>location.reload())
- }else version.textContent=t('Version 36 · Checked just now','الإصدار ٣٦ · تم التحقق الآن')
+ }else version.textContent=t('Version 37 · Checked just now','الإصدار ٣٧ · تم التحقق الآن')
  }catch{version.textContent=t('Could not check. Try again online.','تعذر التحقق. حاول عند الاتصال.')}finally{b.disabled=false}
  })
  }
