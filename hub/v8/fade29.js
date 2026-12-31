@@ -116,7 +116,7 @@ if(media.addEventListener)media.addEventListener('change',scan);else media.addLi
 document.fonts?.ready.then(scan);scan()
 for(const event36 of ['pageshow','orientationchange','popstate'])addEventListener(event36,()=>{requestAnimationFrame(scan);setTimeout(scan,280)})
 if('serviceWorker' in navigator&&isSecureContext){
- const register=()=>navigator.serviceWorker.register('./sw.js?v=41',{scope:'./',updateViaCache:'none'}).catch(()=>{})
+ const register=()=>navigator.serviceWorker.register('./sw.js?v=42',{scope:'./',updateViaCache:'none'}).catch(()=>{})
  if(document.readyState==='complete')register()
  else addEventListener('load',register,{once:true})
 }

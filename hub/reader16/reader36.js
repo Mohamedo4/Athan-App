@@ -80,7 +80,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
  sources.append(node('summary',t('Sources','المصادر')),credit)
  sources.append(offline);host.replaceChildren(message,body,sources)
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=41',{scope:'./',updateViaCache:'none'}).then(async reg=>{
+  navigator.serviceWorker.register('./sw.js?v=42',{scope:'./',updateViaCache:'none'}).then(async reg=>{
    const active=await navigator.serviceWorker.ready
    const ok=await new Promise(resolve=>{
     const channel=new MessageChannel()

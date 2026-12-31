@@ -109,7 +109,7 @@ body{max-width:1380px}
 <p>Public website only. Clear both fields to remove this notice.</p>
 <button>Review homepage update</button><output role="status"></output></form></details>
 </div></section></main>
-<link rel="stylesheet" href="owner29.css"><link rel="stylesheet" href="owner32.css"><link rel="stylesheet" href="owner36.css?v=41"><script defer src="owner36.js?v=41"></script><script src="live35.js"></script><script src="owner35.js"></script><script src="days.js"></script><script src="times24.js?v=41"></script><script>
+<link rel="stylesheet" href="owner29.css"><link rel="stylesheet" href="owner32.css"><link rel="stylesheet" href="owner36.css?v=42"><script defer src="owner36.js?v=42"></script><script src="live35.js"></script><script src="owner35.js"></script><script src="days.js"></script><script src="times24.js?v=42"></script><script>
 const q=s=>document.querySelector(s)
 let logout=null
 q('#login').onsubmit=async e=>{
@@ -333,6 +333,7 @@ q('#login').onsubmit=async e=>{
    form22('Display settings',[['mode','Color mode',['Local control','Light','Night']],['quiet','Dim minutes after iqamah',['Local control','0','5','10','15','20']],['speed','Announcement rotation in seconds',['12','20','30','45']],['slides','Photo in announcement area',['Off','On']]],cfg,store22('public','tv'))
    add(text22('Prayer prompts come first. TV uses homepage photos and checks for updates every minute.'),btn('Create a TV post',()=>{edit();tab('posts');fields.target.value='TV'}))
   }else if(visible==='school'||visible==='tuition'){
+   add(btn('Open School portal',()=>location.assign('school42.html')),text22('Legacy records below are separate from portal tuition.'))
    if(visible==='school'){
     add(make('h3','Registration requests'),text22('Add each child separately. Marking enrolled only changes the status.'))
     inbox22('registration');editStudent()
@@ -470,4 +471,4 @@ addEventListener('pagehide',()=>{q('section').hidden=true;q('#workspace22').repl
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 </script></html>
 
-<link rel="stylesheet" href="owner33.css"><script defer src="owner29.js?v=41"></script><script defer src="owner33.js?v=41"></script>
+<link rel="stylesheet" href="owner33.css"><script defer src="owner29.js?v=42"></script><script defer src="owner33.js?v=42"></script>

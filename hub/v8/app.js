@@ -18789,8 +18789,7 @@ Error generating stack: ` +
         Quiz: "\u0627\u062e\u062a\u0628\u0631 \u0645\u0639\u0644\u0648\u0645\u0627\u062a\u0643",
         "Zakat estimate":
           "\u062a\u0642\u062f\u064a\u0631 \u0627\u0644\u0632\u0643\u0627\u0629",
-        "Parent portal":
-          "\u0628\u0648\u0627\u0628\u0629 \u0623\u0648\u0644\u064a\u0627\u0621 \u0627\u0644\u0623\u0645\u0648\u0631",
+        "School portal": "بوابة المدرسة",
         "Reading settings":
           "\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0642\u0631\u0627\u0621\u0629",
         "Islamic tools":
@@ -18805,8 +18804,8 @@ Error generating stack: ` +
           "\u0627\u0644\u0635\u0644\u0627\u0629 \u0648\u0627\u0644\u0639\u0628\u0627\u062f\u0629",
         "Daily congregational prayers follow the iqamah times on the timetable. Friday khutbah begins at 1:00 PM. Eid al-Fitr and Eid al-Adha prayers begin at 8:00 AM.":
           "\u062a\u0642\u0627\u0645 \u0627\u0644\u0635\u0644\u0648\u0627\u062a \u062d\u0633\u0628 \u0623\u0648\u0642\u0627\u062a \u0627\u0644\u0625\u0642\u0627\u0645\u0629 \u0641\u064a \u0627\u0644\u062c\u062f\u0648\u0644. \u062a\u0628\u062f\u0623 \u062e\u0637\u0628\u0629 \u0627\u0644\u062c\u0645\u0639\u0629 \u0627\u0644\u0633\u0627\u0639\u0629 \u0627\u0644\u0648\u0627\u062d\u062f\u0629 \u0638\u0647\u0631\u064b\u0627\u060c \u0648\u0635\u0644\u0627\u0629 \u0627\u0644\u0639\u064a\u062f\u064a\u0646 \u0627\u0644\u0633\u0627\u0639\u0629 \u0627\u0644\u062b\u0627\u0645\u0646\u0629 \u0635\u0628\u0627\u062d\u064b\u0627.",
-        "Quran, Arabic and Islamic studies on Saturdays and Sundays. Tuition is $100 per month, payable through Donate or in cash at the center.":
-          "\u062f\u0631\u0648\u0633 \u0627\u0644\u0642\u0631\u0622\u0646 \u0648\u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0648\u0627\u0644\u062f\u0631\u0627\u0633\u0627\u062a \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064a\u0629 \u064a\u0648\u0645\u064a \u0627\u0644\u0633\u0628\u062a \u0648\u0627\u0644\u0623\u062d\u062f. \u0627\u0644\u0631\u0633\u0648\u0645 \u0661\u0660\u0660 \u062f\u0648\u0644\u0627\u0631 \u0634\u0647\u0631\u064a\u064b\u0627\u060c \u062a\u064f\u062f\u0641\u0639 \u0639\u0628\u0631 \u0632\u0631 \u0627\u0644\u062a\u0628\u0631\u0639 \u0623\u0648 \u0646\u0642\u062f\u064b\u0627 \u0641\u064a \u0627\u0644\u0645\u0631\u0643\u0632.",
+        "Quran, Arabic and Islamic studies on Saturdays and Sundays. Tuition is $100 per student each month.":
+          "القرآن والعربية والدراسات الإسلامية يومي السبت والأحد. الرسوم ١٠٠ دولار شهريًا لكل طالب.",
         "Guidance & outreach":
           "\u0627\u0644\u0625\u0631\u0634\u0627\u062f \u0648\u0627\u0644\u062f\u0639\u0648\u0629",
         "Walk in whenever you like. Maghrib and Isha are the best times to meet the sheikh. No appointment is needed.":
@@ -19050,8 +19049,8 @@ Error generating stack: ` +
           "\u0645\u0639\u0627\u064a\u0646\u0629 \u0627\u0644\u062a\u0635\u0645\u064a\u0645 \u00b7 \u0633\u0627\u0639\u0629 \u062a\u062c\u0631\u064a\u0628\u064a\u0629",
         "Reading sample \u00b7 7 ayahs \u00b7 Translation by Muhammad Asad":
           "\u0646\u0645\u0648\u0630\u062c \u0644\u0644\u062a\u0644\u0627\u0648\u0629 \u00b7 \u0667 \u0622\u064a\u0627\u062a \u00b7 \u0627\u0644\u062a\u0631\u062c\u0645\u0629 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629 \u0644\u0645\u062d\u0645\u062f \u0623\u0633\u062f",
-        "Quran, Arabic and Islamic studies \u00b7 $100 per month. Pay through the Donate button or in cash at the center.":
-          "\u0627\u0644\u0642\u0631\u0622\u0646 \u0648\u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0648\u0627\u0644\u062f\u0631\u0627\u0633\u0627\u062a \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064a\u0629 \u00b7 \u0661\u0660\u0660 \u062f\u0648\u0644\u0627\u0631 \u0634\u0647\u0631\u064a\u064b\u0627. \u0627\u062f\u0641\u0639 \u0639\u0628\u0631 \u0632\u0631 \u0627\u0644\u062a\u0628\u0631\u0639 \u0623\u0648 \u0646\u0642\u062f\u064b\u0627 \u0641\u064a \u0627\u0644\u0645\u0631\u0643\u0632.",
+        "Quran, Arabic and Islamic studies \u00b7 $100 per student each month.":
+          "القرآن والعربية والدراسات الإسلامية يومي السبت والأحد. الرسوم ١٠٠ دولار شهريًا لكل طالب.",
         "Preview only \u00b7 Please use example data. Nothing is sent or saved.":
           "\u0644\u0644\u0645\u0639\u0627\u064a\u0646\u0629 \u0641\u0642\u0637 \u00b7 \u0627\u0633\u062a\u0639\u0645\u0644 \u0628\u064a\u0627\u0646\u0627\u062a \u062a\u062c\u0631\u064a\u0628\u064a\u0629. \u0644\u0646 \u062a\u064f\u062d\u0641\u0638 \u0623\u0648 \u062a\u064f\u0631\u0633\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a.",
         "Subhan Allahi wa bihamdihi \u00b7 Glory and praise be to Allah.":
@@ -19628,7 +19627,7 @@ Number(keys[j].slice(-2)),el('small',null,rV(data[0].time*1000,{weekday:'short'}
         "Quiz",
         "Weekend school",
         "School registration",
-        "Parent portal",
+        "School portal",
       ].includes(name);
       const mosque = [
         "Community",
@@ -19729,7 +19728,7 @@ Number(keys[j].slice(-2)),el('small',null,rV(data[0].time*1000,{weekday:'short'}
         "Quiz",
         "Zakat estimate",
         "Ask the Sheikh",
-        "Parent portal",
+        "School portal",
         "Reading settings",
       ],
       B7 = [
@@ -19751,7 +19750,7 @@ Number(keys[j].slice(-2)),el('small',null,rV(data[0].time*1000,{weekday:'short'}
         ],
         [
           "Weekend school",
-          "Quran, Arabic and Islamic studies on Saturdays and Sundays. Tuition is $100 per month, payable through Donate or in cash at the center.",
+          "Quran, Arabic and Islamic studies on Saturdays and Sundays. Tuition is $100 per student each month.",
           "Weekend school",
         ],
         [
@@ -19921,7 +19920,7 @@ Number(keys[j].slice(-2)),el('small',null,rV(data[0].time*1000,{weekday:'short'}
           "New Muslim guide": a6,
           "99 Names of Allah": q6,
           "Zakat estimate": o6,
-          "Parent portal": L6,
+          "School portal": L6,
           "School registration": Ap,
           "Ask the Sheikh": h6,
           "Reading settings": X6,
@@ -20354,7 +20353,7 @@ function toolPage(name,ar,dark,back,go){
  if(name==='Memorization')return uiEl(Hifz9,{ar});
 
  const sections={'School registration':'school','Contact':'contact','Events':'community'};
- const dialogs={Quran:'reader',Qibla:'compass','Morning & evening Adhkar':'dhikr','99 Names of Allah':'names','New Muslim guide':'intro','Ask the Sheikh':'ask','Parent portal':'accounts','Zakat estimate':'zakat'};
+ const dialogs={Quran:'reader',Qibla:'compass','Morning & evening Adhkar':'dhikr','99 Names of Allah':'names','New Muslim guide':'intro','Ask the Sheikh':'ask','School portal':'accounts','Zakat estimate':'zakat'};
  if(name==='Reminders')return uiEl(u.Fragment,null,uiEl(Extra30,{ar,place:'alerts',go}),uiEl(ReminderPanel,{ar}));
  if(name==='Suggestions')return uiEl('a',{className:'item',href:'mailto:islamiclumberton@gmail.com?subject=Community%20suggestion'},ar?'إرسال اقتراح بالبريد الإلكتروني':'Email a suggestion to the center');
  if(name==='Profile')return uiEl('p',null,ar?'تُحفظ تفضيلات هذا الجهاز محليًا.':'Your reading and language preferences are saved on this device.');
@@ -20485,8 +20484,8 @@ function Center20({ar,go}){
  el('div',null,el('h2',null,tr('Welcome to our masjid','مرحبًا بكم في مسجدنا')),el('p',null,tr('Visiting for the first time?','سنساعدك في زيارتك الأولى.')),action('Contact',tr('Plan your visit','خطط لزيارتك')))),
  el('section',{id:'services20'},el('h2',null,tr('Programs & services','البرامج والخدمات')),
  el('div',{className:'cards20'},cards.map(([en,a,desc,ad,route,cta,ac],j)=>el('details',{key:en},el('summary',null,el('i',null,el(Qc,{name:route,size:25})),el('span',null,tr(en,a)),el('b',{'aria-hidden':true},'+')),el('p',null,tr(desc,ad)),action(route,tr(cta,ac)))))),
- el('section',{className:'academy20',id:'education20'},el('div',null,el('h2',null,tr('Weekend school','مدرسة نهاية الأسبوع')),el('p',null,tr('Quran • Arabic • Islamic studies','القرآن الكريم • اللغة العربية • الدراسات الإسلامية')),action('School registration',tr('Register a student','تسجيل طالب')),action('Parent portal',tr('Parent portal','بوابة أولياء الأمور'))),
- el('div',null,el('strong',null,tr('Saturdays & Sundays','السبت والأحد')),el('p',null,tr('$100 per month · Pay through the donation page or in cash at the center.','١٠٠ دولار شهريًا · الدفع عبر صفحة التبرع أو نقدًا في المركز.')),el('details',null,el('summary',null,tr('How do I enroll my child?','كيف أسجّل طفلي؟')),el('p',null,tr('A parent or guardian submits the registration form. The center will follow up to confirm enrollment.','يُرسل ولي الأمر نموذج التسجيل وسيتواصل المركز لتأكيد التسجيل.'))))),
+ el('section',{className:'academy20',id:'education20'},el('div',null,el('h2',null,tr('Weekend school','مدرسة نهاية الأسبوع')),el('p',null,tr('Quran • Arabic • Islamic studies','القرآن الكريم • اللغة العربية • الدراسات الإسلامية')),action('School registration',tr('Register a student','تسجيل طالب')),action('School portal',tr('School portal','بوابة المدرسة'))),
+ el('div',null,el('strong',null,tr('Saturdays & Sundays','السبت والأحد')),el('p',null,tr('$100 per student each month · Cash or School portal','١٠٠ دولار شهريًا لكل طالب · نقدًا أو عبر بوابة المدرسة')),el('details',null,el('summary',null,tr('How do I enroll my child?','كيف أسجّل طفلي؟')),el('p',null,tr('A parent or guardian submits the registration form. The center will follow up to confirm enrollment.','يُرسل ولي الأمر نموذج التسجيل وسيتواصل المركز لتأكيد التسجيل.'))))),
  el('section',{className:'visit20'},el('div',null,el('small',null,tr('Come visit','تفضل بزيارتنا')),el('h2',null,tr('Find the masjid','موقع المسجد')),el('p',{dir:'ltr'},'104 South Chestnut Street, Lumberton, NC'),
  el('a',{href:'https://maps.google.com/?q=104+S+Chestnut+St+Lumberton+NC',target:'_blank',rel:'noopener'},'Google Maps ↗'),el('a',{href:'https://maps.apple.com/?q=104+S+Chestnut+St+Lumberton+NC',target:'_blank',rel:'noopener'},'Apple Maps ↗'),action('Contact',tr('Contact us','تواصل معنا'))),
  map?el('iframe',{src:'https://maps.google.com/maps?q=104+S+Chestnut+St+Lumberton+NC&output=embed',title:tr('Masjid location','موقع المسجد'),loading:'lazy',referrerPolicy:'no-referrer'}):el('button',{className:'loadMap20',onClick:()=>setMap(true)},el(T6,{size:32}),tr('Load interactive Google map','عرض خريطة جوجل التفاعلية'))))
@@ -20650,8 +20649,14 @@ function k7() {
           return()=>{cancelAnimationFrame(frame);window.removeEventListener("scroll",scroll)}
         }, [fa, t]));
       window.goto19=ra;
+      u.useEffect(()=>{
+       const m=location.hash.match(/^#school-verse-(\d{1,3})-(\d{1,3})$/)
+       if(m){readerJump=[+m[1],+m[2]];window.resume19=true;ra('Quran')}
+       if(location.hash==='#school-register')ra('School registration')
+      },[]);
       u.useEffect(()=>{window.icl22.hit(Ta==='Home'?'Home':/school/i.test(Ta)?'School':/Quran|Mushaf|Memoriz/i.test(Ta)?'Quran':/prayer|timetable/i.test(Ta)?'Prayers':/Community|events|services/i.test(Ta)?'Community':/Tools|Qibla|Tasbih|Adhkar/i.test(Ta)?'Tools':'Other')},[fa.id]);
       function ra(Q) {
+        if(Q==='School portal'||Q==='Parent portal'){location.assign('hub/v8/school42.html'+(rtlMode?'?ar=1':''));return}
         if(Q==="Prayer times"&&Ta==="Home")window.icl22.hit("Prayers");
         if(Q==="Masjid display")return window.iclDisplay();
         if(['Education','Services'].includes(Q)){
@@ -21390,7 +21395,7 @@ Events: uiEl(
             uiEl("small", null, "Private preview draft. Nothing is sent."),
             Oa(["Contact"]),
           ),
-          "Parent portal": uiEl(
+          "School portal": uiEl(
             "article",
             null,
             uiEl(
@@ -21407,9 +21412,9 @@ Events: uiEl(
             uiEl(
               "p",
               null,
-              "Quran, Arabic and Islamic studies \xB7 $100 per month. Pay through the Donate button or in cash at the center.",
+              "Quran, Arabic and Islamic studies \xB7 $100 per student each month.",
             ),
-            Oa(["School registration", "Parent portal"]),
+            Oa(["School registration", "School portal"]),
           ),
           "School registration": uiEl(
             "article",

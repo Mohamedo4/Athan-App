@@ -1,8 +1,8 @@
 {
-  "id": "20261231-203234-88d9a1c1",
-  "before": "88d9a1c1702bf444abb01d19f5fbf3a475eb26c2",
+  "id": "20261231-225636-8ad6c8bb",
+  "before": "8ad6c8bb83b8b5496e64c35aa462f7c57e794a99",
   "action": "update",
-  "website": "41",
-  "description": "Version 41 - Mobile simplicity, Quran reading and dashboard improvements",
-  "backup": "icl-backup-20261231-203234-88d9a1c1"
+  "website": "42",
+  "description": "Version 42 \u2014 School Portal",
+  "backup": "icl-backup-20261231-225636-8ad6c8bb"
 }

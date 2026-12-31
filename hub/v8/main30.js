@@ -55,7 +55,7 @@ window.mount30=(el,ar,place,go)=>{
   for(const row of rows.slice(1))more.append(row)
  }
  if(place==='home')return()=>{removeEventListener('feed35',feed35);clearInterval(timer)}
- const version=make(el,'p',t('App version 41','الإصدار ٤١'))
+ const version=make(el,'p',t('App version 42','الإصدار ٤٢'))
  version.setAttribute('role','status')
  btn(el,t('Check for updates','تحقق من التحديثات'),async e=>{
  const b=e.currentTarget;b.disabled=true
@@ -66,10 +66,10 @@ window.mount30=(el,ar,place,go)=>{
  if(!m)throw Error()
  const reg=await navigator.serviceWorker?.getRegistration('./')
  if(reg)await reg.update()
- if(+m[1]>41){
+ if(+m[1]>42){
  version.textContent=t('Update available. Save your work before reloading.','تحديث متاح. احفظ عملك قبل إعادة التحميل.')
  btn(version,t('Reload','إعادة تحميل'),()=>location.reload())
- }else version.textContent=t('Version 41 · Checked just now','الإصدار ٤١ · تم التحقق الآن')
+ }else version.textContent=t('Version 42 · Checked just now','الإصدار ٤٢ · تم التحقق الآن')
  }catch{version.textContent=t('Could not check. Try again online.','تعذر التحقق. حاول عند الاتصال.')}finally{b.disabled=false}
  })
  }

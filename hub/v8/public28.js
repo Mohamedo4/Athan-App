@@ -5,7 +5,7 @@ const btn=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;ret
 const read=(k,f=[])=>{try{return JSON.parse(localStorage.getItem('icl28.'+k))??f}catch{return f}}
 const save=(k,v)=>{try{localStorage.setItem('icl28.'+k,JSON.stringify(v))}catch{}}
 const zone='America/New_York',day=ms=>new Date(ms).toLocaleDateString('sv-SE',{timeZone:zone}),clock=ms=>new Date(ms).toLocaleTimeString(ar()?'ar':'en-US',{timeZone:zone,hour:'numeric',minute:'2-digit'})
-const routes=['Prayer times','Monthly timetable','Reminders','Masjid display','Quran','Memorization','Qibla','Morning & evening Adhkar','99 Names of Allah','Tasbeeh','Quiz','New Muslim guide','Zakat estimate','Community','Events','Weekend school','School registration','Parent portal','Ask the Sheikh','Suggestions','Contact','Services','Reading settings']
+const routes=['Prayer times','Monthly timetable','Reminders','Masjid display','Quran','Memorization','Qibla','Morning & evening Adhkar','99 Names of Allah','Tasbeeh','Quiz','New Muslim guide','Zakat estimate','Community','Events','Weekend school','School registration','School portal','Ask the Sheikh','Suggestions','Contact','Services','Reading settings']
 const arabic=['مواقيت الصلاة','الجدول الشهري','التنبيهات','شاشة المسجد','القرآن','الحفظ','القبلة','الأذكار','أسماء الله الحسنى','التسبيح','اختبار','دليل المسلم الجديد','الزكاة','المجتمع','الفعاليات','مدرسة نهاية الأسبوع','التسجيل','بوابة الوالدين','اسأل الشيخ','اقتراحات','تواصل معنا','الخدمات','إعدادات القراءة']
 let cache,feed=[]
 const clean=s=>String(s).normalize('NFD').replace(/[\u064b-\u065f\u0670\u06d6-\u06ed\u0300-\u036f]/g,'').replace(/ٱ/g,'ا').toLowerCase().trim()
