@@ -1,8 +1,8 @@
 {
-  "id": "20261231-032846-d6f08ff2",
-  "before": "d6f08ff2b4ae726caec48ec8609314e9f58cec74",
+  "id": "20261231-151504-2af80f17",
+  "before": "2af80f1783ce9aa96c6ad9c0cd3dee3d92e465bf",
   "action": "update",
-  "website": "38",
-  "description": "Version 38 - Cleaner interface, restored fading and Quran improvements",
-  "backup": "icl-backup-20261231-032846-d6f08ff2"
+  "website": "40",
+  "description": "Version 40 - Simplified interface, Quran, Tafsir, prayer times and dashboard",
+  "backup": "icl-backup-20261231-151504-2af80f17"
 }

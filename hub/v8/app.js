@@ -19585,8 +19585,8 @@ Number(keys[j].slice(-2)),el('small',null,rV(data[0].time*1000,{weekday:'short'}
               "p",
               null,
               ar
-                ? "الأذان في الأعلى والإقامة تحته. الأوقات بتوقيت لومبرتون. اختر يومًا لعرض تفاصيله."
-                : "Athan is on top, with Iqamah underneath. Select a day to see its prayer cards. Lumberton local time. Future iqamah times may be estimates.",
+                ? "توقيت لومبرتون · الأذان فوق الإقامة. قد تكون أوقات الإقامة المقبلة تقديرية."
+                : "Lumberton time · Athan above iqamah. Future iqamah times may be estimates.",
             ),
             el(
               "div",{className:"table33",role:"region",tabIndex:0,"aria-label":ar?"جدول الشهر":"Monthly timetable"},el("table",
@@ -20481,10 +20481,10 @@ function Center20({ar,go}){
  const action=(route,title)=>el('button',{className:'link20',onClick:()=>go(route)},title,ar?' ←':' →')
  return el('div',{className:'shell center20',ref,id:'explore20'},
  el('section',{className:'about20'},el('img',{src:'hub/v8/assets/front-hall.webp',srcSet:photo37(oV[2]),sizes:'(max-width: 780px) 100vw, 520px',alt:tr('Prayer hall in Lumberton','مصلى المركز في لومبرتون'),loading:'lazy'}),
- el('div',null,el('small',null,tr('Welcome to our masjid','مرحبًا بكم في مسجدنا')),el('h2',null,tr('A place for every generation','مكان لكل الأجيال')),el('p',null,tr('Join us for prayer or weekend school. First visit? We’ll help you find your way.','أهلًا بك للصلاة ومدرسة نهاية الأسبوع. سنساعدك في زيارتك الأولى.')),action('Contact',tr('Plan your visit','خطط لزيارتك')))),
- el('section',{id:'services20'},el('small',null,tr('At the center','في المركز')),el('h2',null,tr('Programs & services','البرامج والخدمات')),
+ el('div',null,el('h2',null,tr('Welcome to our masjid','مرحبًا بكم في مسجدنا')),el('p',null,tr('First visit? We’ll help you find your way.','سنساعدك في زيارتك الأولى.')),action('Contact',tr('Plan your visit','خطط لزيارتك')))),
+ el('section',{id:'services20'},el('h2',null,tr('Programs & services','البرامج والخدمات')),
  el('div',{className:'cards20'},cards.map(([en,a,desc,ad,route,cta,ac],j)=>el('details',{key:en},el('summary',null,el('i',null,el(Qc,{name:route,size:25})),el('span',null,tr(en,a)),el('b',{'aria-hidden':true},'+')),el('p',null,tr(desc,ad)),action(route,tr(cta,ac)))))),
- el('section',{className:'academy20',id:'education20'},el('div',null,el('small',null,tr('Education','التعليم')),el('h2',null,tr('Weekend school','مدرسة نهاية الأسبوع')),el('p',null,tr('Quran • Arabic • Islamic studies','القرآن الكريم • اللغة العربية • الدراسات الإسلامية')),action('School registration',tr('Register a student','تسجيل طالب')),action('Parent portal',tr('Parent portal','بوابة أولياء الأمور'))),
+ el('section',{className:'academy20',id:'education20'},el('div',null,el('h2',null,tr('Weekend school','مدرسة نهاية الأسبوع')),el('p',null,tr('Quran • Arabic • Islamic studies','القرآن الكريم • اللغة العربية • الدراسات الإسلامية')),action('School registration',tr('Register a student','تسجيل طالب')),action('Parent portal',tr('Parent portal','بوابة أولياء الأمور'))),
  el('div',null,el('strong',null,tr('Saturdays & Sundays','السبت والأحد')),el('p',null,tr('$100 per month · Pay through the donation page or in cash at the center.','١٠٠ دولار شهريًا · الدفع عبر صفحة التبرع أو نقدًا في المركز.')),el('details',null,el('summary',null,tr('How do I enroll my child?','كيف أسجّل طفلي؟')),el('p',null,tr('A parent or guardian submits the registration form. The center will follow up to confirm enrollment.','يُرسل ولي الأمر نموذج التسجيل وسيتواصل المركز لتأكيد التسجيل.'))))),
  el('section',{className:'visit20'},el('div',null,el('small',null,tr('Come visit','تفضل بزيارتنا')),el('h2',null,tr('Find the masjid','موقع المسجد')),el('p',{dir:'ltr'},'104 South Chestnut Street, Lumberton, NC'),
  el('a',{href:'https://maps.google.com/?q=104+S+Chestnut+St+Lumberton+NC',target:'_blank',rel:'noopener'},'Google Maps ↗'),el('a',{href:'https://maps.apple.com/?q=104+S+Chestnut+St+Lumberton+NC',target:'_blank',rel:'noopener'},'Apple Maps ↗'),action('Contact',tr('Contact us','تواصل معنا'))),
@@ -20850,7 +20850,7 @@ rV(la[0].time*1000,{calendar:'islamic-umalqura',month:'long',day:'numeric',year:
                     "aria-current":KA?"step":undefined,
                     onClick: () => ra(Q),
                   },
-                  uiEl($k, { i: N }),
+                  KA ? uiEl("b", {className:"next40"}, rtlMode?(Ha.kind==="iqamah"?"الإقامة التالية":"الأذان التالي"):(Ha.kind==="iqamah"?"Next iqamah":"Next athan")) : uiEl($k, { i: N }),
                   uiEl("strong", null, Q),
                   uiEl("span", null, nV(P)),
                   uiEl("small", null, Ma ? "Iqamah " + nV(Ma) : "End of Fajr"),
@@ -20902,7 +20902,7 @@ uiEl('div',{className:'shell notice19'},uiEl(Board16,{ar:rtlMode})),
               ),
             ),
             Ot,
-            uiEl('div',{className:'iclQuick'},uiEl('a',{href:'https://givebutter.com/NfHi5l',rel:'noopener',target:'_blank'},rtlMode?'تبرع للمسجد':'Donate to the masjid'),uiEl('button',{onClick:()=>ra('Services')},rtlMode?'خدمات المركز':'Center services')),
+            uiEl('div',{className:'iclQuick'},uiEl('a',{href:'https://givebutter.com/NfHi5l',rel:'noopener',target:'_blank'},rtlMode?'تبرع للمسجد':'Donate to the masjid'),uiEl('button',{onClick:()=>ra('Services')},rtlMode?'الخدمات':'Services')),
           ),
           uiEl(Center20,{ar:rtlMode,go:ra}),
           window.icl22.settings.site?.inbox==='On'&&uiEl(Box22,{ar:rtlMode}),uiEl(Footer19,{ar:rtlMode,go:ra}),
@@ -21104,7 +21104,7 @@ uiEl('div',{className:'shell notice19'},uiEl(Board16,{ar:rtlMode})),
               "section",
               { className: "services" },
               uiEl("h2", null, "Center services"),
-              uiEl("p", null, "Select a service to see details here."),
+
               T7.map(([Q, N, P], Ma) =>
                 uiEl(
                   "div",
@@ -21392,11 +21392,10 @@ Events: uiEl(
           "Parent portal": uiEl(
             "article",
             null,
-            uiEl("h2", null, "Weekend school"),
             uiEl(
               "p",
               null,
-              "Enrollment records will require a secure sign-in. No student records are loaded in this preview.",
+              rtlMode?"سجلات الطلاب غير متاحة في المعاينة.":"Student records are unavailable in this preview.",
             ),
             Oa(["School registration", "Contact"]),
           ),

@@ -50,12 +50,12 @@ window.mount30=(el,ar,place,go)=>{
  const quick=make(settings,'div')
  for(const [page,a] of [['Prayer times','الصلاة'],['Quran','القرآن'],['Contact','التواصل']])btn(quick,t(page,a),()=>page==='Prayer times'&&place==='home'?document.getElementById('prayers').scrollIntoView({block:'center'}):go(page))
  if(place==='home'&&matchMedia('(max-width:700px)').matches){
-  const more=detail(el,t('Visitor & reading options','للزائر وإعدادات القراءة'))
+  const more=detail(el,t('Visit & reading','للزائر وإعدادات القراءة'))
   const rows=Array.from(el.children).filter(x=>x.tagName==='DETAILS'&&x!==more)
   for(const row of rows.slice(1))more.append(row)
  }
  if(place==='home')return()=>{removeEventListener('feed35',feed35);clearInterval(timer)}
- const version=make(el,'p',t('App version 38','الإصدار ٣٨'))
+ const version=make(el,'p',t('App version 40','الإصدار ٤٠'))
  version.setAttribute('role','status')
  btn(el,t('Check for updates','تحقق من التحديثات'),async e=>{
  const b=e.currentTarget;b.disabled=true
@@ -66,10 +66,10 @@ window.mount30=(el,ar,place,go)=>{
  if(!m)throw Error()
  const reg=await navigator.serviceWorker?.getRegistration('./')
  if(reg)await reg.update()
- if(+m[1]>38){
+ if(+m[1]>40){
  version.textContent=t('Update available. Save your work before reloading.','تحديث متاح. احفظ عملك قبل إعادة التحميل.')
  btn(version,t('Reload','إعادة تحميل'),()=>location.reload())
- }else version.textContent=t('Version 38 · Checked just now','الإصدار ٣٨ · تم التحقق الآن')
+ }else version.textContent=t('Version 40 · Checked just now','الإصدار ٤٠ · تم التحقق الآن')
  }catch{version.textContent=t('Could not check. Try again online.','تعذر التحقق. حاول عند الاتصال.')}finally{b.disabled=false}
  })
  }

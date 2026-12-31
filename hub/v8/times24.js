@@ -93,9 +93,9 @@ window.times24=function(current,publish,today,fetch30,restore30,refresh30){
  .times24 [hidden]{display:none!important}
  .times24 pre{white-space:pre-wrap;line-height:1.7;max-height:45vh;overflow:auto;font-size:14px}
  @media(max-width:720px){.times24 .photo24{max-height:27vh;z-index:2}}
- </style><h2>Prayer timetable</h2><p>Lumberton · Eastern time. Leave a field blank to use the base time. Review the full day before publishing. Already queued alerts may need to be changed in OneSignal.</p>
- <details><summary>Use a printed sheet</summary><p>Choose a photo, tap it to zoom and enter the times by hand. The image stays on this device.</p><input type=file accept="image/jpeg,image/png,image/webp" aria-label="Timetable photo"></details>
- <details><summary>Import a spreadsheet</summary><label>Template month<input type=month></label><button type=button>Download CSV</button><p>Use one worksheet with dates in the first column. Use template headers. Fajr, Dhuhr, Asr, Maghrib and Isha are iqamah columns. Columns ending in Athan are prayer start times. Use YYYY-MM-DD and 24-hour HH:MM. Blank cells in CSV keep current times. Remove unused dates. Review every row.</p><label>Choose CSV or Excel<input type=file accept=".csv,.xlsx,.xls"></label></details>
+ </style><h2>Prayer timetable</h2><p>Eastern time · Blank fields use base times. Check queued alerts in OneSignal.</p>
+ <details><summary>Use a printed sheet</summary><p>Tap to zoom. Enter times manually. Photo stays on this device.</p><input type=file accept="image/jpeg,image/png,image/webp" aria-label="Timetable photo"></details>
+ <details><summary>Import a spreadsheet</summary><label>Template month<input type=month></label><button type=button>Download CSV</button><p>Use template headers and one sheet. Date first (YYYY-MM-DD), times in 24-hour HH:MM. Prayer names mean iqamah. Athan means start time. Blank CSV cells keep current times. Remove unused dates.</p><label>Choose CSV or Excel<input type=file accept=".csv,.xlsx,.xls"></label></details>
  <div class=pair24><div class=photo24 hidden><img alt="Printed prayer timetable"></div><form><label>Date<input required type=date></label><div class=fields24></div><button>Review day</button></form></div>
  <p role=status></p><pre></pre><button type=button hidden>Confirm and publish</button>`
  const q=s=>wrap.querySelector(s),form=q('form'),date=q('[type=date]'),month=q('[type=month]'),photo=q('img'),msg=q('[role=status]'),preview=q('pre'),commit=wrap.lastElementChild
@@ -153,7 +153,7 @@ window.times24=function(current,publish,today,fetch30,restore30,refresh30){
  const tools=document.createElement('div')
  tools.innerHTML=`<div class="tabs28" role="group" aria-label="Editing mode"><button type=button>One day</button><button type=button>Date range</button><button type=button>Spreadsheet</button></div>
  <div class="range28"><div class=fields24><label>From<input type=date></label><label>Through<input type=date></label><label>Include<select><option>Every day</option><option>Weekdays</option><option>Weekends</option><option>Fridays</option></select></label></div>
- <p>Choose up to 31 dates. Set one or more times, or shift them by minutes. Untouched fields keep their current values.</p><div class=changes28></div><button type=button>Add another time</button> <button type=button>Review range</button></div>`
+ <p>Up to 31 dates. Only selected times change.</p><div class=changes28></div><button type=button>Add another time</button> <button type=button>Review range</button></div>`
  const tabs=tools.firstElementChild,range=tools.lastElementChild,[from,to]=range.querySelectorAll('input'),days=range.querySelector('select'),changes=range.querySelector('.changes28'),[add,apply]=range.querySelectorAll('button'),[paper,csv]=wrap.querySelectorAll('details')
  paper.before(tools)
  function mode(i){

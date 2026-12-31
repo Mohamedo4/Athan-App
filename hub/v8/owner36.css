@@ -21,3 +21,14 @@
  body main nav#options29.open29 .group28{font-size:14px;line-height:1.4;color:#ffe5ad}
  body main nav#options29.open29 button:focus-visible{outline:2px solid #ffdc94;outline-offset:-3px}
 }
+
+body main #editor [hidden]{display:none!important}
+body main #editor summary{cursor:pointer;padding:12px 0;line-height:1.45;min-height:46px;box-sizing:border-box}
+body main #editor :is(input,textarea,select,button):focus-visible{outline:3px solid #b28129;outline-offset:2px}
+@media(max-width:700px){
+ body main #overview .quick40{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+ body main #overview .quick40 button{min-height:50px;min-width:0;width:100%;font-size:16px;padding:9px;margin:0}
+ body main #editor .pair,body main #composer .pair{grid-template-columns:minmax(0,1fr);gap:8px}
+ body main #editor :is(label,p),body main #composer :is(label,p){line-height:1.5;margin-block:8px}
+ body main #editor button,body main #composer button{min-height:48px}
+}

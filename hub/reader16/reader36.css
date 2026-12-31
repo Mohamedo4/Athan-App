@@ -245,3 +245,39 @@ html:has(.desk17[open]),body:has(.desk17[open]){scrollbar-gutter:auto!important;
  .r16 .tools36>details{width:100%}
  .r16 .tools36>details[open]{padding-bottom:12px}
 }
+
+.r16 .rStatus:empty,.r16 .audio39[hidden]{display:none!important}
+.r16 .settings39{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:12px;align-items:start;border-block:1px solid var(--edge)}
+.r16 .settings39>details{min-width:0;padding:0}
+.r16 .settings39>details[open]{grid-column:1/-1;grid-row:2;padding-bottom:12px}
+.r16 .settings39>details:not([open]):last-child{grid-column:2}
+.r16 .settings39:has(details[open]){display:block}
+.r16 .settings39 summary,.r16 .sources39 summary{display:list-item;font:500 16px/1.45 system-ui;min-height:46px;box-sizing:border-box;padding:12px;cursor:pointer}
+.r16 .settings39 :is(button,select){min-height:46px;font-size:16px}
+.r16 .settings39 label{display:flex;align-items:center;gap:8px;justify-content:center;min-height:44px}
+.r16 .settings39 input{height:20px;width:20px}
+.r16 .settings39 button[aria-pressed=true]{background:var(--leaf);color:var(--paper)}
+.r16 .sources39 .rCredit{margin:0;border:0;line-height:1.8}
+.r16 .rBody .nav39,.r16 .rBody .top39{margin-block:10px}
+.r16 .settings39 .tools39{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.r16 .settings39 .tools39>*{width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:700px){
+ .root .r16 .rBody .nav39,.root .r16 .rBody .top39{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+ .root .r16 .rBody .nav39{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ .root .r16 .rBody .nav39>button{grid-column:1/-1}
+ .root .r16 .rBody :is(.nav39,.top39,.settings39) :is(button,select){width:100%;font-size:16px;min-width:0;white-space:normal;padding:6px;line-height:1.35;box-sizing:border-box}
+ .r16 .settings39 .rBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .r16 .settings39 .rBar>select:only-of-type{grid-column:1/-1}
+}
+
+.r16 .rBody .group40[hidden],.r16 .reveal40[hidden]{display:none!important}
+.r16 .rBody .reveal40:not([hidden]){display:block;margin:4px auto 10px;min-height:46px;font-size:16px;padding:10px 20px}
+.r16[data-theme] .rBody .rScroll.wide40{max-height:calc(100dvh - 205px)}
+.r16 .group40 :is(button,select){min-height:46px}
+.r16 .group40 :is(button,select,summary):focus-visible,.r16 .reveal40:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.r16 .group40 .settings39 .tools39 button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+@media(max-width:700px){
+ .r16[data-theme] .rBody .rScroll.wide40{max-height:max(50dvh,calc(100dvh - 208px))}
+ .r16 .rBody .group40 .rBar{margin-block:8px}
+ .r16 .rBody .group40 .top39 button{font-size:16px;min-height:46px}
+}

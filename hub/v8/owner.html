@@ -68,11 +68,11 @@ body{max-width:1380px}
 <section hidden><button id="logout">Sign out</button>
 <nav aria-label="Administration">
 <button data-to="overview">Overview</button><button data-to="posts">Posts & events</button><button data-to="push">Push notifications</button><button data-to="history">Activity</button></nav>
-<small>For your privacy, sign-in lasts 15 minutes. Save drafts before leaving.</small><div id="connection" role="status"></div>
+<small>15-minute session. Save drafts before leaving.</small><div id="connection" role="status"></div>
 <output id="msg22" role="status"></output><div class="pane" hidden id="workspace22"></div><div id="overview" class="pane">
 <div class="metrics"></div>
 <div class="box"><div class="row"><h2>Daily page views</h2><button class="soft" id="refresh">Refresh</button></div>
-<p class="muted">Last 30 days in Lumberton · repeat visits count separately.</p><div id="chart"></div><div class="row muted"><span id="begin"></span><span>Today</span></div>
+<p class="muted">30 days · includes repeat views</p><div id="chart"></div><div class="row muted"><span id="begin"></span><span>Today</span></div>
 <details><summary>View daily totals</summary><table><thead><tr><th>Date</th><th>Page views</th></tr></thead><tbody></tbody></table></details></div>
 <div class="box"><div class="row"><h2>Publishing schedule</h2><button id="new">New post</button></div><div id="schedule"></div></div></div>
 <div id="posts" class="pane" hidden>
@@ -80,36 +80,36 @@ body{max-width:1380px}
 <form id="editor">
 <div class="pair"><label>Category<select name="kind"><option>Notice</option><option>Event</option><option>School</option><option>Ramadan &amp; Eid</option></select></label>
 <label>Show on<select name="target"><option>Homepage</option><option>TV</option><option>Both</option></select></label></div>
-<p class="muted">TV shows the title and event time only. Prayer prompts take priority.</p><label>Title<input name="title" maxlength="72" required dir="auto"></label>
+<p id="tvHint40" hidden class="muted">TV shows only the title and time between prayer prompts.</p><label>Title<input name="title" maxlength="72" required dir="auto"></label>
 <label>Details<textarea name="message" rows="3" maxlength="420" required dir="auto"></textarea></label>
-<small>Use **bold** or _italics_ in homepage messages.</small><label>Homepage image<select name="photo"><option value="">No image</option><option>post1</option><option>post2</option><option>post3</option></select></label><details id="translation"><summary>Add Arabic translation</summary><label>العنوان<input name="title_ar" maxlength="72" lang="ar" dir="rtl"></label><label>التفاصيل<textarea name="message_ar" maxlength="420" lang="ar" dir="rtl"></textarea></label></details>
-<p>All times use Lumberton local time (Eastern).</p>
+<label id="photo40">Homepage image<select name="photo"><option value="">No image</option><option>post1</option><option>post2</option><option>post3</option></select></label><details id="translation"><summary>Add Arabic</summary><label>العنوان<input name="title_ar" maxlength="72" lang="ar" dir="rtl"></label><label>التفاصيل<textarea name="message_ar" maxlength="420" lang="ar" dir="rtl"></textarea></label></details>
+<p>Eastern time</p>
 <label id="eventField" hidden>Event date and time<input type="datetime-local" name="event_at"></label>
 <div class="pair"><label>Publish from<input type="datetime-local" required name="starts"></label><label>Remove at<input type="datetime-local" required name="ends"></label></div>
 <article><small>PUBLIC PREVIEW</small><div id="preview" dir="auto"></div></article>
-<p class="muted">Publish only information intended for everyone. Phone alerts are sent separately.</p>
+<p class="muted">Public post · Alerts sent separately.</p>
 <div class="pair"><button class="soft" value="draft">Save private draft</button><button value="published">Review & publish</button></div>
 </form><output id="feedback" role="status"></output></div>
 <div class="box"><h2>All posts</h2><select aria-label="Filter posts" id="filter"><option>All</option><option>Live</option><option>Scheduled</option><option>Draft</option><option>Expired</option><option>Archived</option></select><div id="list"></div></div>
 </div>
-<div id="history" class="box pane" hidden><h2>Post activity</h2><p>Latest 75 post changes. Push delivery is tracked separately in OneSignal.</p><div id="changes"></div></div>
+<div id="history" class="box pane" hidden><h2>Post activity</h2><p>Last 75 changes · See OneSignal for alerts.</p><div id="changes"></div></div>
 <div id="push" class="box pane" hidden><h2>Push notifications</h2>
-<form id="composer"><label>Schedule in Eastern time · leave blank to send now<input type="datetime-local" id="when22"></label>
+<form id="composer"><label>Schedule (ET) · Blank sends now<input type="datetime-local" id="when22"></label>
 <label>Send to subscribers of<select id="topic"><option value="community">Masjid announcements</option><option value="school">Weekend school</option><option value="season">Ramadan &amp; Eid</option><option value="urgent">Emergency announcements</option></select></label>
 <label>Title<input type="text" id="title" maxlength="60" dir="auto" required></label>
 <label>Message<textarea id="message" rows="4" maxlength="220" dir="auto" required></textarea></label>
 <article><small>NOTIFICATION PREVIEW</small><p dir="auto"><strong id="heading"></strong></p><p id="body" dir="auto"></p></article>
-<p>Only people subscribed to this category receive this message. Delivery may be delayed. Use additional channels for emergencies.</p>
+<p>Category subscribers only. Alerts may be delayed. Use other channels for emergencies too.</p>
 <button id="send">Review and send</button><p role="status" id="result"></p></form>
 <details><summary>Legacy homepage notices · separate from new posts</summary>
 <form id="board16"><label>Replace notice<select name="kind"><option value="general">Announcement</option><option value="taraweeh">Taraweeh</option><option value="eid">Eid</option></select></label>
 <label>English<textarea name="english" maxlength="360"></textarea></label>
 <label>Arabic<textarea lang="ar" dir="rtl" name="arabic" maxlength="360"></textarea></label>
 <label>Last visible day in Lumberton<input name="until_day" required type="date"></label>
-<p>Both fields empty removes the selected notice. This changes the website only. Do not include private information.</p>
+<p>Public website only. Clear both fields to remove this notice.</p>
 <button>Review homepage update</button><output role="status"></output></form></details>
 </div></section></main>
-<link rel="stylesheet" href="owner29.css"><link rel="stylesheet" href="owner32.css"><link rel="stylesheet" href="owner36.css?v=38"><script defer src="owner36.js"></script><script src="live35.js"></script><script src="owner35.js"></script><script src="days.js"></script><script src="times24.js?v=36"></script><script>
+<link rel="stylesheet" href="owner29.css"><link rel="stylesheet" href="owner32.css"><link rel="stylesheet" href="owner36.css?v=40"><script defer src="owner36.js?v=40"></script><script src="live35.js"></script><script src="owner35.js"></script><script src="days.js"></script><script src="times24.js?v=40"></script><script>
 const q=s=>document.querySelector(s)
 let logout=null
 q('#login').onsubmit=async e=>{
@@ -166,6 +166,8 @@ q('#login').onsubmit=async e=>{
 }
  function preview(){
   const d=Object.fromEntries(new FormData(form21))
+  q('#tvHint40').hidden=d.target==='Homepage'
+  q('#photo40').hidden=d.target==='TV'&&!d.photo
   q('#eventField').hidden=d.kind!=='Event';fields.event_at.required=d.kind==='Event'
   const box=q('#preview');box.replaceChildren()
   for(const [tag,text] of [['strong',d.title||'Post title'],['p',d.message],['p',d.kind==='Event'?d.event_at.replace('T',' '):''],['strong',d.title_ar],['p',d.message_ar]]){
@@ -250,7 +252,7 @@ q('#login').onsubmit=async e=>{
   e.preventDefault()
   const doc={...Object.fromEntries(new FormData(form21)),id:editID,revision:rev,state:e.submitter?.value||'draft'}
   const current=posts.find(p=>p.id===doc.id)
-  if(doc.ends<=doc.starts||doc.kind==='Event'&&(doc.event_at<doc.starts||doc.event_at>=doc.ends)||doc.state==='published'&&doc.ends<=local(Date.now())){q('#feedback').textContent='Choose a valid display range. The event must be within it and published posts must end in the future.';return}
+  if(doc.ends<=doc.starts||doc.kind==='Event'&&(doc.event_at<doc.starts||doc.event_at>=doc.ends)||doc.state==='published'&&doc.ends<=local(Date.now())){q('#feedback').textContent='Check the dates. Events must fall within the posting period. Published posts must end in the future.';return}
   savePost(doc,doc.state==='published'?'Publish “'+doc.title+'” to '+doc.target+' from '+doc.starts.replace('T',' ')+' Eastern?':current?.state==='published'?'Return to a private draft and remove from public view?':'')
  }
  const api22=(op,doc={})=>rpc('icl_admin22',{op,doc})
@@ -307,7 +309,7 @@ q('#login').onsubmit=async e=>{
   if(!loaded){add(text22('Run Lumberton-Backend-22.sql and sign in again.'));return}
   const cfg=find22('public',visible)
   if(visible==='analytics'){
-   add(text22('Last 30 days · counted section opens by screen size. Privacy opt-outs are excluded.'))
+   add(text22('30 days · Section views by screen size, excluding opt-outs.'))
    for(const field of ['page','device']){
     const sums={}
     for(const s of stats)if(s.page!=='Push enabled')sums[s[field]]=(sums[s[field]]||0)+Number(s.total)
@@ -325,15 +327,15 @@ q('#login').onsubmit=async e=>{
    for(const r of items('public').filter(x=>x.id.startsWith('prayer-')))add(row22(r.value.date+' · Restore all base times for this day',remove22('public',r.id)))
   }else if(visible==='tv'){
    form22('Display settings',[['mode','Color mode',['Local control','Light','Night']],['quiet','Dim minutes after iqamah',['Local control','0','5','10','15','20']],['speed','Announcement rotation in seconds',['12','20','30','45']],['slides','Photo in announcement area',['Off','On']]],cfg,store22('public','tv'))
-   add(text22('Prayer prompts take priority. Photos use the three public homepage slots. Online screens check settings about once a minute.'),btn('Create a TV post',()=>{edit();tab('posts');fields.target.value='TV'}))
+   add(text22('Prayer prompts come first. TV uses homepage photos and checks for updates every minute.'),btn('Create a TV post',()=>{edit();tab('posts');fields.target.value='TV'}))
   }else if(visible==='school'||visible==='tuition'){
    if(visible==='school'){
-    add(make('h3','Registration requests'),text22('Review each household and add a separate student record for each child. Marking a request enrolled only updates its status.'))
+    add(make('h3','Registration requests'),text22('Add each child separately. Marking enrolled only changes the status.'))
     inbox22('registration');editStudent()
     for(const r of items('student'))add(row22([r.value.name,r.value.group,r.value.guardian,r.value.state].join(' · '),btn('Edit',()=>editStudent(r.value,r.id).scrollIntoView()),remove22('student',r.id)))
    }
    const tuition=visible==='tuition',bucket=tuition?'tuition':'attendance',students=items('student').map(r=>[r.value.name+' · '+r.value.guardian,r.id])
-   if(!students.length){add(text22('Add a student in School before recording attendance or tuition.'));return}
+   if(!students.length){add(text22('Add a student in School first.'));return}
    const statuses=tuition?['Due','Paid','Partial','Waived']:['Present','Absent','Excused']
    const f=form22(tuition?'Monthly ledger':'Attendance',[['student','Student',students],['date',tuition?'Month':'Attendance date',tuition?'month':'date'],['status','Status',statuses],...(tuition?[['paid','Dollars received','number'],['method','Method',['None','Cash','Donation page']]]:[])],{date:day22().slice(0,tuition?7:10),paid:'0'},v=>{
     const k=v.student+'/'+v.date
@@ -345,11 +347,11 @@ q('#login').onsubmit=async e=>{
   }else if(visible==='inbox'){
    for(const b of ['question','suggestion','contact']){add(make('h3',b==='question'?'Questions for the Sheikh':b==='suggestion'?'Suggestions':'General inquiries'));inbox22(b)}
   }else if(visible==='events'){
-   add(btn('Create event',()=>{edit();tab('posts');fields.kind.value='Event';preview()}),text22('Publish an event on the homepage, then enable reservations. One seat per email. Set 0 to close.'))
+   add(btn('Create event',()=>{edit();tab('posts');fields.kind.value='Event';preview()}),text22('Publish first. One seat per email. Set 0 to close.'))
    for(const p of posts.filter(x=>x.kind==='Event'))form22(p.title,[['limit','Seat limit','number']],find22('capacity',p.id),store22('capacity',p.id))
    add(make('h3','RSVPs'));inbox22('rsvp')
   }else if(visible==='media'){
-   add(text22('Only upload approved public photos. Replacing or removing a slot changes every post using it. Images are resized and saved as JPEG.'))
+   add(text22('Approved public photos only. Changes affect every post using this photo.'))
    for(const slot of ['0','1','2','post1','post2','post3']){
     const box=make('div',null,'box'),file=make('input'),img=make('img')
     file.type='file';file.accept='image/jpeg,image/png,image/webp';img.alt='';img.width=230
@@ -373,14 +375,14 @@ q('#login').onsubmit=async e=>{
     if(confirm('Publish these settings? New registration requests go only to the chosen destination.'))return store22('public','site')(v)
    })
   }else if(visible==='reports'){
-   add(text22('Browsers observed with push enabled today · '+stats.filter(x=>x.page==='Push enabled'&&x.day===day22()).reduce((a,b)=>a+Number(b.total),0)+'. An estimate from participating browsers, not the full OneSignal audience.'))
+   add(text22('Push enabled today · '+stats.filter(x=>x.page==='Push enabled'&&x.day===day22()).reduce((a,b)=>a+Number(b.total),0)+'. Estimated browsers only.'))
    for(const p of items('push'))add(row22(p.value.title+' · '+p.value.when,btn('Check delivery',async()=>{
     const res=await post('/functions/v1/announce22',{report:p.id},access_token),data=await res.json()
     say22(data.info||'Check the function deployment.')
    })))
-   add(text22('Only messages accepted through the upgraded sender are listed. Check OneSignal for earlier campaigns.'))
+   add(text22('See OneSignal for older campaigns.'))
   }else{
-   add(text22('Signed in as '+access_tokenUser+'. Owner permissions are checked in Supabase. This dashboard signs out after 15 minutes.'),btn('Sign out',()=>q('#logout').click()),make('h3','Owner sessions and changes'))
+   add(text22('Signed in as '+access_tokenUser+'. Session lasts 15 minutes.'),btn('Sign out',()=>q('#logout').click()),make('h3','Owner sessions and changes'))
    for(const l of opsLog)add(text22(stamp(l.stamp)+' · '+l.action))
   }
  }
@@ -391,8 +393,8 @@ q('#login').onsubmit=async e=>{
  }
 
  api22('login').catch(()=>say22('Dashboard setup incomplete. Check Lumberton-Backend-22.sql.'))
- const quick30=make('div');quick30.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px'
- for(const [id,s] of [['prayer','Edit prayers'],['posts','Posts & events'],['push','Send announcement'],['school','Manage school']])quick30.append(btn(s,()=>q('nav [data-to="'+id+'"]').click()))
+ const quick30=make('div');quick30.className='quick40';quick30.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px'
+ for(const [id,s] of [['prayer','Edit prayers'],['posts','Posts & events'],['push','Send alert'],['school','School']])quick30.append(btn(s,()=>q('nav [data-to="'+id+'"]').click()))
  q('#overview').prepend(quick30)
  edit();tab('overview');render();refresh()
  const board=q('#board16')

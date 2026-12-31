@@ -336,8 +336,8 @@
       const edition = deep ? t("kathir", "sad") : lang;
       tabs.replaceChildren();
       for (const [v, title] of [
-        [false, t("Meaning & brief tafsir", "المعنى والتفسير الميسّر")],
-        [true, t("Tafsir books", "كتب التفسير")],
+        [false, t("Brief tafsir", "التفسير الميسّر")],
+        [true, t("Detailed tafsir", "التفسير المفصّل")],
       ]) {
         const select = button(title, () => {
           if (deep !== v) {
@@ -354,7 +354,7 @@
         link(n, a, lang, edition),
       );
       body.replaceChildren();
-      if (verses?.[a - 1]?.text) {
+      if (!host.closest(".study25") && verses?.[a - 1]?.text) {
         const q = el("p", verses[a - 1].text, "quoteT10");
         q.dir = "rtl";
         q.lang = "ar";
@@ -362,8 +362,10 @@
       }
       if (!deep && lang === "en") {
         const box = el("div", null, "short11");
-        body.append(box);
-        meaning(box, n, a);
+        const translation=el("details",null,"extra40")
+        translation.append(el("summary","English meaning"),box)
+        translation.ontoggle=()=>{if(translation.open&&!box.childNodes.length)meaning(box,n,a)}
+        body.append(translation);
       }
       if (deep) {
         const book = el("div", null, "book11");
@@ -396,14 +398,16 @@
               choose.children[1].click(),
             ),
           );
-        body.append(book);
+        const books=el("details",null,"extra40")
+        books.append(el("summary",t("More books","كتب أخرى")),book)
+        body.append(books);
       }
-      body.append(credit);
+
       const content = el("div", t("Loading tafsir…", "جارٍ تحميل التفسير…"));
-      body.append(content);
+      body.append(content, credit);
       host.scrollTop = 0;
       const modal = host.closest("dialog");
-      if (modal) modal.scrollTop = 0;
+      if (modal && !modal.matches(".study25")) modal.scrollTop = 0;
       try {
         const { from, to, lines } = await read(n, a, edition);
         if (ticket !== version || !root.isConnected) return;
@@ -451,10 +455,10 @@
             for (const sentence of parts) {
               p += sentence;
               words += sentence.trim().split(/\s+/).length;
-              if (words >= 100) break;
+              if (words >= 65) break;
             }
             preview.append(el("p", p));
-            if (words >= 100) break;
+            if (words >= 65) break;
           }
           if (words < count) {
             preview.translate = false;
@@ -496,8 +500,8 @@
           el(
             "p",
             t(
-              "This explanation could not be verified. Open the source above or try again.",
-              "تعذّر التحقق من التفسير. افتح المصدر أعلاه أو أعد المحاولة.",
+              "Unable to verify this tafsir. Try again or open the source below.",
+              "تعذّر التحقق من التفسير. افتح المصدر أدناه أو أعد المحاولة.",
             ),
           ),
           button(t("Retry", "أعد المحاولة"), show),

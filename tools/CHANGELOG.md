@@ -29,3 +29,9 @@ Backup `icl-backup-20261230-201025-78373dfa`
 Version 38 - Cleaner interface, restored fading and Quran improvements
 
 Backup `icl-backup-20261231-032846-d6f08ff2`
+
+## 20261231-151504-2af80f17 · Website 40
+
+Version 40 - Simplified interface, Quran, Tafsir, prayer times and dashboard
+
+Backup `icl-backup-20261231-151504-2af80f17`

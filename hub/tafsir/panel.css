@@ -144,3 +144,12 @@
 .iclT10 .creditT10{line-height:1.65}
 
 .iclT10 .entryT10{padding-block:1rem;border-block-start:1px solid currentColor}.iclT10 .quoteT10{padding-block:1rem;line-height:2.05}.iclT10 .bodyT10 p{overflow-wrap:anywhere}.iclT10 .creditT10{font-size:1rem;margin-top:1.25rem}
+.iclT10 .extra40{padding:0;text-align:start;border-block-end:1px solid var(--edge,#bba880)}
+.iclT10 .extra40>summary{cursor:pointer;text-align:start;font-size:1rem;line-height:1.55;padding:12px 4px;min-height:48px;box-sizing:border-box}
+.iclT10 .bodyT10 .entryT10{padding:0;border-top:none}
+.iclT10 .bodyT10 .entryT10 p{margin:.75em 0;line-height:1.85;text-align:start}
+.iclT10[lang=ar] .bodyT10 .entryT10 p{line-height:2.1}
+.iclT10 .bodyT10 .titleT10{margin:16px 0 8px;font-size:1.15rem}
+.iclT10 .bodyT10 .creditT10{margin:16px 0 0;font-size:.95rem;overflow-wrap:anywhere}
+.iclT10 .navT10:empty{display:none}
+.iclT10 :is(button,select,summary):focus-visible{outline:3px solid currentColor;outline-offset:2px}
