@@ -153,3 +153,8 @@
 .iclT10 .bodyT10 .creditT10{margin:16px 0 0;font-size:.95rem;overflow-wrap:anywhere}
 .iclT10 .navT10:empty{display:none}
 .iclT10 :is(button,select,summary):focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.iclT10 .prefs41{padding:0;text-align:start;margin:0 0 12px}
+.iclT10 .prefs41 summary,.iclT10 .extra40 summary{cursor:pointer;min-height:48px;padding:12px 4px;box-sizing:border-box;font:500 16px/1.5 system-ui}
+.iclT10 .prefs41 :is(.langT10,.tabs11){gap:10px;flex-wrap:wrap}
+.iclT10 .bodyT10 .extra40{margin:10px 0}
+.iclT10 .entryT10{max-width:62ch;margin:auto}

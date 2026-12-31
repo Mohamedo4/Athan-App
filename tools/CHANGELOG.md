@@ -35,3 +35,9 @@ Backup `icl-backup-20261231-032846-d6f08ff2`
 Version 40 - Simplified interface, Quran, Tafsir, prayer times and dashboard
 
 Backup `icl-backup-20261231-151504-2af80f17`
+
+## 20261231-203234-88d9a1c1 · Website 41
+
+Version 41 - Mobile simplicity, Quran reading and dashboard improvements
+
+Backup `icl-backup-20261231-203234-88d9a1c1`

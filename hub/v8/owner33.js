@@ -16,7 +16,7 @@
  toggle.addEventListener('click',()=>{
   if(nav.classList.contains('open29'))requestAnimationFrame(()=>{
    const b=nav.querySelector('[aria-pressed=true]')
-   if(b&&b.offsetTop>nav.clientHeight-56)nav.scrollTop=Math.max(0,b.offsetTop-nav.clientHeight/2)
+   if(b)nav.scrollTop=Math.max(0,b.getBoundingClientRect().top-nav.getBoundingClientRect().top+nav.scrollTop-nav.clientHeight/2)
   })
  })
  nav.querySelector('input')?.addEventListener('keydown',e=>{

@@ -68,7 +68,7 @@ body{max-width:1380px}
 <section hidden><button id="logout">Sign out</button>
 <nav aria-label="Administration">
 <button data-to="overview">Overview</button><button data-to="posts">Posts & events</button><button data-to="push">Push notifications</button><button data-to="history">Activity</button></nav>
-<small>15-minute session. Save drafts before leaving.</small><div id="connection" role="status"></div>
+<small>Session · 15 minutes</small><div id="connection" role="status"></div>
 <output id="msg22" role="status"></output><div class="pane" hidden id="workspace22"></div><div id="overview" class="pane">
 <div class="metrics"></div>
 <div class="box"><div class="row"><h2>Daily page views</h2><button class="soft" id="refresh">Refresh</button></div>
@@ -76,23 +76,23 @@ body{max-width:1380px}
 <details><summary>View daily totals</summary><table><thead><tr><th>Date</th><th>Page views</th></tr></thead><tbody></tbody></table></details></div>
 <div class="box"><div class="row"><h2>Publishing schedule</h2><button id="new">New post</button></div><div id="schedule"></div></div></div>
 <div id="posts" class="pane" hidden>
-<div class="box"><div class="row"><h2 id="editing">New post</h2><button class="soft" id="clear">Start over</button></div>
+<div class="box"><div class="row"><h2 id="editing">New post</h2><button class="soft" id="clear">New</button></div>
 <form id="editor">
 <div class="pair"><label>Category<select name="kind"><option>Notice</option><option>Event</option><option>School</option><option>Ramadan &amp; Eid</option></select></label>
 <label>Show on<select name="target"><option>Homepage</option><option>TV</option><option>Both</option></select></label></div>
-<p id="tvHint40" hidden class="muted">TV shows only the title and time between prayer prompts.</p><label>Title<input name="title" maxlength="72" required dir="auto"></label>
+<p id="tvHint40" hidden class="muted">TV shows title and time only.</p><label>Title<input name="title" maxlength="72" required dir="auto"></label>
 <label>Details<textarea name="message" rows="3" maxlength="420" required dir="auto"></textarea></label>
 <label id="photo40">Homepage image<select name="photo"><option value="">No image</option><option>post1</option><option>post2</option><option>post3</option></select></label><details id="translation"><summary>Add Arabic</summary><label>العنوان<input name="title_ar" maxlength="72" lang="ar" dir="rtl"></label><label>التفاصيل<textarea name="message_ar" maxlength="420" lang="ar" dir="rtl"></textarea></label></details>
-<p>Eastern time</p>
+<p>Eastern time</p><details class="help41"><summary>Publishing help</summary><p>Save a private draft or set a start and end time. Send phone alerts separately.</p></details>
 <label id="eventField" hidden>Event date and time<input type="datetime-local" name="event_at"></label>
 <div class="pair"><label>Publish from<input type="datetime-local" required name="starts"></label><label>Remove at<input type="datetime-local" required name="ends"></label></div>
 <article><small>PUBLIC PREVIEW</small><div id="preview" dir="auto"></div></article>
 <p class="muted">Public post · Alerts sent separately.</p>
-<div class="pair"><button class="soft" value="draft">Save private draft</button><button value="published">Review & publish</button></div>
+<div class="pair actions41"><button type="button" class="soft" id="cancel41">Cancel</button><button class="soft" value="draft">Save draft</button><button value="published">Review & publish</button></div>
 </form><output id="feedback" role="status"></output></div>
 <div class="box"><h2>All posts</h2><select aria-label="Filter posts" id="filter"><option>All</option><option>Live</option><option>Scheduled</option><option>Draft</option><option>Expired</option><option>Archived</option></select><div id="list"></div></div>
 </div>
-<div id="history" class="box pane" hidden><h2>Post activity</h2><p>Last 75 changes · See OneSignal for alerts.</p><div id="changes"></div></div>
+<div id="history" class="box pane" hidden><h2>Post activity</h2><details class="help41"><summary>About activity</summary><p>Last 75 changes · See OneSignal for alerts.</p></details><div id="changes"></div></div>
 <div id="push" class="box pane" hidden><h2>Push notifications</h2>
 <form id="composer"><label>Schedule (ET) · Blank sends now<input type="datetime-local" id="when22"></label>
 <label>Send to subscribers of<select id="topic"><option value="community">Masjid announcements</option><option value="school">Weekend school</option><option value="season">Ramadan &amp; Eid</option><option value="urgent">Emergency announcements</option></select></label>
@@ -109,7 +109,7 @@ body{max-width:1380px}
 <p>Public website only. Clear both fields to remove this notice.</p>
 <button>Review homepage update</button><output role="status"></output></form></details>
 </div></section></main>
-<link rel="stylesheet" href="owner29.css"><link rel="stylesheet" href="owner32.css"><link rel="stylesheet" href="owner36.css?v=40"><script defer src="owner36.js?v=40"></script><script src="live35.js"></script><script src="owner35.js"></script><script src="days.js"></script><script src="times24.js?v=40"></script><script>
+<link rel="stylesheet" href="owner29.css"><link rel="stylesheet" href="owner32.css"><link rel="stylesheet" href="owner36.css?v=41"><script defer src="owner36.js?v=41"></script><script src="live35.js"></script><script src="owner35.js"></script><script src="days.js"></script><script src="times24.js?v=41"></script><script>
 const q=s=>document.querySelector(s)
 let logout=null
 q('#login').onsubmit=async e=>{
@@ -186,7 +186,11 @@ q('#login').onsubmit=async e=>{
   q('#translation').open=!!(p?.title_ar||p?.message_ar)
   preview()
  }
- q('#clear').onclick=q('#new').onclick=()=>{if(!busy){edit();tab('posts')}}
+ function discard41(){
+  return busy||(!q('#editor').previousElementSibling?.hidden&&q('#editor').previousElementSibling?.matches('.change33')&&!confirm('Discard unsaved changes?'))
+ }
+ q('#clear').onclick=q('#new').onclick=()=>{if(!discard41()){edit();tab('posts')}}
+ q('#cancel41').onclick=()=>{if(!discard41()){edit();tab('overview')}}
  const action=(label,handler)=>{const b=make('button',label,'soft');b.onclick=handler;return b}
  function render(){
   const today=local(Date.now()).slice(0,10),daily=[]
@@ -224,7 +228,7 @@ q('#login').onsubmit=async e=>{
    posts=data.posts;ready=true
    q('#changes').replaceChildren(...data.history.map(h=>make('p',stamp(h.at_time)+' · '+h.action+' · '+h.title)))
    if(!data.history.length)q('#changes').textContent='No changes yet.'
-   q('#connection').textContent='Owner verified · Publishing connected'
+   q('#connection').textContent='Connected'
   }catch(e){ready=false;q('#connection').textContent='Publishing unavailable. '+e.message}
   render()
  }
@@ -466,4 +470,4 @@ addEventListener('pagehide',()=>{q('section').hidden=true;q('#workspace22').repl
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 </script></html>
 
-<link rel="stylesheet" href="owner33.css"><script defer src="owner29.js?v=38"></script><script defer src="owner33.js?v=38"></script>
+<link rel="stylesheet" href="owner33.css"><script defer src="owner29.js?v=41"></script><script defer src="owner33.js?v=41"></script>

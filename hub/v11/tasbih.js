@@ -126,7 +126,7 @@
       '<a id="t11source" href="https://sunnah.com/muslim:596a" target="_blank" rel="noopener">' +
       t("Sahih Muslim 596a", "صحيح مسلم ٥٩٦") +
       " ↗</a></div>" +
-      '<div id="t11stats"></div><p id="t11save"></p>';
+      '<details class="stats41"><summary>'+t('Progress','التقدم')+'</summary><div id="t11stats"></div></details><p id="t11save"></p>';
     function save() {
       try {
         localStorage.setItem(key, JSON.stringify(state));
@@ -220,8 +220,8 @@
       $("#t11save").textContent = failed
         ? t("Storage unavailable", "التخزين غير متاح")
         : t(
-            "Saved on this device · Space or Enter to count",
-            "محفوظ على هذا الجهاز · اضغط مسافة أو إدخال للعد",
+            "Saved on this device",
+            "محفوظ على هذا الجهاز",
           );
     }
     function act(a) {

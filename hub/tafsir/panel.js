@@ -308,7 +308,10 @@
     body.setAttribute("aria-live", "polite");
     let deep = false;
     const tabs = el("div", null, "tabs11");
-    root.append(choose, tabs, nav, body);
+    const preferences=el("details",null,"prefs41")
+    const label41=el("summary")
+    preferences.append(label41,choose,tabs)
+    root.append(nav,preferences,body);
     const pick = el("select");
     if (multi) {
       pick.onchange = () => {
@@ -321,6 +324,8 @@
     async function show() {
       const ticket = ++version;
       root.lang = lang;
+      label41.textContent=(lang==='ar'?'العربية':'English')+' · '+(deep?t('Detailed','مفصّل'):t('Brief','ميسّر'))
+      preferences.open=false;
       root.dir = t("ltr", "rtl");
       for (const b of choose.children)
         b.setAttribute("aria-pressed", String(lang === b.lang));
@@ -404,7 +409,10 @@
       }
 
       const content = el("div", t("Loading tafsir…", "جارٍ تحميل التفسير…"));
-      body.append(content, credit);
+      const sources41=el('details',null,'extra40')
+      sources41.append(el('summary',t('Sources','المصادر')),credit)
+      const extras=Array.from(body.querySelectorAll(':scope > .extra40'))
+      body.append(content,...extras,sources41);
       host.scrollTop = 0;
       const modal = host.closest("dialog");
       if (modal && !modal.matches(".study25")) modal.scrollTop = 0;
@@ -500,8 +508,8 @@
           el(
             "p",
             t(
-              "Unable to verify this tafsir. Try again or open the source below.",
-              "تعذّر التحقق من التفسير. افتح المصدر أدناه أو أعد المحاولة.",
+              "Unable to verify this tafsir. Try again or open Sources below.",
+              "تعذّر التحقق من التفسير. افتح المصادر أدناه أو أعد المحاولة.",
             ),
           ),
           button(t("Retry", "أعد المحاولة"), show),

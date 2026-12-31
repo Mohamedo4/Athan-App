@@ -10,10 +10,35 @@ const search=nav.querySelector('input[type=search]')||document.createElement('in
 search.type='search';search.placeholder='Find a section';search.setAttribute('aria-label',search.placeholder)
 if(!search.parentElement)nav.prepend(search)
 const phone=matchMedia('(max-width:869px)')
+const groups=[
+ ['Publishing',['posts','push','events','tv','media']],
+ ['Masjid',['prayer','school','tuition','inbox']],
+ ['Reports & settings',['analytics','reports','history','site','security']]
+]
+function groupMenu(){
+ for(const [title,keys] of groups){
+  let d=Array.from(nav.querySelectorAll('details.section41')).find(x=>x.dataset.name===title)
+  for(const key of keys){
+   const b=nav.querySelector(':scope > button[data-to="'+key+'"]')
+   if(!b)continue
+   if(!d){
+    d=document.createElement('details');d.className='section41';d.dataset.name=title
+    const summary=document.createElement('summary');summary.textContent=title;d.append(summary);nav.append(d)
+    d.addEventListener('toggle',()=>{if(d.open&&!search.value)for(const other of nav.querySelectorAll('.section41'))if(other!==d)other.open=false})
+   }
+   d.append(b)
+  }
+ }
+}
+groupMenu()
+new MutationObserver(groupMenu).observe(nav,{childList:true})
 function filter(){
  const q=search.value.trim().toLowerCase()
  for(const b of nav.querySelectorAll('button[data-to]'))b.hidden=!b.textContent.toLowerCase().includes(q)
- for(const g of nav.querySelectorAll('.group28'))g.hidden=!!q
+ for(const d of nav.querySelectorAll('.section41')){
+  d.hidden=!d.querySelector('button:not([hidden])')
+  d.open=!d.hidden&&(!!q||!!d.querySelector('[aria-pressed=true]'))
+ }
 }
 search.addEventListener('input',()=>{filter();nav.scrollTop=0})
 function show(open){

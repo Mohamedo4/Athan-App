@@ -32,3 +32,24 @@ body main #editor :is(input,textarea,select,button):focus-visible{outline:3px so
  body main #editor :is(label,p),body main #composer :is(label,p){line-height:1.5;margin-block:8px}
  body main #editor button,body main #composer button{min-height:48px}
 }
+body main nav#options29 details.section41{flex:none;display:block;margin:0;padding:0;color:white;background:transparent;border:0;min-width:0;width:100%}
+body main nav#options29 .section41 summary{font:600 16px/1.5 system-ui;cursor:pointer;color:#ffe2a8;min-height:48px;padding:12px 8px;text-align:start}
+body main nav#options29 .section41 button{width:100%;min-height:48px;padding-inline-start:18px;white-space:normal;display:block}
+body main nav#options29 [hidden],body main nav#options29 details.section41[hidden]{display:none!important}
+body main #editor .actions41{grid-template-columns:auto 1fr 1fr;gap:10px}
+body main #editor .actions41 button{min-height:48px;font-size:16px;line-height:1.4;padding:10px 6px;margin:0}
+body main #editor .actions41 button:only-child{width:100%}
+body main #editor #cancel41{background:transparent;color:inherit}
+body main #editor details,body main .help41{margin:12px 0}
+body main .help41 summary{cursor:pointer;min-height:48px;padding:12px 0;font-size:16px}
+@media(max-width:869px){
+ body main #editor .actions41{position:sticky;bottom:0;z-index:3;background:Canvas;color:CanvasText;padding:10px 4px max(10px,env(safe-area-inset-bottom));box-shadow:0 -3px 15px #092d2714}
+ body main #editor{scroll-padding-bottom:110px}
+ body main #editor :is(input,textarea,select){scroll-margin-bottom:110px}
+ body main #editor .actions41 button{overflow-wrap:normal}
+ body main #editor .actions41 button[value=published]{grid-column:1/-1}
+ body main #editor .actions41{grid-template-columns:1fr 1fr}
+ body main #editor:focus-within:has(input:focus,textarea:focus) .actions41{position:static}
+ body main .box{padding:16px;line-height:1.6}
+ body main .box+.box{margin-top:28px}
+}

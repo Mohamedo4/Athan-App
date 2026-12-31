@@ -20366,6 +20366,7 @@ function toolPage(name,ar,dark,back,go){
  doc.documentElement.classList.toggle('dark',dark);
  const style=doc.createElement('style');
  style.textContent='html,body{background:transparent!important;margin:0!important;scroll-behavior:auto!important}body>*:not(main,dialog,script),main>*:not(#'+id+'){display:none!important}main{display:block!important}#'+id+'{margin:0 auto!important;padding:1rem!important;width:100%!important;max-width:none!important;box-sizing:border-box}dialog#'+id+'{height:100%;max-height:100%;border:0;box-shadow:none;inset:0}dialog#'+id+'::backdrop{background:transparent}';
+ style.textContent+='dialog:is(#compass,#dhikr,#names,#zakat,#intro)>h2:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}dialog:is(#compass,#dhikr,#names,#zakat,#intro) :is(button,summary,select){min-height:48px;font-size:16px;line-height:1.4}#compass p:empty{display:none}#compass p{line-height:1.6}#dhikr .actions{gap:12px}#dhikr #jump-dhikr{max-width:100%;margin-block:14px}#dhikr #phrases{line-height:1.8}';
  doc.head.append(style);
 if(id==="community") doc.addEventListener("click",event=>{
 const link=event.target.closest("a[href]");
@@ -20462,7 +20463,7 @@ function Hero20({ar,go,A,i,n,r,t,sky}){
   el('div',{className:'welcome20'},
    el('div',{className:'script20',dir:'rtl',lang:'ar'},'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'),
    el('h1',null,tr('Islamic Center','المركز الإسلامي'),el('em',null,tr('of Lumberton','في لومبرتون'))),
-   el('p',null,(ar?window.icl22.settings.site?.arabic:window.icl22.settings.site?.intro)||tr('Pray, learn and gather in Lumberton, NC.','مكان للصلاة والتعلّم واللقاء في لومبرتون، كارولاينا الشمالية.')),
+   el('p',null,(ar?window.icl22.settings.site?.arabic:window.icl22.settings.site?.intro)||tr('Prayer and community in Lumberton, NC.','مكان للصلاة والتعلّم واللقاء في لومبرتون، كارولاينا الشمالية.')),
    el('div',{className:'actions20'},el('button',{onClick:()=>go('Prayer times')},tr('Prayer times','مواقيت الصلاة')),el('button',{onClick:()=>document.getElementById('explore20').scrollIntoView({behavior:t?'instant':'smooth'})},tr('Explore the center','اكتشف المركز')))),
   el('div',{className:'slideshow'},!playing&&oV.map((src,j)=>el('button',{key:j,'aria-label':tr('Photo ','صورة ')+(j+1),'aria-pressed':j===A,onClick:()=>{r(false);i(j)}})),
    !t&&el('button',{'aria-label':n?tr('Pause slideshow','إيقاف الصور'):tr('Play slideshow','تشغيل الصور'),onClick:()=>r(!n)},n?el('span',{className:'pause37','aria-hidden':true}):'▶')),
@@ -20477,11 +20478,11 @@ function Center20({ar,go}){
  ['Islamic guidance','الإرشاد الإسلامي','Visit anytime. The Sheikh is most often available around Maghrib and Isha.','يمكنك زيارتنا في أي وقت. غالبًا ما يتواجد الشيخ عند المغرب والعشاء.','Ask the Sheikh','Ask the Sheikh','اسأل الشيخ'],
  ['New Muslims','المسلمون الجدد','Explore the basics of faith, purification and prayer at your own pace.','تعرّف على أساسيات الإيمان والطهارة والصلاة خطوة بخطوة.','New Muslim guide','Open the guide','افتح الدليل'],
  ['Community events','فعاليات المجتمع','Find weekly gatherings, Friday prayer and activities for families.','تعرّف على اللقاءات الأسبوعية وصلاة الجمعة وأنشطة العائلات.','Events','View events','عرض الفعاليات'],
- ['Islamic tools','الأدوات الإسلامية','Read the Quran, find the Qibla or follow morning and evening adhkar.','اقرأ القرآن وحدد القبلة وتابع أذكار الصباح والمساء.','Islamic tools','Explore tools','جميع الأدوات']]
+ ['Islamic tools','الأدوات الإسلامية','Quran, Qibla and daily adhkar.','اقرأ القرآن وحدد القبلة وتابع أذكار الصباح والمساء.','Islamic tools','Explore tools','جميع الأدوات']]
  const action=(route,title)=>el('button',{className:'link20',onClick:()=>go(route)},title,ar?' ←':' →')
  return el('div',{className:'shell center20',ref,id:'explore20'},
  el('section',{className:'about20'},el('img',{src:'hub/v8/assets/front-hall.webp',srcSet:photo37(oV[2]),sizes:'(max-width: 780px) 100vw, 520px',alt:tr('Prayer hall in Lumberton','مصلى المركز في لومبرتون'),loading:'lazy'}),
- el('div',null,el('h2',null,tr('Welcome to our masjid','مرحبًا بكم في مسجدنا')),el('p',null,tr('First visit? We’ll help you find your way.','سنساعدك في زيارتك الأولى.')),action('Contact',tr('Plan your visit','خطط لزيارتك')))),
+ el('div',null,el('h2',null,tr('Welcome to our masjid','مرحبًا بكم في مسجدنا')),el('p',null,tr('Visiting for the first time?','سنساعدك في زيارتك الأولى.')),action('Contact',tr('Plan your visit','خطط لزيارتك')))),
  el('section',{id:'services20'},el('h2',null,tr('Programs & services','البرامج والخدمات')),
  el('div',{className:'cards20'},cards.map(([en,a,desc,ad,route,cta,ac],j)=>el('details',{key:en},el('summary',null,el('i',null,el(Qc,{name:route,size:25})),el('span',null,tr(en,a)),el('b',{'aria-hidden':true},'+')),el('p',null,tr(desc,ad)),action(route,tr(cta,ac)))))),
  el('section',{className:'academy20',id:'education20'},el('div',null,el('h2',null,tr('Weekend school','مدرسة نهاية الأسبوع')),el('p',null,tr('Quran • Arabic • Islamic studies','القرآن الكريم • اللغة العربية • الدراسات الإسلامية')),action('School registration',tr('Register a student','تسجيل طالب')),action('Parent portal',tr('Parent portal','بوابة أولياء الأمور'))),
@@ -20587,7 +20588,7 @@ function k7() {
             const again36=()=>{
               if(ctrl36.signal.aborted||performance.now()>until36||history.state?.id!==id36)return cancel36()
               if(Math.abs(window.scrollY-Q)>1)window.scrollTo({top:Q,behavior:'instant'})
-              if(Math.abs(window.scrollY-Q)>1)setTimeout(again36,100);else cancel36()
+              if(performance.now()<until36)setTimeout(again36,140);else cancel36()
             }
             requestAnimationFrame(again36)
           }

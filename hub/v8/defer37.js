@@ -1,5 +1,5 @@
 (()=>{
-const groups={"reader": ["hub/tafsir/panel.css?v=40", "hub/tafsir/panel.js?v=40", "hub/reader16/reader36.css?v=40", "hub/hifz/rules.js", "hub/reader16/reader36.js?v=40"], "hifz": ["hub/hifz/style.css", "hub/hifz/rules.js", "hub/hifz/account.js", "hub/hifz/hifz.js?v=11"], "tasbih": ["hub/v11/style.css", "hub/v11/tasbih.js"]}
+const groups={"reader": ["hub/tafsir/panel.css?v=41", "hub/tafsir/panel.js?v=41", "hub/reader16/reader36.css?v=41", "hub/hifz/rules.js", "hub/reader16/reader36.js?v=41"], "hifz": ["hub/hifz/style.css", "hub/hifz/rules.js", "hub/hifz/account.js", "hub/hifz/hifz.js?v=11"], "tasbih": ["hub/v11/style.css", "hub/v11/tasbih.js?v=41"]}
 const ready=new Map()
 function load(url){
  if(ready.has(url))return ready.get(url)
@@ -10,7 +10,7 @@ function load(url){
   else{el.async=false;el.src=url}
   el.onload=resolve
   el.onerror=()=>{el.remove();ready.delete(url);reject(Error(url))}
-  if(style)document.querySelector('link[href="hub/v8/layout37.css"]').before(el)
+  if(style)document.querySelector('link[href="hub/v8/layout37.css?v=41"]').before(el)
   else document.head.append(el)
  })
  ready.set(url,pending)

@@ -7,7 +7,7 @@ self.addEventListener('activate', (event) => {
    await clients.claim()
    const prefix='lumberton-reader-'
    for(const key of await caches.keys()){
-    if(!key.startsWith(prefix)||!/^\d+$/.test(key.slice(prefix.length))||Number(key.slice(prefix.length))>=40)continue
+    if(!key.startsWith(prefix)||!/^\d+$/.test(key.slice(prefix.length))||Number(key.slice(prefix.length))>=41)continue
     const old=await caches.open(key)
     if(await old.match(new URL('index.html',self.registration.scope).href))await caches.delete(key)
    }
@@ -27,8 +27,8 @@ self.addEventListener('notificationclick', (event) => {
 });
 
 // Exact public paths only. Never store private requests, RPC calls or owner data.
-const cache16='lumberton-reader-40'
-const resources16=["index.html", "hub/v8/layout37.css", "hub/v8/assets/inter.woff2", "hub/v8/assets/playfair.woff2", "hub/v8/assets/opening37.woff2", "hub/reader16/notices.json", "icon.svg", "manifest.json", "hub/v8/site.css?v=40", "hub/display/display.css?v=13", "prayer/choices.css?v=15", "hub/v8/main30.js?v=40", "hub/v8/days.js", "hub/v8/calendar.js?v=16", "hub/v8/live35.js", "hub/v8/public35.js", "hub/v8/ops22.js?v=35", "hub/display/display.js?v=35", "hub/reader16/board.js?v=40", "hub/v8/defer37.js?v=40", "hub/v8/app.js?v=40", "hub/v8/cursor.js", "prayer/client.js?v=40", "hub/v8/count.js", "hub/v8/fade29.js?v=40", "hub/v8/public28.js?v=35", "hub/tafsir/panel.css?v=40", "hub/tafsir/panel.js?v=40", "hub/reader16/reader36.css?v=40", "hub/hifz/rules.js", "hub/reader16/reader36.js?v=40", "hub/hifz/style.css", "hub/hifz/account.js", "hub/hifz/hifz.js?v=11", "hub/v11/style.css", "hub/v11/tasbih.js", "hub/surahs.json", "hub/reader16/quran.txt", "hub/reader16/layout.json", "hub/reader16/font.ttf", "hub/reader16/sch.ttf"].map(p=>new URL(p,self.registration.scope).href)
+const cache16='lumberton-reader-41'
+const resources16=["index.html", "hub/v8/layout37.css?v=41", "hub/v8/assets/inter.woff2", "hub/v8/assets/playfair.woff2", "hub/v8/assets/opening37.woff2", "hub/reader16/notices.json", "icon.svg", "manifest.json", "hub/v8/site.css?v=41", "hub/display/display.css?v=13", "prayer/choices.css?v=15", "hub/v8/main30.js?v=41", "hub/v8/days.js", "hub/v8/calendar.js?v=16", "hub/v8/live35.js", "hub/v8/public35.js", "hub/v8/ops22.js?v=35", "hub/display/display.js?v=35", "hub/reader16/board.js?v=41", "hub/v8/defer37.js?v=41", "hub/v8/app.js?v=41", "hub/v8/cursor.js", "prayer/client.js?v=41", "hub/v8/count.js", "hub/v8/fade29.js?v=41", "hub/v8/public28.js?v=35", "hub/tafsir/panel.css?v=41", "hub/tafsir/panel.js?v=41", "hub/reader16/reader36.css?v=41", "hub/hifz/rules.js", "hub/reader16/reader36.js?v=41", "hub/hifz/style.css", "hub/hifz/account.js", "hub/hifz/hifz.js?v=11", "hub/v11/style.css", "hub/v11/tasbih.js?v=41", "hub/surahs.json", "hub/reader16/quran.txt", "hub/reader16/layout.json", "hub/reader16/font.ttf", "hub/reader16/sch.ttf"].map(p=>new URL(p,self.registration.scope).href)
 const book=resources16.slice(-5)
 const shell=resources16.slice(0,-5)
 const otherFont=new URL('hub/v8/assets/amiri.woff2',self.registration.scope).href
@@ -47,7 +47,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cache16)
  await c.addAll(shell.map(u=>new Request(u,{cache:'no-cache'})))
  // Keep previously saved books available across the update.
- for(const previous of ['lumberton-reader-39','lumberton-reader-38','lumberton-reader-37','lumberton-reader-36']){
+ for(const previous of ['lumberton-reader-40','lumberton-reader-39','lumberton-reader-38','lumberton-reader-37','lumberton-reader-36']){
   if(!await caches.has(previous))continue
   const old=await caches.open(previous)
   if(await old.match(book[1])){
@@ -72,7 +72,7 @@ self.addEventListener('fetch',e=>{
   try{
    const r=await fetch(req,{cache:'no-cache'})
    if(!r.ok||r.redirected)return await c.match(key)||r
-   if(!home||!url.search&& (await r.clone().text()).includes('hub/v8/app.js?v=40')){
+   if(!home||!url.search&& (await r.clone().text()).includes('hub/v8/app.js?v=41')){
     try{await c.put(key,r.clone())}catch{}
    }
    return r

@@ -281,3 +281,19 @@ html:has(.desk17[open]),body:has(.desk17[open]){scrollbar-gutter:auto!important;
  .r16 .rBody .group40 .rBar{margin-block:8px}
  .r16 .rBody .group40 .top39 button{font-size:16px;min-height:46px}
 }
+
+.r16 .rBody .audio39:not([hidden]){display:flex;align-items:center;position:sticky;top:72px;z-index:4;background:var(--paper);padding:6px;gap:8px;border-radius:18px;box-shadow:0 4px 14px #0019111a}
+.r16 .audio39 audio{flex:1;min-width:0;height:44px}
+.r16 .audio39 .close41{min-width:48px;min-height:48px;font-size:22px}
+.r16[data-theme] .rScroll>article{padding:28px clamp(8px,1.5vw,20px)}
+.r16[data-theme] .rScroll>article .rArabic{word-spacing:.19em;line-height:max(var(--rLead),1.9)!important;margin-bottom:12px}
+.r16[data-theme] .rScroll>article>.rBar{justify-content:flex-end;margin:0}
+.r16[data-theme] .rScroll>article>.rBar .ayah41{flex:none;min-width:82px;min-height:48px;margin:0;font-size:16px;direction:ltr;border-radius:16px;padding-inline:14px}
+.r16 .rBody .group40 :is(button,select),.r16 .study25 :is(button,summary){min-height:48px}
+.r16 .rBody .rBar{gap:10px}
+@media(max-width:700px){
+ .root .r16 .rBody .rScroll>article{padding-inline:6px}
+ .root .r16 .rBody .rScroll{scrollbar-gutter:auto}
+ .root .r16 .rBody .group40 .rBar{gap:10px}
+ .root .r16 .rBody .group40 .nav39>button{min-height:48px}
+}

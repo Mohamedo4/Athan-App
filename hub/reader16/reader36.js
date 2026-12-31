@@ -80,7 +80,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
  sources.append(node('summary',t('Sources','المصادر')),credit)
  sources.append(offline);host.replaceChildren(message,body,sources)
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=40',{scope:'./',updateViaCache:'none'}).then(async reg=>{
+  navigator.serviceWorker.register('./sw.js?v=41',{scope:'./',updateViaCache:'none'}).then(async reg=>{
    const active=await navigator.serviceWorker.ready
    const ok=await new Promise(resolve=>{
     const channel=new MessageChannel()
@@ -769,6 +769,11 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   playback.append(lbl)
   const player=node('div',undefined,'audio39')
   player.append(audio)
+  player.setAttribute('role','group')
+  player.setAttribute('aria-label',t('Audio player','مشغّل الصوت'))
+  const compact41=button('−',()=>{audio.pause();playback.open=false;player.hidden=true;reveal.hidden?playback.querySelector('summary').focus():reveal.focus()},'close41')
+  compact41.setAttribute('aria-label',t('Pause and hide player','إيقاف وإخفاء المشغّل'))
+  player.append(compact41)
   player.hidden=true
   playback.addEventListener('toggle',()=>{player.hidden=audio.paused&&!playback.open})
   const group40=node('div',undefined,'group40')
@@ -796,6 +801,9 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
    if(travel40>100)fold40(true)
    else if(travel40< -55)fold40(false)
   }
+  scroll.addEventListener('click',e=>{
+   if(group40.hidden&&!e.target.closest('button,a,.rArabic')&&!window.getSelection()?.toString())fold40(false)
+  })
   scroll.tabIndex=0;scroll.setAttribute('aria-label',name(n))
   const url=verseURL
   function cue(i){active=i;audio.src=url(i)}
@@ -822,18 +830,20 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   for(const a of list){
    const row=node('article'),p=node('p',a.text,'rArabic'),tr=node('p','','rEnglish'),actions=node('div',undefined,'rBar')
    p.lang='ar';p.dir='rtl';tr.lang='en';tr.dir='ltr'
-   const flag=button('',()=>{marks=marks.includes(a.i)?marks.filter(k=>k!==a.i):[...marks,a.i];save('marks',marks);refresh();mark(a.i)})
-   const refresh=()=>{const has=marks.includes(a.i);flag.textContent=has?t('★ Saved','★ محفوظ'):t('☆ Save','☆ حفظ');flag.setAttribute('aria-pressed',has)}
+   const menu=button('',()=>study25(a.i,body,()=>play(a.i),()=>{
+    marks=marks.includes(a.i)?marks.filter(k=>k!==a.i):[...marks,a.i]
+    save('marks',marks);refresh();mark(a.i)
+   }),'ayah41')
+   function refresh(){
+    menu.textContent=(marks.includes(a.i)?'★ ':'')+n+':'+a.a+'  ⋯'
+    menu.setAttribute('aria-label',t('Ayah options ','خيارات الآية ')+n+':'+a.a)
+   }
    refresh()
-   const listen=button('▶ '+n+':'+a.a,()=>play(a.i))
-   listen.setAttribute('aria-label',t('Play ayah ','تشغيل الآية ')+a.a)
-   actions.append(listen,flag,button(t('Tafsir','التفسير'),()=>tafsir(a.a)))
-   const more=node('details',undefined,'more38'),other=node('div',undefined,'bar38')
-   other.append(read28(a.i),button(t('Practice','حفظ الآية'),()=>{mark(a.i);go('Memorization',[n,a.a])}))
-   more.append(node('summary',t('More','المزيد')),other,notes25(a.i))
-   p.onclick=()=>study25(a.i,body,()=>play(a.i),()=>flag.click())
+   menu.setAttribute('aria-haspopup','dialog')
+   p.onclick=()=>{if(!window.getSelection()?.toString())menu.click()}
    p.style.cursor='pointer'
-   row.append(p,tr,actions,more);scroll.append(row);rows.push({row,p,tr,a})
+   actions.append(menu)
+   row.append(p,tr,actions);scroll.append(row);rows.push({row,p,tr,a})
   }
   let revision=0
   async function extras(){

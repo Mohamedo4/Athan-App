@@ -15,7 +15,7 @@ let frame=0,dirty=true,root,bar,dock,table,head,items=new Set()
 let io,edge,timeout38
 function observeEdges(){
  if(!window.IntersectionObserver)return
- const size=Math.round(Math.min(148,innerHeight*.17))
+ const size=Math.round(Math.min(140,(window.visualViewport?.height||innerHeight)*.16))
  if(io&&size===edge)return
  edge=size
  io?.disconnect()
@@ -99,6 +99,8 @@ new MutationObserver(records=>{
 }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class','open','aria-expanded','lang']})
 if(window.ResizeObserver)new ResizeObserver(request).observe(document.body)
 addEventListener('scroll',moving,{passive:true})
+window.visualViewport?.addEventListener('scroll',moving,{passive:true})
+addEventListener('pageshow',()=>{root?.classList.remove('scrolling38');edge=0;scan()})
 for(const type of ['focusin','focusout','orientationchange','scrollend','load'])addEventListener(type,request,{passive:true})
 for(const type of ['resize'])window.visualViewport?.addEventListener(type,scan,{passive:true})
 addEventListener('resize',scan,{passive:true})
@@ -114,7 +116,7 @@ if(media.addEventListener)media.addEventListener('change',scan);else media.addLi
 document.fonts?.ready.then(scan);scan()
 for(const event36 of ['pageshow','orientationchange','popstate'])addEventListener(event36,()=>{requestAnimationFrame(scan);setTimeout(scan,280)})
 if('serviceWorker' in navigator&&isSecureContext){
- const register=()=>navigator.serviceWorker.register('./sw.js?v=40',{scope:'./',updateViaCache:'none'}).catch(()=>{})
+ const register=()=>navigator.serviceWorker.register('./sw.js?v=41',{scope:'./',updateViaCache:'none'}).catch(()=>{})
  if(document.readyState==='complete')register()
  else addEventListener('load',register,{once:true})
 }
