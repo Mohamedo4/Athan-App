@@ -10,11 +10,13 @@
    if(r.bottom>viewport.offsetTop+viewport.height-10||r.top<viewport.offsetTop+60)el.scrollIntoView({block:'center',behavior:'instant'})
   }
  }
- viewport?.addEventListener('resize',resize);resize()
+ let pending=0
+ function schedule(){if(!pending)pending=requestAnimationFrame(()=>{pending=0;resize()})}
+ viewport?.addEventListener('resize',schedule);resize()
  toggle.addEventListener('click',()=>{
   if(nav.classList.contains('open29'))requestAnimationFrame(()=>{
    const b=nav.querySelector('[aria-pressed=true]')
-   if(b)nav.scrollTop=Math.max(0,b.offsetTop-nav.clientHeight/2)
+   if(b&&b.offsetTop>nav.clientHeight-56)nav.scrollTop=Math.max(0,b.offsetTop-nav.clientHeight/2)
   })
  })
  nav.querySelector('input')?.addEventListener('keydown',e=>{

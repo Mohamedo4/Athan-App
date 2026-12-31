@@ -13,3 +13,11 @@
  body main .metrics{gap:10px}
  body main .box{padding:15px}
 }
+@media(max-width:869px){
+ body main section nav#options29.open29{max-height:min(72dvh,calc(var(--window33,100dvh) - 84px - env(safe-area-inset-top)));scroll-behavior:auto;gap:6px;padding-top:0}
+ body main nav#options29.open29 [hidden]{display:none!important}
+ body main nav#options29.open29 button{line-height:1.4;padding-block:13px}
+ body main nav#options29.open29 input{margin-bottom:0}
+ body main nav#options29.open29 .group28{font-size:14px;line-height:1.4;color:#ffe5ad}
+ body main nav#options29.open29 button:focus-visible{outline:2px solid #ffdc94;outline-offset:-3px}
+}

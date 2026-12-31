@@ -1,5 +1,5 @@
 (()=>{
-const groups={"reader": ["hub/tafsir/panel.css?v=33", "hub/tafsir/panel.js?v=32", "hub/reader16/reader36.css?v=37", "hub/hifz/rules.js", "hub/reader16/reader36.js?v=37"], "hifz": ["hub/hifz/style.css", "hub/hifz/rules.js", "hub/hifz/account.js", "hub/hifz/hifz.js?v=11"], "tasbih": ["hub/v11/style.css", "hub/v11/tasbih.js"]}
+const groups={"reader": ["hub/tafsir/panel.css?v=33", "hub/tafsir/panel.js?v=32", "hub/reader16/reader36.css?v=38", "hub/hifz/rules.js", "hub/reader16/reader36.js?v=38"], "hifz": ["hub/hifz/style.css", "hub/hifz/rules.js", "hub/hifz/account.js", "hub/hifz/hifz.js?v=11"], "tasbih": ["hub/v11/style.css", "hub/v11/tasbih.js"]}
 const ready=new Map()
 function load(url){
  if(ready.has(url))return ready.get(url)

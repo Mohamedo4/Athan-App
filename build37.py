@@ -11,7 +11,7 @@ def digest(data):
 def prepare(binary):
     root.mkdir(exist_ok=True)
     sources={}
-    for path in ['hub/v8/app.js','hub/v8/site.css','hub/v8/layout37.css']:
+    for path in ['hub/v8/app.js','hub/v8/site.css','hub/v8/layout37.css','hub/reader16/reader36.js','hub/tafsir/panel.js','hub/v8/main30.js','hub/v8/fade29.js']:
         data=Path(path).read_bytes()
         kind=path.rsplit('.',1)[-1]
         output=subprocess.run([binary,'--loader='+kind,'--minify','--target=es2020' if kind=='js' else '--target=safari16,chrome110','--legal-comments=inline'],input=data,stdout=subprocess.PIPE,check=True).stdout

@@ -591,3 +591,11 @@ html.calm28 .root [data-icl-fade],html.calm28 .root .seen20{opacity:1!important;
 @font-face{font-family:Opening37;src:url(assets/opening37.woff2) format('woff2');font-display:swap}
 .root header.nav20.clear20{background:rgba(5,46,39,.84)}
 .root .mast20 .slideshow .pause37{display:block;width:9px;height:12px;border-inline:3px solid currentColor;box-sizing:border-box}
+
+@media(prefers-reduced-motion:no-preference){
+ @keyframes enter38{from{opacity:.65;transform:translateX(var(--start38,12px))}}
+ @keyframes sheet38{from{opacity:.2;transform:translateY(50px)}}
+ html:not(.calm28) .root:not(.still) main[data-enter38]:not([data-static24]){animation:enter38 .22s ease-out}
+ .root main[data-enter38=back]{--start38:-12px}
+ html:not(.calm28) .root:not(.still) .veil>.sheet{animation:sheet38 .22s ease-out}
+}

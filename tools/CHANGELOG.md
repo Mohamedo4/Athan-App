@@ -23,3 +23,9 @@ Backup `icl-backup-20261230-140748-5c1111f1`
 Version 37 - Performance and accessibility improvements
 
 Backup `icl-backup-20261230-201025-78373dfa`
+
+## 20261231-032846-d6f08ff2 · Website 38
+
+Version 38 - Cleaner interface, restored fading and Quran improvements
+
+Backup `icl-backup-20261231-032846-d6f08ff2`

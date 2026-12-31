@@ -226,3 +226,22 @@ html:has(.desk17[open]),body:has(.desk17[open]){scrollbar-gutter:auto!important;
  .r16[data-theme] .rScroll>article>.rBar button{flex:1 1 27%;padding-inline:4px}
  .r16[data-theme] .rScroll>article>.rBar button:nth-last-child(2):nth-child(3){flex-basis:46%}
 }
+
+/* Keep the selected verse and primary actions together. */
+.r16 dialog.study25[open]{height:auto;max-height:100dvh;padding:0 20px max(24px,env(safe-area-inset-bottom));text-align:start;top:0;bottom:0;margin-block:auto;border-radius:18px 0 0 18px}
+.r16 dialog.study25[open]>.rBar{top:0;justify-content:space-between;align-items:center;gap:8px;background:var(--paper);border-bottom:1px solid var(--edge);padding:10px 0;margin:0;display:flex;flex-wrap:wrap}
+.r16 dialog.study25[open]>.rBar h3{font:600 17px/1.45 system-ui;margin:0;color:var(--text)}
+.r16 dialog.study25[open]>.rBar button,.r16 .bar38 button{font-size:16px!important;min-height:46px;padding:8px 14px;margin:0}
+.r16 dialog.study25[open] .verse38{font-size:clamp(28px,7.6vw,36px)!important;line-height:2.05!important;word-spacing:.08em;text-align:right;color:var(--text)!important;margin:18px 0}
+.r16 .bar38{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.r16 .study25>details,.r16 .tools36>details{border-top:1px solid var(--edge);margin:0;padding:0;background:none}
+.r16 dialog.study25[open]>details>summary,.r16 .tools36>details>summary,.r16 .more38>summary{cursor:pointer;text-align:start;color:var(--text);font:550 16px/1.55 system-ui;padding:15px 2px;min-height:46px;box-sizing:border-box}
+.r16 .study25>details>p{font:400 18px/1.75 system-ui;text-align:start;margin:0 0 20px;color:var(--text)}
+.r16 .more38>summary{text-align:center;padding:10px}
+.r16 .more38{margin:0;width:100%}
+.r16 .study25 textarea{font-size:16px}
+@media(max-width:720px){
+ .r16 dialog.study25[open]{inset:auto 0 0;margin:0;max-height:88dvh;border-radius:22px 22px 0 0;padding-inline:16px}
+ .r16 .tools36>details{width:100%}
+ .r16 .tools36>details[open]{padding-bottom:12px}
+}

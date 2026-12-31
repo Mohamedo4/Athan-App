@@ -78,7 +78,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
  credit.prepend(offline,' · ')
  host.replaceChildren(message,body,credit)
  if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=37',{scope:'./',updateViaCache:'none'}).then(async reg=>{
+  navigator.serviceWorker.register('./sw.js?v=38',{scope:'./',updateViaCache:'none'}).then(async reg=>{
    const active=await navigator.serviceWorker.ready
    const ok=await new Promise(resolve=>{
     const channel=new MessageChannel()
@@ -290,21 +290,40 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
   const flag=button('',()=>{mark();sync()})
   function sync(){flag.textContent=marks.includes(i)?t('★ Saved','★ محفوظ'):t('☆ Save','☆ حفظ')}
   sync()
-  tools.append(button(t('Close ×','إغلاق ×'),()=>dlg.close()),flag,button(t('Listen','استماع'),()=>{dlg.close();listen()}),button(t('Practice','تدريب'),()=>{dlg.close();go('Memorization',[a.n,a.a])}))
+  const close=button(t('Close ×','إغلاق ×'),()=>dlg.close())
+  const title=node('h3',label(i))
+  dlg.setAttribute('aria-label',label(i))
+  tools.append(title,close)
+  const bar=node('div',undefined,'bar38')
+  bar.append(button(t('▶ Listen','▶ استماع'),()=>{dlg.close();listen()}),flag)
+  const extra=node('details'),actions=node('div',undefined,'bar38')
+  actions.append(button(t('Practice','تدريب'),()=>{dlg.close();go('Memorization',[a.n,a.a])}),read28(i))
+  extra.append(node('summary',t('Practice, progress & notes','التدريب والإنجاز والملاحظات')),actions,notes25(i))
+  const verse=node('p',a.text,'rArabic verse38')
+  verse.lang='ar';verse.dir='rtl'
+  const taf=node('details')
+  taf.append(node('summary',t('Tafsir','التفسير')),panel)
+  taf.ontoggle=()=>{
+   if(taf.open&&!panel.childElementCount)window.iclTafsir(panel,a.n,a.a,by[a.n])
+  }
+  for(const section of [taf,extra])section.addEventListener('toggle',()=>{
+   if(section.open)for(const sibling of [taf,extra,translation])if(sibling!==section)sibling.open=false
+  })
   const translation=node('details'),result=node('p')
   result.lang='en';result.dir='ltr'
   translation.append(node('summary',t('English translation · Muhammad Asad','الترجمة الإنجليزية · محمد أسد')),result)
   translation.ontoggle=async()=>{
-   if(!translation.open||translation.dataset.loaded)return
+   if(!translation.open)return
+   taf.open=extra.open=false
+   if(translation.dataset.loaded)return
    result.textContent=t('Loading…','جار التحميل…')
    try{const data=await edition(a.n,'en.asad',by[a.n].length);result.textContent=data[a.a-1];translation.dataset.loaded='yes'}
    catch{result.textContent=t('Unavailable. Reopen to retry.','تعذر التحميل. أعد الفتح للمحاولة.')}
   }
-  tools.append(read28(i));dlg.append(tools,node('h3',label(i)),translation,notes25(i),panel)
+  dlg.append(tools,verse,bar,translation,taf,extra)
   dlg.addEventListener('keydown',e=>e.stopPropagation())
   dlg.onclose=()=>dlg.remove()
   container.append(dlg);dlg.showModal()
-  window.iclTafsir(panel,a.n,a.a,by[a.n])
  }
 
  function mushaf(v,autoPlay){
@@ -512,7 +531,7 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
 .r16 .desk17.phone36 .flash36{grid-area:1/1;align-self:end;justify-self:center;z-index:3;pointer-events:none;margin:12px;padding:8px 16px;border-radius:16px;background:var(--text);color:var(--paper)}
 .r16 .desk17.phone36 .flash36:has(.status17:empty){display:none}
 .r16 .desk17.phone36 .flash36 .status17{color:inherit;font-size:15px}
-@media(prefers-reduced-motion:no-preference){.r16 .desk17.phone36 .tools36:not([hidden]){animation:rise36 .16s ease-out}@keyframes rise36{from{opacity:0;transform:translateY(12px)}}}
+@media(prefers-reduced-motion:no-preference){.r16 .desk17.phone36 .tools36:not([hidden]){animation:rise36 .16s ease-out}@keyframes rise36{from{transform:translateY(12px)}}}
 `
    const dock=node('div',undefined,'dock36'),drawer=node('section',undefined,'tools36')
    drawer.id='mushafTools36';drawer.setAttribute('aria-label',t('Reading tools','أدوات القراءة'))
@@ -524,7 +543,10 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
    pages.remove()
    const flash=node('div',undefined,'flash36')
    flash.append(status)
-   drawer.append(grid,controls,group,view,actions,meta)
+   const jump=node('details'),display=node('details')
+   jump.append(node('summary',t('Go to surah, ayah, juz or page','انتقل إلى سورة أو آية أو جزء أو صفحة')),group)
+   display.append(node('summary',t('Reading settings','إعدادات القراءة')),view,actions,meta)
+   drawer.append(grid,controls,jump,display)
    dock.append(back,turn,quiet)
    head.remove();strip.remove();foot.remove()
    modal.append(css,flash,drawer,dock)
@@ -757,10 +779,13 @@ window.mountLumberReader=(host,ar,dark,go,jump)=>{
    refresh()
    const listen=button('▶ '+n+':'+a.a,()=>play(a.i))
    listen.setAttribute('aria-label',t('Play ayah ','تشغيل الآية ')+a.a)
-   actions.append(listen,flag,read28(a.i),button(t('Tafsir','التفسير'),()=>tafsir(a.a)),button(t('Practice','حفظ الآية'),()=>{mark(a.i);go('Memorization',[n,a.a])}))
+   actions.append(listen,flag,button(t('Tafsir','التفسير'),()=>tafsir(a.a)))
+   const more=node('details',undefined,'more38'),other=node('div',undefined,'bar38')
+   other.append(read28(a.i),button(t('Practice','حفظ الآية'),()=>{mark(a.i);go('Memorization',[n,a.a])}))
+   more.append(node('summary',t('More','المزيد')),other,notes25(a.i))
    p.onclick=()=>study25(a.i,body,()=>play(a.i),()=>flag.click())
    p.style.cursor='pointer'
-   row.append(p,tr,actions,notes25(a.i));scroll.append(row);rows.push({row,p,tr,a})
+   row.append(p,tr,actions,more);scroll.append(row);rows.push({row,p,tr,a})
   }
   let revision=0
   async function extras(){

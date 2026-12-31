@@ -15,12 +15,12 @@ function filter(){
  for(const b of nav.querySelectorAll('button[data-to]'))b.hidden=!b.textContent.toLowerCase().includes(q)
  for(const g of nav.querySelectorAll('.group28'))g.hidden=!!q
 }
-search.addEventListener('input',filter)
+search.addEventListener('input',()=>{filter();nav.scrollTop=0})
 function show(open){
  nav.classList.toggle('open29',open)
  toggle.setAttribute('aria-expanded',String(open))
  toggle.textContent=open?'Close sections   ×':'☰   Sections   ·   '+selected
- if(open)nav.scrollTop=0
+ if(open){nav.scrollTop=0;search.value='';filter()}
  else {search.value='';filter()}
 }
 toggle.onclick=()=>show(!nav.classList.contains('open29'))

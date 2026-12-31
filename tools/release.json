@@ -1,8 +1,8 @@
 {
-  "id": "20261230-201025-78373dfa",
-  "before": "78373dfae7ef8d5831e288fba70655e8e9600c15",
+  "id": "20261231-032846-d6f08ff2",
+  "before": "d6f08ff2b4ae726caec48ec8609314e9f58cec74",
   "action": "update",
-  "website": "37",
-  "description": "Version 37 - Performance and accessibility improvements",
-  "backup": "icl-backup-20261230-201025-78373dfa"
+  "website": "38",
+  "description": "Version 38 - Cleaner interface, restored fading and Quran improvements",
+  "backup": "icl-backup-20261231-032846-d6f08ff2"
 }
